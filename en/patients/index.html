@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <link rel="icon" href="/rxflow-demo/favicon.svg" type="image/svg+xml">
+    <script src="/rxflow-demo/js/demo-runtime.js"></script>
+    <script>
+                if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
+        try { if (!/[?&]splash=1(?:&|$)/.test(location.search) && sessionStorage.getItem("rxPharmacySplashShown") === "1") document.documentElement.classList.add("rx-splash-done"); } catch (e) {}
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patients Management</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797611055">
+    <meta name="csrf-token" content="WSuATqi3TV95iWmbpSiYE53EXlCYQv6CM3E800Fv">
+    </head>
+<body>
+    <div class="app-container">
+<nav class="rx-topnav" id="rxTopnav">
+    <div class="rx-topnav-inner">
+        <!-- Brand + Horizontal Primary Tabs -->
+        <div class="rx-topnav-left">
+            <a href="/rxflow-demo/en/dashboard" class="rx-topnav-brand">
+                <div class="rx-topnav-logo-badge">
+                    <img id="rxTopnavLogoImg" src="" alt="" style="display: none; width: 100%; height: 100%; object-fit: cover; border-radius: 9px;">
+                    <i id="rxTopnavDefaultIcon" class="fas fa-capsules"></i>
+                </div>
+                <span class="brand-name" id="rxTopnavBrandName">RxFlow</span>
+            </a>
+
+            <span class="rx-topnav-divider"></span>
+
+            <ul class="rx-topnav-links">
+                <li class="">
+                    <a href="/rxflow-demo/en/dashboard" class="rx-topnav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/en/pos" class="rx-topnav-link">
+                        <i class="fas fa-cash-register"></i>
+                        <span>POS</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/en/prescription" class="rx-topnav-link">
+                        <i class="fas fa-file-medical"></i>
+                        <span>Prescriptions</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/en/inventory" class="rx-topnav-link">
+                        <i class="fas fa-boxes"></i>
+                        <span>Inventory</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="/rxflow-demo/en/patients" class="rx-topnav-link">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <span>Patients</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/en/purchases" class="rx-topnav-link">
+                        <i class="fas fa-truck"></i>
+                        <span>Purchases</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/en/reports" class="rx-topnav-link">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+
+                <!-- More Operations Dropdown -->
+                <li class="rx-topnav-more-wrapper ">
+                    <button type="button" class="rx-topnav-link" id="rxMoreMenuBtn" onclick="window.toggleRxMoreMenu(event)">
+                        <i class="fas fa-th-large"></i>
+                        <span>More</span>
+                        <i class="fas fa-chevron-down" style="font-size: 0.65rem; opacity: 0.75;"></i>
+                    </button>
+                    <div class="rx-topnav-dropdown" id="rxMoreMenuDropdown">
+                        <a href="/rxflow-demo/en/shifts" class="">
+                            <i class="fas fa-clock"></i><span>Shifts</span>
+                        </a>
+                        <a href="/rxflow-demo/en/branches" class="">
+                            <i class="fas fa-store"></i><span>Branches</span>
+                        </a>
+                        <a href="/rxflow-demo/en/chatbot" class="">
+                            <i class="fas fa-robot"></i><span>AI Assistant</span>
+                        </a>
+                        <a href="/rxflow-demo/en/messages" class="">
+                            <i class="fas fa-paper-plane"></i><span>Messages</span>
+                        </a>
+                        <a href="/rxflow-demo/en/notifications" class="">
+                            <i class="fas fa-bell"></i><span>Alerts &amp; Notifications</span>
+                        </a>
+                        <a href="/rxflow-demo/en/users" class="">
+                            <i class="fas fa-users-cog"></i><span>Users</span>
+                        </a>
+                        <a href="/rxflow-demo/en/profile" class="">
+                            <i class="fas fa-user-circle"></i><span>Profile</span>
+                        </a>
+                        <a href="/rxflow-demo/en/settings" class="">
+                            <i class="fas fa-cog"></i><span>Settings</span>
+                        </a>
+                                                    <div class="rx-topnav-dropdown-divider"></div>
+                            <a href="/rxflow-demo/en/admin" class="" style="color: var(--primary);">
+                                <i class="fas fa-server" style="color: var(--primary);"></i><span>Super Admin Console</span>
+                            </a>
+                                            </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Utility Controls Cluster -->
+        <div class="rx-topnav-right">
+            <!-- Compact Command Search Trigger (Opens Search + Options Modal) -->
+            <button type="button" id="rxCommandSearchBtn" class="rx-topnav-search-btn" onclick="window.openCommandSearchModal()" title="Quick search for medications or barcode...">
+                <i class="fas fa-search"></i>
+                <span class="rx-search-btn-label">Search</span>
+                <kbd class="rx-search-kbd">Ctrl K</kbd>
+            </button>
+
+            <!-- Branch Switcher -->
+            <select id="headerBranchSelect" class="rx-topnav-branch-select" onchange="window.changeCurrentBranch(this.value)" title="Current Branch">
+                                                            <option value="alex"
+                            >
+                            Alexandria Branch
+                        </option>
+                                            <option value="giza"
+                            >
+                            Giza Branch
+                        </option>
+                                            <option value="main"
+                            selected>
+                            Main Branch (Cairo)
+                        </option>
+                                                </select>
+
+            <!-- Language Toggle -->
+            <a href="/rxflow-demo/patients" class="rx-topnav-icon-btn rx-topnav-lang-link" title="Language / اللغة" id="headerLangToggleBtn">
+                <span class="rx-topnav-lang-tag">AR</span>
+            </a>
+
+            <!-- Theme Toggle -->
+            <button type="button" class="rx-topnav-icon-btn" onclick="window.toggleTheme()" title="Toggle Theme" id="headerThemeToggleBtn">
+                <i class="theme-toggle-icon fas fa-moon"></i>
+            </button>
+
+            <!-- Notifications Bell + Dropdown -->
+            <div style="position: relative; display: inline-flex;" class="notification-bell-wrapper">
+                <button type="button" class="rx-topnav-icon-btn" title="Alerts &amp; Notifications" id="notificationBellBtn" onclick="window.toggleNotificationDropdown(event)">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge" id="notificationBadgeCount" style="display: none; position: absolute; top: -5px; right: -5px; background: var(--danger); color: white; border-radius: 50%; min-width: 17px; height: 17px; padding: 0 4px; font-size: 0.62rem; align-items: center; justify-content: center; font-weight: 800; border: 2px solid var(--topnav-bg);">0</span>
+                </button>
+
+                <div class="notifications-dropdown" id="notificationsDropdown">
+                    <div class="dropdown-header">
+                        <h3>System Notifications</h3>
+                        <button onclick="window.markAllNotificationsRead(); event.stopPropagation();" class="mark-read-btn">Mark all as read</button>
+                    </div>
+                    <div class="dropdown-body" id="notificationsList"></div>
+                    <div class="dropdown-footer" style="padding: 10px; text-align: center; border-top: 1px solid var(--panel-border); background: var(--bg-card);">
+                        <a href="/rxflow-demo/en/notifications" style="color: var(--primary); font-size: 0.8rem; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>View All Notifications</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Pill + Logout -->
+            <div class="rx-user-pill">
+                <div class="rx-user-avatar">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="rx-user-meta">
+                    <span id="activeUserNameText">admin</span>
+                    <span id="activeUserRoleText">مدير النظام</span>
+                </div>
+                <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
+                    <input type="hidden" name="_token" value="WSuATqi3TV95iWmbpSiYE53EXlCYQv6CM3E800Fv" autocomplete="off">                    <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Mobile Hamburger Drawer Trigger -->
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" onclick="window.openMobileDrawer()" aria-label="Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+    <main class="main-content">
+        <header class="top-header">
+        <div class="page-title" style="display: flex; flex-direction: column; gap: 2px;">
+        <h1 id="pageTitleText" style="display: flex; align-items: center; margin: 0;">
+            <i class="fas fa-location-dot page-indicator-icon"></i>
+            <span>Patients Accounts</span>
+        </h1>
+        <p id="pageSubtitleText" style="margin: 0;">Smart Pharmacy Platform</p>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.openCommandSearchModal()">
+            <i class="fas fa-search" style="color: var(--primary);"></i>
+            <span>Quick Search</span>
+        </button>
+                    <a href="/rxflow-demo/en/pos" class="btn-primary" style="padding: 7px 13px; font-size: 0.78rem; text-decoration: none;">
+                <i class="fas fa-cash-register"></i>
+                <span>Open POS</span>
+            </a>
+                            <a href="/rxflow-demo/en/reports" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;">
+                <i class="fas fa-chart-pie" style="color: var(--primary);"></i>
+                <span>Reports</span>
+            </a>
+            </div>
+</header>
+
+        <style>
+            .pagination-wrapper ul.pagination { display: flex; list-style: none; padding: 0; margin: 0; gap: 5px; }
+            .pagination-wrapper ul.pagination li { display: inline-block; }
+            .pagination-wrapper ul.pagination li a,
+            .pagination-wrapper ul.pagination li span {
+                padding: 5px 11px;
+                border: 1px solid var(--panel-border);
+                background-color: var(--bg-card);
+                color: var(--text-main);
+                border-radius: 7px;
+                text-decoration: none;
+                font-size: 0.84rem;
+                transition: var(--transition);
+            }
+            .pagination-wrapper ul.pagination li.active span {
+                background-color: var(--primary); color: #ffffff; border-color: var(--primary);
+            }
+            .pagination-wrapper ul.pagination li.disabled span { opacity: 0.5; cursor: not-allowed; }
+            .pagination-wrapper ul.pagination li a:hover:not(.disabled) {
+                background-color: var(--primary-glow); color: var(--primary); border-color: var(--primary);
+            }
+        </style>
+
+        
+        <section class="tab-content active" id="patients">
+
+            <!-- Unified Top KPI Strip + Filter & Action Controls -->
+            <div class="pat-opt2-toolbar">
+                <div class="pat-kpi-strip">
+                    <div class="pat-kpi-pill">
+                        <i class="fas fa-file-invoice-dollar" style="color: var(--danger);"></i>
+                        <span>Total Outstanding Debt:</span>
+                        <strong id="totalOutstandingDebt" style="color: var(--danger);">5,200.50 EGP</strong>
+                    </div>
+                    <div class="pat-kpi-pill">
+                        <i class="fas fa-users" style="color: var(--primary);"></i>
+                        <span>Active Debt Accounts:</span>
+                        <strong id="activeDebtAccountsCount" style="color: var(--primary);">5</strong>
+                    </div>
+                    <div class="pat-kpi-pill">
+                        <i class="fas fa-hand-holding-usd" style="color: var(--success);"></i>
+                        <span>Today&#039;s Collections:</span>
+                        <strong id="todayCollectionsAmount" style="color: var(--success);">0.00 EGP</strong>
+                    </div>
+                </div>
+
+                <div class="pat-controls-row">
+                    <div class="pat-filter-pills" id="patFilterPills">
+                        <button type="button" class="pat-filter-pill active" data-filter="all" onclick="window.setPatientFilter('all', this)">
+                            All
+                        </button>
+                        <button type="button" class="pat-filter-pill" data-filter="debt" onclick="window.setPatientFilter('debt', this)">
+                            With Debt
+                        </button>
+                        <button type="button" class="pat-filter-pill" data-filter="cleared" onclick="window.setPatientFilter('cleared', this)">
+                            Cleared
+                        </button>
+                    </div>
+
+                    <div class="header-search inv-opt2-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="patientSearchInput" placeholder="Search by patient name or phone number..."
+                            oninput="filterPatientsTable()" onkeyup="filterPatientsTable()">
+                    </div>
+
+                    <button type="button" class="btn-primary" onclick="showAddPatientModal()">
+                        <i class="fas fa-user-plus"></i> Open New Patient Account
+                    </button>
+                </div>
+            </div>
+
+            <!-- Master-Detail Split Grid -->
+            <div class="pat-master-detail">
+                <!-- Left 60%: Clean Patients Directory -->
+                <div class="widget-card pat-directory-pane">
+                    <div class="card-header" style="padding-bottom: 0.65rem;">
+                        <span class="card-title"><i class="fas fa-wallet" style="color: var(--primary);"></i> Patients Accounts</span>
+                        <span class="badge-custom info" style="font-family: var(--font-en); font-size: 0.72rem;">
+                            12 accounts
+                        </span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table-custom pat-opt2-table">
+                            <thead>
+                                <tr>
+                                    <th>Patient</th>
+                                    <th>Phone Number</th>
+                                    <th>Outstanding Debt</th>
+                                    <th>Credit Limit</th>
+                                    <th>Usage</th>
+                                </tr>
+                            </thead>
+                            <tbody id="patientsTableBody">
+                                                                                                                                                    <tr data-id="1"
+                                            data-debt="0"
+                                            data-search="ahmed mohamed ali أحمد محمد علي ahmed mohamed ali 01012345678 1 القاهرة، مصر"
+                                            onclick="window.inspectPatient(1)">
+                                            <td>
+                                                <div style="display: flex; align-items: center; gap: 9px;">
+                                                    <div style="background: var(--primary-glow); color: var(--primary); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.84rem; flex-shrink: 0;">
+                                                        A
+                                                    </div>
+                                                    <div style="min-width: 0;">
+                                                        <strong style="color: var(--text-main); font-size: 0.85rem; display: block;">Ahmed Mohamed Ali</strong>
+                                                        <span style="font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-en);">#1</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td style="font-family: var(--font-en); font-size: 0.82rem; color: var(--text-muted); font-weight: 600; white-space: nowrap;">
+                                                01012345678
+                                            </td>
+                                            <td style="font-family: var(--font-en); font-weight: 800; color: var(--success); white-space: nowrap;">
+                                                0.00 EGP
+                                            </td>
+                                            <td style="font-family: var(--font-en); color: var(--text-main); font-weight: 600; white-space: nowrap;">
+                                                5,000.00 EGP
+                                            </td>
+                                            <td style="white-space: nowrap;">
+                                                <span class="badge-custom success" style="font-family: var(--font-en); font-size: 0.7rem; padding: 2px 7px;">
+                                                    0%
+                                                </span>
+                                            </td>
+                                        </tr>
+                                                                                                                    <tr data-id="2"
+                                            data-debt="0"
+                                            data-search="sara mahmoud hassan سارة محمود حسن sara mahmoud hassan 01122334455 2 الجيزة، مصر"
+                                            onclick="window.inspectPatient(2)">
+                                            <td>
+                                                <div style="display: flex; align-items: center; gap: 9px;">
+                                                    <div style="background: var(--primary-glow); color: var(--primary); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.84rem; flex-shrink: 0;">
+                                                        S
+                                                    </div>
+                                                    <div style="min-width: 0;">
+                                                        <strong style="color: var(--text-main); font-size: 0.85rem; display: block;">Sara Mahmoud Hassan</strong>
+                                                        <span style="font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-en);">#2</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td style="font-family: var(--font-en); font-size: 0.82rem; color: var(--text-muted); font-weight: 600; white-space: nowrap;">
+                                                01122334455
+                                            </td>
+                                            <td style="font-family: var(--font-en); font-weight: 800; color: var(--success); white-space: nowrap;">
+                                                0.00 EGP
+                                            </td>
+                                            <td style="font-family: var(--font-en); color: var(--text-main); font-weight: 600; white-space: nowrap;">
+                                                3,000.00 EGP
+                                            </td>
+                                            <td style="white-space: nowrap;">
+                                                <span class="badge-custom success" style="font-family: var(--font-en); font-size: 0.7rem; padding: 2px 7px;">
+                                                    0%
+                                                </span>
+                                            </td>
+                                        </tr>
+                                                                                                                    <tr data-id="3"
+                                            data-debt="450.5"
+                                            data-search="mohamed abdelrahman elsayed محمد عبد الرحمن السيد mohamed abdelrahman elsayed 01234567890 3 الإسكندرية، مصر"
+                                            onclick="window.inspectPatient(3)">
+                                            <td>
+                                                <div style="display: flex; align-items: center; gap: 9px;">
+                                                    <div style="background: var(--primary-glow); color: var(--primary); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.84rem; flex-shrink: 0;">
+                                                        M
+                                                    </div>
+                                                    <div style="min-width: 0;">
+                                                        <strong style="color: var(--text-main); font-size: 0.85rem; display: block;">Mohamed Abdelrahman Elsayed</strong>
+                                                        <span style="font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-en);">#3</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td style="font-family: var(--font-en); font-size: 0.82rem; color: var(--text-muted); font-weight: 600; white-space: nowrap;">
+                                                01234567890
+                                            </td>
+                                            <td style="font-family: var(--font-en); font-weight: 800; color: var(--danger); white-space: nowrap;">
+                                                450.50 EGP
+                                            </td>
+                                            <td style="font-family: var(--font-en); color: var(--text-main); font-weight: 600; white-space: nowrap;">
+                                                10,000.00 EGP
+                                            </td>
+                                            <td style="white-space: nowrap;">
+                                                <span class="badge-custom info" style="font-family: var(--font-en); font-size: 0.7rem; padding: 2px 7px;">
+                                                    5%
+                                                </span>
+                                            </td>
+                                        </tr>
+                                                                                                                    <tr data-id="4"
+                                            data-debt="1200"
+                                            data-search="fatma ibrahim mostafa فاطمة ابراهيم مصطفى fatma ibrahim mostafa 01555667788 4 المنصورة، مصر"
+                                            onclick="window.inspectPatient(4)">
+                                            <td>
+                                                <div style="display: flex; align-items: center; gap: 9px;">
+                                                    <div style="background: var(--primary-glow); color: var(--primary); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.84rem; flex-shrink: 0;">
+                                                        F
+                                                    </div>
+                                                    <div style="min-width: 0;">
+                                                        <strong style="color: var(--text-main); font-size: 0.85rem; display: block;">Fatma Ibrahim Mostafa</strong>
+                                                        <span style="font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-en);">#4</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td style="font-family: var(--font-en); font-size: 0.82rem; color: var(--text-muted); font-weight: 600; white-space: nowrap;">
+                                                01555667788
+                                            </td>
+                                            <td style="font-family: var(--font-en); font-weight: 800; color: var(--danger); white-space: nowrap;">
+                                                1,200.00 EGP
+                                            </td>
+                                            <td style="font-family: var(--font-en); color: var(--text-main); font-weight: 600; white-space: nowrap;">
+                                                2,000.00 EGP
+                                            </td>
+                                            <td style="white-space: nowrap;">
+                                                <span class="badge-custom warning" style="font-family: var(--font-en); font-size: 0.7rem; padding: 2px 7px;">
+                                                    60%
+                                                </span>
+                                            </td>
+                                        </tr>
+                                                                                                                    <tr data-id="5"
+                                            data-debt="0"
+                                            data-search="khaled waleed elgarhy خالد وليد الجارحي khaled waleed elgarhy 01009876543 5 طنطا، مصر"
+                                            onclick="window.inspectPatient(5)">
+                                            <td>
+                                                <div style="display: flex; align-items: center; gap: 9px;">
+                                                    <div style="background: var(--primary-glow); color: var(--primary); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.84rem; flex-shrink: 0;">
+                                                        K
+                                                    </div>
+                                                    <div style="min-width: 0;">
+                                                        <strong style="color: var(--text-main); font-size: 0.85rem; display: block;">Khaled Waleed Elgarhy</strong>
+                                                        <span style="font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-en);">#5</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td style="font-family: var(--font-en); font-size: 0.82rem; color: var(--text-muted); font-weight: 600; white-space: nowrap;">
+                                                01009876543
+                                            </td>
+                                            <td style="font-family: var(--font-en); font-weight: 800; color: var(--success); white-space: nowrap;">
+                                                0.00 EGP
+                                            </td>
+                                            <td style="font-family: var(--font-en); color: var(--text-main); font-weight: 600; white-space: nowrap;">
+                                                4,000.00 EGP
+                                            </td>
+                                            <td style="white-space: nowrap;">
+                                                <span class="badge-custom success" style="font-family: var(--font-en); font-size: 0.7rem; padding: 2px 7px;">
+                                                    0%
+                                                </span>
+                                            </td>
+                                        </tr>
+                                                                                                                    <tr data-id="6"
+                                            data-debt="250"
+                                            data-search="mona adel abdullah منى عادل عبد الله mona adel abdullah 01112223334 6 الزقازيق، مصر"
+                                            onclick="window.inspectPatient(6)">
+                                            <td>
+                                                <div style="display: flex; align-items: center; gap: 9px;">
+                                                    <div style="background: var(--primary-glow); color: var(--primary); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.84rem; flex-shrink: 0;">
+                                                        M
+                                                    </div>
+                                                    <div style="min-width: 0;">
+                                                        <strong style="color: var(--text-main); font-size: 0.85rem; display: block;">Mona Adel Abdullah</strong>
+                                                        <span style="font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-en);">#6</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td style="font-family: var(--font-en); font-size: 0.82rem; color: var(--text-muted); font-weight: 600; white-space: nowrap;">
+                                                01112223334
+                                            </td>
+                                            <td style="font-family: var(--font-en); font-weight: 800; color: var(--danger); white-space: nowrap;">
+                                                250.00 EGP
+                                            </td>
+                                            <td style="font-family: var(--font-en); color: var(--text-main); font-weight: 600; white-space: nowrap;">
+                                                6,000.00 EGP
+                                            </td>
+                                            <td style="white-space: nowrap;">
+                                                <span class="badge-custom info" style="font-family: var(--font-en); font-size: 0.7rem; padding: 2px 7px;">
+                                                    4%
+                                                </span>
+                                            </td>
+                                        </tr>
+                                                                                                                    <tr data-id="7"
+                                            data-debt="100"
+                                            data-search="youssef sherif elbadry يوسف شريف البدري youssef sherif elbadry 01223344556 7 دمياط، مصر"
+                                            onclick="window.inspectPatient(7)">
+                                            <td>
+                                                <div style="display: flex; align-items: center; gap: 9px;">
+                                                    <div style="background: var(--primary-glow); color: var(--primary); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.84rem; flex-shrink: 0;">
+                                                        Y
+                                                    </div>
+                                                    <div style="min-width: 0;">
+                                                        <strong style="color: var(--text-main); font-size: 0.85rem; display: block;">Youssef Sherif Elbadry</strong>
+                                                        <span style="font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-en);">#7</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td style="font-family: var(--font-en); font-size: 0.82rem; color: var(--text-muted); font-weight: 600; white-space: nowrap;">
+                                                01223344556
+                                            </td>
+                                            <td style="font-family: var(--font-en); font-weight: 800; color: var(--danger); white-space: nowrap;">
+                                                100.00 EGP
+                                            </td>
+                                            <td style="font-family: var(--font-en); color: var(--text-main); font-weight: 600; white-space: nowrap;">
+                                                1,500.00 EGP
+                                            </td>
+                                            <td style="white-space: nowrap;">
+                                                <span class="badge-custom info" style="font-family: var(--font-en); font-size: 0.7rem; padding: 2px 7px;">
+                                                    7%
+                                                </span>
+                                            </td>
+                                        </tr>
+                                                                                                                    <tr data-id="8"
+                                            data-debt="3200"
+                                            data-search="rania hany younis رانيا هاني يونس rania hany younis 01067890123 8 الفيوم، مصر"
+                                            onclick="window.inspectPatient(8)">
+                                            <td>
+                                                <div style="display: flex; align-items: center; gap: 9px;">
+                                                    <div style="background: var(--primary-glow); color: var(--primary); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.84rem; flex-shrink: 0;">
+                                                        R
+                                                    </div>
+                                                    <div style="min-width: 0;">
+                                                        <strong style="color: var(--text-main); font-size: 0.85rem; display: block;">Rania Hany Younis</strong>
+                                                        <span style="font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-en);">#8</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td style="font-family: var(--font-en); font-size: 0.82rem; color: var(--text-muted); font-weight: 600; white-space: nowrap;">
+                                                01067890123
+                                            </td>
+                                            <td style="font-family: var(--font-en); font-weight: 800; color: var(--danger); white-space: nowrap;">
+                                                3,200.00 EGP
+                                            </td>
+                                            <td style="font-family: var(--font-en); color: var(--text-main); font-weight: 600; white-space: nowrap;">
+                                                8,000.00 EGP
+                                            </td>
+                                            <td style="white-space: nowrap;">
+                                                <span class="badge-custom info" style="font-family: var(--font-en); font-size: 0.7rem; padding: 2px 7px;">
+                                                    40%
+                                                </span>
+                                            </td>
+                                        </tr>
+                                                                                                                    <tr data-id="9"
+                                            data-debt="0"
+                                            data-search="amr galal elshafei عمرو جلال الشافعي amr galal elshafei 01145678901 9 أسيوط، مصر"
+                                            onclick="window.inspectPatient(9)">
+                                            <td>
+                                                <div style="display: flex; align-items: center; gap: 9px;">
+                                                    <div style="background: var(--primary-glow); color: var(--primary); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.84rem; flex-shrink: 0;">
+                                                        A
+                                                    </div>
+                                                    <div style="min-width: 0;">
+                                                        <strong style="color: var(--text-main); font-size: 0.85rem; display: block;">Amr Galal Elshafei</strong>
+                                                        <span style="font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-en);">#9</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td style="font-family: var(--font-en); font-size: 0.82rem; color: var(--text-muted); font-weight: 600; white-space: nowrap;">
+                                                01145678901
+                                            </td>
+                                            <td style="font-family: var(--font-en); font-weight: 800; color: var(--success); white-space: nowrap;">
+                                                0.00 EGP
+                                            </td>
+                                            <td style="font-family: var(--font-en); color: var(--text-main); font-weight: 600; white-space: nowrap;">
+                                                5,000.00 EGP
+                                            </td>
+                                            <td style="white-space: nowrap;">
+                                                <span class="badge-custom success" style="font-family: var(--font-en); font-size: 0.7rem; padding: 2px 7px;">
+                                                    0%
+                                                </span>
+                                            </td>
+                                        </tr>
+                                                                                                                    <tr data-id="10"
+                                            data-debt="0"
+                                            data-search="maha tarek eldesouky مها طارق الدسوقي maha tarek eldesouky 01278901234 10 بورسعيد، مصر"
+                                            onclick="window.inspectPatient(10)">
+                                            <td>
+                                                <div style="display: flex; align-items: center; gap: 9px;">
+                                                    <div style="background: var(--primary-glow); color: var(--primary); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.84rem; flex-shrink: 0;">
+                                                        M
+                                                    </div>
+                                                    <div style="min-width: 0;">
+                                                        <strong style="color: var(--text-main); font-size: 0.85rem; display: block;">Maha Tarek Eldesouky</strong>
+                                                        <span style="font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-en);">#10</span>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td style="font-family: var(--font-en); font-size: 0.82rem; color: var(--text-muted); font-weight: 600; white-space: nowrap;">
+                                                01278901234
+                                            </td>
+                                            <td style="font-family: var(--font-en); font-weight: 800; color: var(--success); white-space: nowrap;">
+                                                0.00 EGP
+                                            </td>
+                                            <td style="font-family: var(--font-en); color: var(--text-main); font-weight: 600; white-space: nowrap;">
+                                                7,000.00 EGP
+                                            </td>
+                                            <td style="white-space: nowrap;">
+                                                <span class="badge-custom success" style="font-family: var(--font-en); font-size: 0.7rem; padding: 2px 7px;">
+                                                    0%
+                                                </span>
+                                            </td>
+                                        </tr>
+                                                                        <tr id="patientsNoResultsRow" style="display: none;">
+                                        <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 1.5rem;">
+                                            No matching patient accounts found.
+                                        </td>
+                                    </tr>
+                                                            </tbody>
+                        </table>
+                    </div>
+
+                                            <div class="pagination-wrapper" style="margin-top: 0.9rem; display: flex; justify-content: center;">
+                            <nav>
+        <ul class="pagination">
+            
+                            <li class="page-item disabled" aria-disabled="true" aria-label="&laquo; Previous">
+                    <span class="page-link" aria-hidden="true">&lsaquo;</span>
+                </li>
+            
+            
+                            
+                
+                
+                                                                                        <li class="page-item active" aria-current="page"><span class="page-link">1</span></li>
+                                                                                                <li class="page-item"><a class="page-link" href="/rxflow-demo/en/patients?page=2">2</a></li>
+                                                                        
+            
+                            <li class="page-item">
+                    <a class="page-link" href="/rxflow-demo/en/patients?page=2" rel="next" aria-label="Next &raquo;">&rsaquo;</a>
+                </li>
+                    </ul>
+    </nav>
+
+                        </div>
+                                    </div>
+
+                <!-- Right 40%: Sticky Patient Profile & Credit Inspector -->
+                <aside class="widget-card pat-inspector-pane" id="patientInspectorCard">
+                    <div class="pat-insp-header">
+                        <div style="display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1;">
+                            <div class="pat-insp-avatar" id="patInspAvatar">-</div>
+                            <div style="min-width: 0; flex: 1;">
+                                <h3 id="patInspName" style="margin: 0; font-size: 0.98rem; font-weight: 800; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">-</h3>
+                                <span id="patInspMeta" style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 2px;">-</span>
+                            </div>
+                        </div>
+                        <span id="patInspUsageBadge" class="badge-custom info" style="font-size: 0.7rem; flex-shrink: 0;">-</span>
+                    </div>
+
+                    <!-- Debt vs Available Credit -->
+                    <div class="pat-insp-metrics">
+                        <div class="pat-insp-metric-box">
+                            <span>Outstanding Debt</span>
+                            <strong id="patInspDebt" style="color: var(--danger);">0.00</strong>
+                        </div>
+                        <div class="pat-insp-metric-box">
+                            <span>Available Credit</span>
+                            <strong id="patInspAvailable" style="color: var(--success);">0.00</strong>
+                        </div>
+                    </div>
+
+                    <!-- Credit Utilization Gauge -->
+                    <div class="pat-insp-gauge">
+                        <div class="pat-insp-gauge-head">
+                            <span>Credit Limit</span>
+                            <span id="patInspLimitRatio" style="font-family: var(--font-en); color: var(--text-main);">0 / 0</span>
+                        </div>
+                        <div class="pat-insp-gauge-track">
+                            <div class="pat-insp-gauge-fill" id="patInspProgressFill" style="width: 0%; background: var(--success);"></div>
+                        </div>
+                    </div>
+
+                    <!-- Contact & Account Metadata -->
+                    <div class="pat-insp-details">
+                        <div class="pat-insp-detail-row">
+                            <span><i class="fas fa-phone-alt"></i> Phone Number</span>
+                            <strong id="patInspPhone" style="font-family: var(--font-en);">-</strong>
+                        </div>
+                        <div class="pat-insp-detail-row">
+                            <span><i class="fas fa-id-card"></i> National ID</span>
+                            <strong id="patInspNationalId" style="font-family: var(--font-en);">-</strong>
+                        </div>
+                        <div class="pat-insp-detail-row">
+                            <span><i class="fas fa-envelope"></i> Email Address</span>
+                            <strong id="patInspEmail" style="font-family: var(--font-en);">-</strong>
+                        </div>
+                        <div class="pat-insp-detail-row">
+                            <span><i class="fas fa-map-marker-alt"></i> Detailed Address</span>
+                            <strong id="patInspAddress">-</strong>
+                        </div>
+                        <div class="pat-insp-detail-row">
+                            <span><i class="fas fa-clock"></i> Last Activity Date</span>
+                            <strong id="patInspLastActivity" style="font-family: var(--font-en);">-</strong>
+                        </div>
+                    </div>
+
+                    <!-- Inspector Action Controls -->
+                    <div class="pat-insp-actions">
+                        <button type="button" class="btn-primary pat-insp-action-btn" id="patInspCollectBtn" style="background: var(--success); border-color: var(--success);">
+                            <i class="fas fa-hand-holding-usd"></i> Collect Payment
+                        </button>
+                        <a href="#" class="btn-primary pat-insp-action-btn" id="patInspStatementBtn">
+                            <i class="fas fa-file-alt"></i> Statement
+                        </a>
+                        <a href="#" class="btn-secondary pat-insp-action-btn" id="patInspAlertBtn" style="color: var(--warning-text); border-color: var(--warning);">
+                            <i class="fas fa-paper-plane"></i> Alert
+                        </a>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    
+    <div class="modal" id="addPatientModal">
+    <div class="modal-content" style="max-width: 500px; max-height: 85vh; overflow-y: auto;">
+        <button class="modal-close" onclick="closeModal('addPatientModal')"><i class="fas fa-times"></i></button>
+        <h3 style="margin-bottom: 1.25rem; color: var(--primary);"><i class="fas fa-user-plus"></i>
+            Open Credit Account for New Patient</h3>
+        <form id="addPatientForm">
+            <input type="hidden" name="_token" value="WSuATqi3TV95iWmbpSiYE53EXlCYQv6CM3E800Fv" autocomplete="off">            <div class="form-group">
+                <label for="patNameAr">Full Name (Arabic)</label>
+                <input type="text" id="patNameAr" name="patient_name_ar" class="form-control"
+                    placeholder="أحمد محمد علي">
+                <span class="error-msg"
+                    style="color: var(--danger); font-size: 0.75rem; margin-top: 4px; display: block;"
+                    id="nameArError"></span>
+            </div>
+            <div class="form-group">
+                <label for="patNameEn">Full Name (English)</label>
+                <input type="text" id="patNameEn" name="patient_name_en" class="form-control"
+                    placeholder="Ahmed Mohamed Ali">
+                <span class="error-msg"
+                    style="color: var(--danger); font-size: 0.75rem; margin-top: 4px; display: block;"
+                    id="nameEnError"></span>
+            </div>
+            <div class="form-group">
+                <label for="patPhone">Phone Number</label>
+                <input type="text" id="patPhone" name="patient_phone" class="form-control" placeholder="010XXXXXXXX">
+                <span class="error-msg"
+                    style="color: var(--danger); font-size: 0.75rem; margin-top: 4px; display: block;"
+                    id="phoneError"></span>
+            </div>
+            <div class="form-group">
+                <label for="patNationalId">National ID</label>
+                <input type="text" id="patNationalId" name="patient_national_id" class="form-control"
+                    placeholder="29XXXXXXXXXXXX" maxlength="14">
+                <span class="error-msg"
+                    style="color: var(--danger); font-size: 0.75rem; margin-top: 4px; display: block;"
+                    id="nationalIdError"></span>
+            </div>
+            <div class="form-group">
+                <label for="patEmail">Email Address</label>
+                <input type="email" id="patEmail" name="patient_email" class="form-control"
+                    placeholder="example@domain.com">
+                <span class="error-msg"
+                    style="color: var(--danger); font-size: 0.75rem; margin-top: 4px; display: block;"
+                    id="emailError"></span>
+            </div>
+            <div class="form-group">
+                <label for="patAddress">Detailed Address</label>
+                <input type="text" id="patAddress" name="patient_address" class="form-control"
+                    placeholder="Branch Address">
+                <span class="error-msg"
+                    style="color: var(--danger); font-size: 0.75rem; margin-top: 4px; display: block;"
+                    id="addressError"></span>
+            </div>
+            <div class="form-group">
+                <label for="patCreditLimit">Maximum Credit Limit</label>
+                <input type="number" id="patCreditLimit" name="patient_credit_limit" class="form-control" value="1000"
+                    min="100">
+                <small
+                    style="color: var(--text-muted); font-size: 0.72rem; margin-top: 4px; display: block;">The maximum debt allowed for this patient before freezing credit sales</small>
+                <span class="error-msg"
+                    style="color: var(--danger); font-size: 0.75rem; margin-top: 4px; display: block;"
+                    id="creditLimitError"></span>
+            </div>
+            <button type="submit" class="btn-primary"
+                style="width: 100%; margin-top: 10px;">Create Account &amp; Activate Credit</button>
+        </form>
+    </div>
+</div>
+    <div class="modal" id="collectPaymentModal">
+    <div class="modal-content" style="max-width: 420px;">
+        <button class="modal-close" onclick="closeModal('collectPaymentModal')"><i class="fas fa-times"></i></button>
+        <h3 style="margin-bottom: 1.25rem; color: var(--success);"><i class="fas fa-hand-holding-usd"></i>
+            Collect Debt Payment</h3>
+        <form id="collectPaymentForm">
+            <input type="hidden" name="_token" value="WSuATqi3TV95iWmbpSiYE53EXlCYQv6CM3E800Fv" autocomplete="off">            <input type="hidden" id="collectPatientId" name="patient_id">
+            <input type="hidden" id="collectPatientDebt" name="patients[debt]">
+            <div
+                style="background: var(--bg-app); padding: 12px; border-radius: 8px; border: 1px solid var(--panel-border); margin-bottom: 15px;">
+                <span
+                    style="font-size: 0.78rem; color: var(--text-muted); display: block; margin-bottom: 3px;">Patient:</span>
+                <strong style="font-size: 0.95rem; color: var(--text-main);" id="collectPatientName">-</strong><br>
+                <span
+                    style="font-size: 0.78rem; color: var(--text-muted); display: block; margin-top: 8px; margin-bottom: 3px;">Current Debt:</span>
+                <strong style="font-size: 1.2rem; color: var(--danger); font-family: var(--font-en);"
+                    id="collectCurrentDebt">0.00 EGP</strong>
+            </div>
+
+            <div class="form-group">
+                <label for="collectAmount">Paid Amount</label>
+                <input type="number" id="collectAmount" name="amount" class="form-control" min="1" step="0.5">
+            </div>
+            <span></span>
+
+            <div class="form-group">
+                <label for="collectMethod">Payment Method</label>
+                <select id="collectMethod" name="payment_method" class="form-control">
+                    <option value="cash">💵 Cash</option>
+                    <option value="card">💳 Card</option>
+                    <option value="digital">📱 Digital</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="collectNotes">Notes / Transaction Number</label>
+                <input type="text" id="collectNotes" name="notes" class="form-control" placeholder="...">
+            </div>
+
+            <button type="submit" class="btn-primary"
+                style="width: 100%; margin-top: 10px; background: var(--success); border-color: var(--success);">Confirm Collection &amp; Payment</button>
+        </form>
+    </div>
+</div>
+
+</div><!-- /.app-container -->
+
+        <!-- Command Search & Quick Options Modal (Triggered from Top-Nav or Ctrl+K) -->
+    <div class="modal" id="rxCommandSearchModal" aria-hidden="true">
+        <div class="modal-content rx-cmd-modal-content">
+            <div class="rx-cmd-header">
+                <div class="rx-cmd-input-row">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="globalSearchInput" autocomplete="off"
+                        placeholder="Search medications, barcode, patients, or jump to any screen..."
+                        oninput="window.handleCommandModalInput(this.value)"
+                        onkeyup="window.handleGlobalSearch(this.value)">
+                    <button type="button" class="rx-cmd-close-kbd" onclick="window.closeCommandSearchModal()">Esc</button>
+                </div>
+
+                <!-- Ready Search Scope Options -->
+                <div class="rx-cmd-filters" id="rxCmdFilterPills">
+                    <button type="button" class="rx-cmd-filter-pill active" data-scope="all" onclick="window.setCommandSearchScope('all', this)">
+                        <i class="fas fa-border-all"></i> All
+                    </button>
+                    <button type="button" class="rx-cmd-filter-pill" data-scope="products" onclick="window.setCommandSearchScope('products', this)">
+                        <i class="fas fa-pills"></i> Medications
+                    </button>
+                    <button type="button" class="rx-cmd-filter-pill" data-scope="pages" onclick="window.setCommandSearchScope('pages', this)">
+                        <i class="fas fa-compass"></i> Pages &amp; Actions
+                    </button>
+                    <button type="button" class="rx-cmd-filter-pill" data-scope="patients" onclick="window.setCommandSearchScope('patients', this)">
+                        <i class="fas fa-users"></i> Patients
+                    </button>
+                </div>
+            </div>
+
+            <div class="rx-cmd-body">
+                <div>
+                    <p class="rx-cmd-section-label"><i class="fas fa-bolt"></i> Quick Search Presets &amp; Shortcuts</p>
+                    <div class="rx-cmd-quick-chips">
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.applyCommandPreset('Panadol', 'products')">
+                            <i class="fas fa-pills"></i> Panadol
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.applyCommandPreset('Augmentin', 'products')">
+                            <i class="fas fa-capsules"></i> Augmentin
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.location.href='/rxflow-demo/en/inventory'">
+                            <i class="fas fa-boxes"></i> Inventory &amp; Shortages
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.location.href='/rxflow-demo/en/pos'">
+                            <i class="fas fa-cash-register"></i> New POS Sale
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.location.href='/rxflow-demo/en/prescription'">
+                            <i class="fas fa-file-medical"></i> Prescriptions
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.location.href='/rxflow-demo/en/patients'">
+                            <i class="fas fa-file-invoice-dollar"></i> Patient Accounts
+                        </button>
+                    </div>
+                </div>
+
+                <div id="rxCmdResultsSection">
+                    <p class="rx-cmd-section-label" id="rxCmdResultsLabel"><i class="fas fa-list"></i> Results &amp; Destinations</p>
+                    <div class="rx-cmd-results-list" id="rxCmdResultsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- AI Copilot Chat Trigger -->
+    <div class="ai-trigger" onclick="window.toggleAIChat()">
+        <i class="fas fa-robot"></i>
+        <span class="ping-dot"></span>
+    </div>
+    
+    <!-- AI Copilot Chat Window -->
+    <div class="ai-chat-window" id="aiChatWindow">
+        <div class="ai-chat-header">
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-robot" style="color: white;"></i>
+                <div>
+                    <h4 style="margin: 0; font-size: 0.85rem; color: white;">Smart Assistant (RxBot)</h4>
+                    <span style="font-size: 0.65rem; color: #e0f2fe; display: block;">Connected to live data</span>
+                </div>
+            </div>
+            <button class="modal-close" style="position: static; font-size: 1rem; color: white; background: transparent; border: none; cursor: pointer;" onclick="window.toggleAIChat()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="ai-chat-body" id="aiChatBody">
+            <!-- Messages injected dynamically -->
+        </div>
+        <div class="ai-chat-input-area" style="display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--panel-border); background: var(--bg-panel); align-items: center;">
+            <input type="text" id="aiChatInput" class="form-control" placeholder="Ask RxBot about shortages, today&#039;s sales..." onkeydown="window.handleAIChatKey(event)" style="flex-grow: 1; margin: 0; height: 42px;">
+            <button class="btn-primary" style="padding: 10px; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin: 0; background: var(--primary); border-color: var(--primary);" onclick="window.sendAIChat()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Common Shared Scripts -->
+    <script>
+(function () {
+    "use strict";
+
+    let cmdScope = "all";
+    let searchTimer = null;
+    let remoteProducts = [];
+
+    const isAr = () => (document.documentElement.lang || "ar") === "ar";
+
+    function getPagesCatalog() {
+        const ar = isAr();
+        return [
+            { title: ar ? "الرئيسية واللوحة التحليلية" : "Dashboard", sub: ar ? "نظرة عامة ومؤشرات الأداء" : "KPI overview & analytics", href: "/dashboard", icon: "fas fa-chart-line", keys: "dashboard home رئيسية لوحة تحكم مؤشرات" },
+            { title: ar ? "نقطة البيع (الكاشير POS)" : "Point of Sale (POS)", sub: ar ? "فواتير البيع السريعة والباركود" : "Fast checkout & barcode", href: "/pos", icon: "fas fa-cash-register", keys: "pos sale cashier بيع كاشير فاتورة نقطة" },
+            { title: ar ? "إدارة الروشتات الطبية" : "Prescriptions", sub: ar ? "تسجيل وصرف الروشتات" : "Manage & dispense prescriptions", href: "/prescription", icon: "fas fa-file-medical", keys: "prescription روشتات روشتة صرف طبي" },
+            { title: ar ? "المخزون والأدوية" : "Inventory & Batches", sub: ar ? "دليل الأدوية والنواقص والصلاحيات" : "Directory, shortages & expiry", href: "/inventory", icon: "fas fa-boxes", keys: "inventory stock drugs medicines batches مخزون ادوية نواقص صلاحية" },
+            { title: ar ? "حسابات المرضى والآجل" : "Patients & Credit", sub: ar ? "المديونيات والتحصيل وكشوف الحساب" : "Debt accounts & statements", href: "/patients", icon: "fas fa-file-invoice-dollar", keys: "patients debt credit مرضى عملاء اجل مديونية تحصيل" },
+            { title: ar ? "المشتريات والموردين" : "Purchases & Suppliers", sub: ar ? "فواتير التوريد وحسابات الشركات" : "Purchase invoices & suppliers", href: "/purchases", icon: "fas fa-truck", keys: "purchases suppliers invoices مشتريات موردين توريد" },
+            { title: ar ? "التقارير والتدقيق" : "Reports & Audit", sub: ar ? "المبيعات والأرباح وسجل الحركات" : "Sales, profits & activity trail", href: "/reports", icon: "fas fa-chart-pie", keys: "reports sales profit audit تقارير ارباح مبيعات" },
+            { title: ar ? "الورديات والمصاريف" : "Shifts & Expenses", sub: ar ? "صندوق الدرج والمصروفات اليومية" : "Cash drawer & daily expenses", href: "/shifts", icon: "fas fa-clock", keys: "shifts expenses drawer ورديات مصاريف درج" },
+            { title: ar ? "الفروع والحضور" : "Branches & Attendance", sub: ar ? "إدارة الفروع وسجل الحضور" : "Manage branches & attendance", href: "/branches", icon: "fas fa-store", keys: "branches attendance فروع حضور انصراف" },
+            { title: ar ? "مساعد الذكاء الاصطناعي (RxBot)" : "AI Copilot", sub: ar ? "تحليل فوري لبيانات الصيدلية" : "Live pharmacy AI assistant", href: "/chatbot", icon: "fas fa-robot", keys: "ai chatbot copilot rxbot ذكاء مساعد شات" },
+            { title: ar ? "الرسائل والتنبيهات" : "Messages", sub: ar ? "التواصل والرسائل الصادرة" : "Outbox messages & SMS", href: "/messages", icon: "fas fa-paper-plane", keys: "messages whatsapp sms رسائل واتساب" },
+            { title: ar ? "مركز الإشعارات" : "Notifications", sub: ar ? "تنبيهات النواقص وانتهاء الصلاحية" : "Expiry & low stock alerts", href: "/notifications", icon: "fas fa-bell", keys: "notifications alerts اشعارات تنبيهات" },
+            { title: ar ? "المستخدمين والصلاحيات" : "Users & Roles", sub: ar ? "طاقم العمل وأدوار الوصول" : "Staff & access permissions", href: "/users", icon: "fas fa-users-cog", keys: "users staff roles صلاحيات مستخدمين موظفين" },
+            { title: ar ? "الملف الشخصي" : "My Profile", sub: ar ? "تعديل البيانات وكلمة المرور" : "Account info & security", href: "/profile", icon: "fas fa-user-circle", keys: "profile password حسابي ملف شخصي" },
+            { title: ar ? "إعدادات المنصة" : "Settings", sub: ar ? "الهوية واللغة والإعدادات العامة" : "General preferences & config", href: "/settings", icon: "fas fa-cog", keys: "settings config اعدادات لغة عملة" },
+        ];
+    }
+
+    function escapeHtml(str) {
+        return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    window.selectCommandProduct = function (productId, name) {
+        if (typeof window.addToCart === "function" && window.location.pathname.includes("/pos")) {
+            window.addToCart(productId);
+            window.closeCommandSearchModal();
+            return;
+        }
+        window.location.href = (window.__rxDemoUrl ? window.__rxDemoUrl("/pos") : "/rxflow-demo/pos");
+    };
+
+    function renderCommandResults(query) {
+        const listEl = document.getElementById("rxCmdResultsList");
+        const labelEl = document.getElementById("rxCmdResultsLabel");
+        if (!listEl) return;
+
+        const q = (query || "").trim().toLowerCase();
+        const ar = isAr();
+        const htmlParts = [];
+
+        // 1. Products (remote /pos/search or local window.products)
+        if (cmdScope === "all" || cmdScope === "products") {
+            let matchedProducts = [];
+            if (remoteProducts.length > 0 && q.length >= 2) {
+                matchedProducts = remoteProducts;
+            } else if (Array.isArray(window.products) && window.products.length > 0) {
+                matchedProducts = q
+                    ? window.products.filter((p) =>
+                        (p.tradeName || "").toLowerCase().includes(q) ||
+                        (p.scientificName || "").toLowerCase().includes(q) ||
+                        (p.barcode || "").toLowerCase().includes(q)
+                    )
+                    : window.products.slice(0, 4);
+            }
+
+            matchedProducts.slice(0, 6).forEach((p) => {
+                const price = p.sellingPrice ?? p.prices?.[0]?.val ?? 0;
+                const stock = p.stock ?? p.boxQty ?? 0;
+                const isPos = window.location.pathname.includes("/pos") && typeof window.addToCart === "function";
+                const actionHint = isPos ? (ar ? "إضافة للسلة" : "Add to Cart") : (ar ? "فتح في POS" : "Open POS");
+                htmlParts.push(`
+                    <button type="button" class="rx-cmd-result-item" onclick="window.selectCommandProduct(${Number(p.id)}, '${escapeHtml(p.tradeName)}')">
+                        <div class="rx-cmd-result-main">
+                            <div class="rx-cmd-result-icon"><i class="fas fa-pills"></i></div>
+                            <div style="min-width: 0;">
+                                <div class="rx-cmd-result-title">${escapeHtml(p.tradeName)}</div>
+                                <div class="rx-cmd-result-sub">${escapeHtml(p.scientificName || p.activeIngredient || "")} • ${ar ? "المخزون:" : "Stock:"} ${stock} • ${Number(price).toFixed(2)} ${ar ? "ج.م" : "EGP"}</div>
+                            </div>
+                        </div>
+                        <span class="badge-custom info">${actionHint}</span>
+                    </button>
+                `);
+            });
+        }
+
+        // 2. Patients (from window.patients if available)
+        if ((cmdScope === "all" || cmdScope === "patients") && Array.isArray(window.patients) && window.patients.length > 0) {
+            const matchedPatients = q
+                ? window.patients.filter((pt) =>
+                    (pt.name || "").toLowerCase().includes(q) ||
+                    (pt.phone || "").toLowerCase().includes(q)
+                )
+                : window.patients.slice(0, 3);
+
+            matchedPatients.slice(0, 4).forEach((pt) => {
+                htmlParts.push(`
+                    <a href="/rxflow-demo/en/patients" class="rx-cmd-result-item" onclick="window.closeCommandSearchModal()">
+                        <div class="rx-cmd-result-main">
+                            <div class="rx-cmd-result-icon" style="background: var(--success-bg); color: var(--success);"><i class="fas fa-user"></i></div>
+                            <div style="min-width: 0;">
+                                <div class="rx-cmd-result-title">${escapeHtml(pt.name)}</div>
+                                <div class="rx-cmd-result-sub">${escapeHtml(pt.phone || "")} • ${ar ? "المديونية:" : "Debt:"} ${Number(pt.debt ?? 0).toFixed(2)} ${ar ? "ج.م" : "EGP"}</div>
+                            </div>
+                        </div>
+                        <span class="badge-custom success">${ar ? "حساب مريض" : "Patient"}</span>
+                    </a>
+                `);
+            });
+        }
+
+        // 3. Pages & Quick Jumps
+        if (cmdScope === "all" || cmdScope === "pages") {
+            const pages = getPagesCatalog().filter((pg) =>
+                !q || pg.title.toLowerCase().includes(q) || pg.sub.toLowerCase().includes(q) || pg.keys.toLowerCase().includes(q)
+            );
+            pages.slice(0, q ? 6 : 5).forEach((pg) => {
+                htmlParts.push(`
+                    <a href="${pg.href}" class="rx-cmd-result-item" onclick="window.closeCommandSearchModal()">
+                        <div class="rx-cmd-result-main">
+                            <div class="rx-cmd-result-icon"><i class="${pg.icon}"></i></div>
+                            <div style="min-width: 0;">
+                                <div class="rx-cmd-result-title">${escapeHtml(pg.title)}</div>
+                                <div class="rx-cmd-result-sub">${escapeHtml(pg.sub)}</div>
+                            </div>
+                        </div>
+                        <i class="fas ${ar ? "fa-arrow-left" : "fa-arrow-right"}" style="color: var(--text-muted); font-size: 0.8rem;"></i>
+                    </a>
+                `);
+            });
+        }
+
+        if (labelEl) {
+            labelEl.innerHTML = `<i class="fas fa-list"></i> ${q ? (ar ? `نتائج البحث عن "${escapeHtml(query.trim())}"` : `Results for "${escapeHtml(query.trim())}"`) : (ar ? "النتائج والوصول السريع" : "Suggestions & Destinations")}`;
+        }
+
+        if (htmlParts.length === 0) {
+            listEl.innerHTML = `<div style="padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.84rem;">${ar ? "لم يتم العثور على نتائج مطابقة — جرّب اختيار تصنيف آخر أو الانتقال لدليل الأدوية." : "No matching results found — try another filter or open Inventory."}</div>`;
+            return;
+        }
+
+        listEl.innerHTML = htmlParts.join("");
+    }
+
+    window.handleCommandModalInput = function (val) {
+        renderCommandResults(val);
+
+        const q = (val || "").trim();
+        if (q.length < 2 || (cmdScope !== "all" && cmdScope !== "products")) {
+            remoteProducts = [];
+            return;
+        }
+
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(async () => {
+            try {
+                const res = await fetch(`/pos/search?q=${encodeURIComponent(q)}`, {
+                    headers: { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" }
+                });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data.success && Array.isArray(data.products)) {
+                    remoteProducts = data.products;
+                    const currentInput = document.getElementById("globalSearchInput")?.value || "";
+                    if (currentInput.trim() === q) {
+                        renderCommandResults(currentInput);
+                    }
+                }
+            } catch (e) {}
+        }, 220);
+    };
+
+    window.setCommandSearchScope = function (scope, btnEl) {
+        cmdScope = scope || "all";
+        document.querySelectorAll("#rxCmdFilterPills .rx-cmd-filter-pill").forEach((b) => b.classList.remove("active"));
+        if (btnEl) {
+            btnEl.classList.add("active");
+        } else {
+            document.querySelector(`#rxCmdFilterPills .rx-cmd-filter-pill[data-scope="${cmdScope}"]`)?.classList.add("active");
+        }
+        const input = document.getElementById("globalSearchInput");
+        window.handleCommandModalInput(input?.value || "");
+        input?.focus();
+    };
+
+    window.applyCommandPreset = function (query, scope) {
+        if (scope) window.setCommandSearchScope(scope);
+        const input = document.getElementById("globalSearchInput");
+        if (input) {
+            input.value = query;
+            window.handleCommandModalInput(query);
+            if (typeof window.handleGlobalSearch === "function") {
+                window.handleGlobalSearch(query);
+            }
+            input.focus();
+        }
+    };
+
+    window.openCommandSearchModal = function () {
+        const modal = document.getElementById("rxCommandSearchModal");
+        if (!modal) return;
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+        const input = document.getElementById("globalSearchInput");
+        renderCommandResults(input?.value || "");
+        setTimeout(() => input?.focus(), 40);
+    };
+
+    window.closeCommandSearchModal = function () {
+        const modal = document.getElementById("rxCommandSearchModal");
+        if (!modal) return;
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+    };
+
+    // Ctrl+K / Cmd+K shortcut + Escape
+    document.addEventListener("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            const modal = document.getElementById("rxCommandSearchModal");
+            if (modal?.classList.contains("active")) {
+                window.closeCommandSearchModal();
+            } else {
+                window.openCommandSearchModal();
+            }
+        } else if (e.key === "Escape") {
+            window.closeCommandSearchModal();
+        }
+    });
+})();
+</script>
+            <script>
+    window.CoreAjax = {
+        fetchHeaderNotifications: async function () {
+            const response = await fetch("/notifications/data", {
+                headers: {
+                    "Accept": "application/json",
+                    "X-Requested-With": "XMLHttpRequest",
+                },
+            });
+            if (!response.ok) throw new Error("Failed to fetch notifications");
+            return response.json();
+        },
+
+        markAllNotificationsRead: async function () {
+            const response = await fetch("/notifications/read-all", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                    "X-CSRF-TOKEN": "WSuATqi3TV95iWmbpSiYE53EXlCYQv6CM3E800Fv",
+                },
+            });
+            if (!response.ok) throw new Error("Failed to mark notifications as read");
+            return response.json();
+        },
+
+        sendAIChat: async function (message) {
+            const response = await fetch("/chatbot/send", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                    "X-CSRF-TOKEN": "WSuATqi3TV95iWmbpSiYE53EXlCYQv6CM3E800Fv",
+                },
+                body: JSON.stringify({ message: message }),
+            });
+            if (!response.ok) throw new Error("Server error");
+            return response.json();
+        },
+    };
+</script>
+        <script src="/rxflow-demo/js/core.js?v=1797082240"></script>
+        
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+    
+    <script>
+        window.patientsMap = {"1":{"id":1,"name":"Ahmed Mohamed Ali","phone":"01012345678","nationalId":"29001011234567","email":"ahmed.ali@example.com","address":"\u0627\u0644\u0642\u0627\u0647\u0631\u0629\u060c \u0645\u0635\u0631","debt":0,"creditLimit":5000,"code":1,"lastActivity":"No activity"},"2":{"id":2,"name":"Sara Mahmoud Hassan","phone":"01122334455","nationalId":"29505121234568","email":"sara.hassan@example.com","address":"\u0627\u0644\u062c\u064a\u0632\u0629\u060c \u0645\u0635\u0631","debt":0,"creditLimit":3000,"code":2,"lastActivity":"No activity"},"3":{"id":3,"name":"Mohamed Abdelrahman Elsayed","phone":"01234567890","nationalId":"28803151234569","email":"mohamed.elsayed@example.com","address":"\u0627\u0644\u0625\u0633\u0643\u0646\u062f\u0631\u064a\u0629\u060c \u0645\u0635\u0631","debt":450.5,"creditLimit":10000,"code":3,"lastActivity":"No activity"},"4":{"id":4,"name":"Fatma Ibrahim Mostafa","phone":"01555667788","nationalId":"29307221234570","email":"fatma.mostafa@example.com","address":"\u0627\u0644\u0645\u0646\u0635\u0648\u0631\u0629\u060c \u0645\u0635\u0631","debt":1200,"creditLimit":2000,"code":4,"lastActivity":"No activity"},"5":{"id":5,"name":"Khaled Waleed Elgarhy","phone":"01009876543","nationalId":"28511301234571","email":"khaled.elgarhy@example.com","address":"\u0637\u0646\u0637\u0627\u060c \u0645\u0635\u0631","debt":0,"creditLimit":4000,"code":5,"lastActivity":"No activity"},"6":{"id":6,"name":"Mona Adel Abdullah","phone":"01112223334","nationalId":"29109091234572","email":"mona.abdullah@example.com","address":"\u0627\u0644\u0632\u0642\u0627\u0632\u064a\u0642\u060c \u0645\u0635\u0631","debt":250,"creditLimit":6000,"code":6,"lastActivity":"No activity"},"7":{"id":7,"name":"Youssef Sherif Elbadry","phone":"01223344556","nationalId":"29904041234573","email":"youssef.elbadry@example.com","address":"\u062f\u0645\u064a\u0627\u0637\u060c \u0645\u0635\u0631","debt":100,"creditLimit":1500,"code":7,"lastActivity":"No activity"},"8":{"id":8,"name":"Rania Hany Younis","phone":"01067890123","nationalId":"29712121234574","email":"rania.younis@example.com","address":"\u0627\u0644\u0641\u064a\u0648\u0645\u060c \u0645\u0635\u0631","debt":3200,"creditLimit":8000,"code":8,"lastActivity":"No activity"},"9":{"id":9,"name":"Amr Galal Elshafei","phone":"01145678901","nationalId":"28208181234575","email":"amr.elshafei@example.com","address":"\u0623\u0633\u064a\u0648\u0637\u060c \u0645\u0635\u0631","debt":0,"creditLimit":5000,"code":9,"lastActivity":"No activity"},"10":{"id":10,"name":"Maha Tarek Eldesouky","phone":"01278901234","nationalId":"29410101234576","email":"maha.eldesouky@example.com","address":"\u0628\u0648\u0631\u0633\u0639\u064a\u062f\u060c \u0645\u0635\u0631","debt":0,"creditLimit":7000,"code":10,"lastActivity":"No activity"}};
+        let activePatientFilter = 'all';
+        let activeInspectPatientId = null;
+
+        // Modal management
+        window.showAddPatientModal = function () {
+            $('#addPatientForm')[0].reset();
+            $('#addPatientModal').addClass('active');
+        };
+
+        window.openCollectModal = function (id, name, debt) {
+            const isAr = document.documentElement.lang === 'ar';
+            const currency = isAr ? "ج.م" : "EGP";
+
+            $('#collectPatientId').val(id);
+            $('#collectPatientName').text(name);
+            $('#collectCurrentDebt').text(parseFloat(debt).toFixed(2) + " " + currency);
+            $('#collectPatientDebt').val(debt);
+            $('#collectAmount').val('');
+            $('#collectAmount').attr('max', debt);
+            $('#collectNotes').val('');
+
+            $('#collectPaymentModal').addClass('active');
+        };
+
+        window.closeModal = function (modalId) {
+            $('#' + modalId).removeClass('active');
+        };
+
+        window.inspectPatient = function (patientId) {
+            const pat = window.patientsMap && window.patientsMap[patientId];
+            if (!pat) return;
+
+            activeInspectPatientId = Number(pat.id);
+            const isAr = document.documentElement.lang === 'ar';
+            const currency = isAr ? 'ج.م' : 'EGP';
+
+            document.querySelectorAll('#patientsTableBody tr[data-id]').forEach(row => {
+                row.classList.toggle('pat-row-selected', Number(row.getAttribute('data-id')) === activeInspectPatientId);
+            });
+
+            const firstChar = Array.from(pat.name || 'P')[0] || 'P';
+            const avatarEl = document.getElementById('patInspAvatar');
+            if (avatarEl) avatarEl.innerText = firstChar;
+
+            const nameEl = document.getElementById('patInspName');
+            if (nameEl) nameEl.innerText = pat.name || '-';
+
+            const metaEl = document.getElementById('patInspMeta');
+            if (metaEl) metaEl.innerText = `#${pat.code || pat.id}` + (pat.address ? ` · ${pat.address}` : '');
+
+            const debt = Number(pat.debt || 0);
+            const limit = Number(pat.creditLimit || 0);
+            const available = Math.max(0, limit - debt);
+            const pct = limit > 0 ? Math.min(100, Math.round((debt / limit) * 100)) : 0;
+
+            const usageClass = debt <= 0 ? 'success' : (pct >= 80 ? 'danger' : (pct >= 50 ? 'warning' : 'info'));
+            const badgeEl = document.getElementById('patInspUsageBadge');
+            if (badgeEl) {
+                badgeEl.className = `badge-custom ${usageClass}`;
+                badgeEl.style.fontSize = '0.7rem';
+                badgeEl.innerText = debt <= 0
+                    ? (isAr ? 'مسدد بالكامل' : 'Cleared')
+                    : `${pct}% ${isAr ? 'مستخدم' : 'Used'}`;
+            }
+
+            const debtEl = document.getElementById('patInspDebt');
+            if (debtEl) {
+                debtEl.innerText = `${debt.toFixed(2)} ${currency}`;
+                debtEl.style.color = debt > 0 ? 'var(--danger)' : 'var(--success)';
+            }
+
+            const availEl = document.getElementById('patInspAvailable');
+            if (availEl) availEl.innerText = `${available.toFixed(2)} ${currency}`;
+
+            const ratioEl = document.getElementById('patInspLimitRatio');
+            if (ratioEl) ratioEl.innerText = `${debt.toFixed(0)} / ${limit.toFixed(0)} ${currency}`;
+
+            const fillEl = document.getElementById('patInspProgressFill');
+            if (fillEl) {
+                fillEl.style.width = `${pct}%`;
+                fillEl.style.background = debt <= 0
+                    ? 'var(--success)'
+                    : pct >= 80
+                        ? 'var(--danger)'
+                        : pct >= 50
+                            ? 'var(--warning)'
+                            : 'var(--primary)';
+            }
+
+            const phoneEl = document.getElementById('patInspPhone');
+            if (phoneEl) phoneEl.innerText = pat.phone || '-';
+
+            const nidEl = document.getElementById('patInspNationalId');
+            if (nidEl) nidEl.innerText = pat.nationalId || '-';
+
+            const emailEl = document.getElementById('patInspEmail');
+            if (emailEl) emailEl.innerText = pat.email || '-';
+
+            const addrEl = document.getElementById('patInspAddress');
+            if (addrEl) addrEl.innerText = pat.address || '-';
+
+            const lastEl = document.getElementById('patInspLastActivity');
+            if (lastEl) lastEl.innerText = pat.lastActivity || '-';
+
+            const collectBtn = document.getElementById('patInspCollectBtn');
+            if (collectBtn) {
+                if (debt > 0) {
+                    collectBtn.disabled = false;
+                    collectBtn.style.opacity = '1';
+                    collectBtn.style.cursor = 'pointer';
+                    collectBtn.onclick = () => window.openCollectModal(pat.id, pat.name, pat.debt);
+                } else {
+                    collectBtn.disabled = true;
+                    collectBtn.style.opacity = '0.45';
+                    collectBtn.style.cursor = 'not-allowed';
+                    collectBtn.onclick = null;
+                }
+            }
+
+            const stmtBtn = document.getElementById('patInspStatementBtn');
+            if (stmtBtn) stmtBtn.href = `/patients/${pat.id}/statement`;
+
+            const alertBtn = document.getElementById('patInspAlertBtn');
+            if (alertBtn) alertBtn.href = `/messages?type=patient&id=${pat.id}`;
+        };
+
+        window.setPatientFilter = function (filterKey, btnEl) {
+            activePatientFilter = filterKey || 'all';
+            document.querySelectorAll('#patFilterPills .pat-filter-pill').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            if (btnEl) btnEl.classList.add('active');
+            window.filterPatientsTable();
+        };
+
+        // Client-side filter by debt state + query
+        window.filterPatientsTable = function () {
+            const input = document.getElementById("patientSearchInput");
+            const query = (input ? input.value : "").trim().toLowerCase();
+            const rows = document.querySelectorAll("#patientsTableBody tr[data-id]");
+            let visibleCount = 0;
+            let firstVisibleId = null;
+            let activeStillVisible = false;
+
+            rows.forEach(row => {
+                const hay = (row.getAttribute("data-search") || row.innerText).toLowerCase();
+                const debt = Number(row.getAttribute("data-debt") || 0);
+                const matchesSearch = !query || hay.includes(query);
+                const matchesFilter =
+                    activePatientFilter === 'all' ||
+                    (activePatientFilter === 'debt' && debt > 0) ||
+                    (activePatientFilter === 'cleared' && debt <= 0);
+
+                const show = matchesSearch && matchesFilter;
+                row.style.display = show ? "" : "none";
+                if (show) {
+                    visibleCount++;
+                    const rowId = Number(row.getAttribute("data-id"));
+                    if (firstVisibleId === null) firstVisibleId = rowId;
+                    if (activeInspectPatientId === rowId) activeStillVisible = true;
+                }
+            });
+
+            const noRes = document.getElementById("patientsNoResultsRow");
+            if (noRes) {
+                noRes.style.display = rows.length > 0 && visibleCount === 0 ? "" : "none";
+            }
+
+            if (!activeStillVisible && firstVisibleId !== null) {
+                window.inspectPatient(firstVisibleId);
+            }
+        };
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const firstRow = document.querySelector("#patientsTableBody tr[data-id]");
+            if (firstRow) {
+                window.inspectPatient(Number(firstRow.getAttribute("data-id")));
+            }
+        });
+    </script>
+    <script>
+        $(document).ready(function () {
+            // Register custom regex validator method
+            $.validator.addMethod("regex", function (value, element, regexp) {
+                var re = new RegExp(regexp);
+                return this.optional(element) || re.test(value);
+            }, "Format invalid");
+
+            $('#addPatientForm').validate({
+                rules: {
+                    patient_name_ar: {
+                        required: true,
+                        minlength: 5
+                    },
+                    patient_name_en: {
+                        required: true,
+                        minlength: 5
+                    },
+                    patient_phone: {
+                        required: true,
+                        regex: /^(?:(?:\+20|0020|20)0?1[0125][0-9]{8}|01[0125][0-9]{8})$/
+                    },
+                    patient_national_id: {
+                        required: true,
+                        regex: /^\d{14}$/
+                    },
+                    patient_email: {
+                        required: true,
+                        email: true
+                    },
+                    patient_address: {
+                        required: true,
+                        minlength: 5
+                    },
+                    patient_credit_limit: {
+                        required: true,
+                        number: true,
+                        min: 0
+                    },
+                },
+                messages: {
+                    patient_name_ar: {
+                        required: "Full name (Arabic) is required.",
+                        minlength: "Name (Arabic) must be at least 5 characters."
+                    },
+                    patient_name_en: {
+                        required: "Full name (English) is required.",
+                        minlength: "Name (English) must be at least 5 characters."
+                    },
+                    patient_phone: {
+                        required: "Phone number is required.",
+                        regex: "Must be a valid Egyptian phone number (e.g., 01012345678 or +201012345678)."
+                    },
+                    patient_national_id: {
+                        required: "National ID is required.",
+                        regex: "Must be a valid 14-digit national ID."
+                    },
+                    patient_email: {
+                        required: "Email is required.",
+                        email: "Must be a valid email address."
+                    },
+                    patient_address: {
+                        required: "Address is required.",
+                        minlength: "Address must be at least 5 characters."
+                    },
+                    patient_credit_limit: {
+                        required: "Credit limit is required.",
+                        number: "Credit limit must be a number.",
+                        min: "Credit limit must be at least 0."
+                    },
+                },
+                errorElement: 'span',
+                errorPlacement: function (error, element) {
+                    error.addClass('error-msg text-danger');
+                    error.css({ 'color': 'var(--danger)', 'font-size': '0.75rem', 'margin-top': '4px', 'display': 'block' });
+                    element.after(error);
+                },
+                highlight: function (element, errorClass) {
+                    $(element).addClass('error');
+                },
+                unhighlight: function (element, errorClass) {
+                    $(element).removeClass('error');
+                },
+                submitHandler: function (form) {
+                    // Clear previous server-side custom errors
+                    $(form).find('.error-msg').text('');
+                    let submitBtn = $(form).find('button[type="submit"]');
+                    let originalBtnHtml = submitBtn.html();
+                    submitBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Processing...');
+
+                    $.ajax({
+                        url: '/patients/store',
+                        type: 'POST',
+                        data: new FormData(form),
+                        processData: false,
+                        contentType: false,
+                        success: function (response) {
+                            submitBtn.prop('disabled', false).html(originalBtnHtml);
+                            if (response.status === 'success') {
+                                $('#collectPaymentModal').removeClass('active');
+                                $('#collectPaymentForm')[0].reset();
+                                if (window.showToast) {
+                                    window.showToast("✅ " + (response.message || "Payment collected successfully."));
+                                }
+                                setTimeout(function () {
+                                    window.location.href = (window.__rxDemoUrl ? window.__rxDemoUrl("/patients") : "/rxflow-demo/patients");
+                                }, 1200);
+                            } else {
+                                if (window.showToast) {
+                                    window.showToast("⚠️ " + response.message);
+                                } else {
+                                    alert(response.message);
+                                }
+                            }
+                        },
+                        error: function (xhr) {
+                            submitBtn.prop('disabled', false).html(originalBtnHtml);
+                            if (xhr.status === 422) {
+                                const errors = xhr.responseJSON.errors;
+                                for (const field in errors) {
+                                    const input = $(`[name="${field}"]`);
+                                    let errorSpan = input.siblings('.error-msg');
+                                    if (!errorSpan.length) {
+                                        errorSpan = input.next('.error-msg');
+                                    }
+                                    if (errorSpan.length) {
+                                        errorSpan.text(errors[field][0]).show();
+                                    } else {
+                                        input.after(`<span class="error-msg text-danger" style="color: var(--danger); font-size: 0.75rem; margin-top: 4px; display: block;">${errors[field][0]}</span>`);
+                                    }
+                                }
+                                // Show toast for the first error
+                                const firstError = Object.values(errors)[0][0];
+                                if (window.showToast) {
+                                    window.showToast("⚠️ " + firstError);
+                                }
+                            } else {
+                                const error = xhr.responseJSON;
+                                const errMsg = error ? error.message : "حدث خطأ غير متوقع.";
+                                if (window.showToast) {
+                                    window.showToast("⚠️ " + errMsg);
+                                } else {
+                                    alert(errMsg);
+                                }
+                            }
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+    <script>
+        $.validator.addMethod('lte', function (value, element, param) {
+            return this.optional(element) || Number(value) <= Number($(param).val());
+        }, "Payment amount must not exceed the outstanding debt.");
+        $(document).ready(function () {
+            $('#collectPaymentForm').validate({
+                rules: {
+                    'amount': {
+                        required: true,
+                        number: true,
+                        min: 0.1,
+                        lte: '#collectPatientDebt'
+                    },
+                    'payment_method': {
+                        required: true,
+                    },
+                    'notes': {
+                        required: false,
+                    }
+                },
+                messages: {
+                    'amount': {
+                        required: "Payment amount is required.",
+                        number: "Payment amount must be a number.",
+                        min: "Payment amount must be at least 0.",
+                        lte: "Payment amount must not exceed the outstanding debt."
+                    },
+                    'payment_method': {
+                        required: "Payment method is required.",
+                    },
+                    'notes': {
+                        required: "Notes are required.",
+                    }
+                },
+                errorElement: 'span',
+                errorPlacement: function (error, element) {
+                    error.addClass('error-msg text-danger');
+                    error.css({ 'color': 'var(--danger)', 'font-size': '0.75rem', 'margin-top': '4px', 'display': 'block' });
+                    element.after(error);
+                },
+                highlight: function (element, errorClass) {
+                    $(element).addClass('error');
+                },
+                unhighlight: function (element, errorClass) {
+                    $(element).removeClass('error');
+                },
+                submitHandler: function (form) {
+                    let submitBtn = $(form).find('button[type="submit"]');
+                    let originalBtnHtml = submitBtn.html();
+                    submitBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> Processing...');
+                    $.ajax({
+                        url: '/patients/collect',
+                        type: 'POST',
+                        data: new FormData(form),
+                        processData: false,
+                        contentType: false,
+                        success: function (response) {
+                            submitBtn.prop('disabled', false).html(originalBtnHtml);
+                            if (response.status === 'success') {
+                                $('#collectPaymentModal').removeClass('active');
+                                $('#collectPaymentForm')[0].reset();
+                                if (window.showToast) {
+                                    window.showToast("✅ " + (response.message || "Payment collected successfully."));
+                                }
+                                setTimeout(function () {
+                                    window.location.href = (window.__rxDemoUrl ? window.__rxDemoUrl("/patients") : "/rxflow-demo/patients");
+                                }, 1200);
+                            } else {
+                                if (window.showToast) {
+                                    window.showToast("⚠️ " + response.message);
+                                } else {
+                                    alert(response.message);
+                                }
+                            }
+                        },
+                        error: function (xhr) {
+                            submitBtn.prop('disabled', false).html(originalBtnHtml);
+                            if (xhr.status === 422) {
+                                const errors = xhr.responseJSON.errors;
+                                for (const field in errors) {
+                                    const input = $(`[name="${field}"]`);
+                                    let errorSpan = input.siblings('.error-msg');
+                                    if (!errorSpan.length) {
+                                        errorSpan = input.next('.error-msg');
+                                    }
+                                    if (errorSpan.length) {
+                                        errorSpan.text(errors[field][0]).show();
+                                    } else {
+                                        input.after(`<span class="error-msg text-danger" style="color: var(--danger); font-size: 0.75rem; margin-top: 4px; display: block;">${errors[field][0]}</span>`);
+                                    }
+                                }
+                                // Show toast for the first error
+                                const firstError = Object.values(errors)[0][0];
+                                if (window.showToast) {
+                                    window.showToast("⚠️ " + firstError);
+                                }
+                            } else {
+                                const error = xhr.responseJSON;
+                                const errMsg = error ? error.message : "حدث خطأ غير متوقع.";
+                                if (window.showToast) {
+                                    window.showToast("⚠️ " + errMsg);
+                                } else {
+                                    alert(errMsg);
+                                }
+                            }
+                        }
+                    });
+                }
+            })
+        })
+    </script>
+</body>
+</html>

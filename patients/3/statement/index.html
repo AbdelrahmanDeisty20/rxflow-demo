@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="icon" href="/rxflow-demo/favicon.svg" type="image/svg+xml">
+    <script src="/rxflow-demo/js/demo-runtime.js"></script>
+    <script>
+                if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
+        try { if (!/[?&]splash=1(?:&|$)/.test(location.search) && sessionStorage.getItem("rxPharmacySplashShown") === "1") document.documentElement.classList.add("rx-splash-done"); } catch (e) {}
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كشف حساب المريض</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797611055">
+    <meta name="csrf-token" content="z0Nb33xER6RrudKEcjknFhQGoFR4OmyGY4ZiAONa">
+    </head>
+<body>
+    <div class="app-container">
+<nav class="rx-topnav" id="rxTopnav">
+    <div class="rx-topnav-inner">
+        <!-- Brand + Horizontal Primary Tabs -->
+        <div class="rx-topnav-left">
+            <a href="/rxflow-demo/dashboard" class="rx-topnav-brand">
+                <div class="rx-topnav-logo-badge">
+                    <img id="rxTopnavLogoImg" src="" alt="" style="display: none; width: 100%; height: 100%; object-fit: cover; border-radius: 9px;">
+                    <i id="rxTopnavDefaultIcon" class="fas fa-capsules"></i>
+                </div>
+                <span class="brand-name" id="rxTopnavBrandName">RxFlow</span>
+            </a>
+
+            <span class="rx-topnav-divider"></span>
+
+            <ul class="rx-topnav-links">
+                <li class="">
+                    <a href="/rxflow-demo/dashboard" class="rx-topnav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span>الرئيسية</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/pos" class="rx-topnav-link">
+                        <i class="fas fa-cash-register"></i>
+                        <span>نقطة البيع</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/prescription" class="rx-topnav-link">
+                        <i class="fas fa-file-medical"></i>
+                        <span>الروشتات</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/inventory" class="rx-topnav-link">
+                        <i class="fas fa-boxes"></i>
+                        <span>المخزون</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="/rxflow-demo/patients" class="rx-topnav-link">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <span>المرضى</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/purchases" class="rx-topnav-link">
+                        <i class="fas fa-truck"></i>
+                        <span>المشتريات</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/reports" class="rx-topnav-link">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>التقارير</span>
+                    </a>
+                </li>
+
+                <!-- More Operations Dropdown -->
+                <li class="rx-topnav-more-wrapper ">
+                    <button type="button" class="rx-topnav-link" id="rxMoreMenuBtn" onclick="window.toggleRxMoreMenu(event)">
+                        <i class="fas fa-th-large"></i>
+                        <span>المزيد</span>
+                        <i class="fas fa-chevron-down" style="font-size: 0.65rem; opacity: 0.75;"></i>
+                    </button>
+                    <div class="rx-topnav-dropdown" id="rxMoreMenuDropdown">
+                        <a href="/rxflow-demo/shifts" class="">
+                            <i class="fas fa-clock"></i><span>الورديات</span>
+                        </a>
+                        <a href="/rxflow-demo/branches" class="">
+                            <i class="fas fa-store"></i><span>إدارة الفروع</span>
+                        </a>
+                        <a href="/rxflow-demo/chatbot" class="">
+                            <i class="fas fa-robot"></i><span>مساعد الذكاء الاصطناعي</span>
+                        </a>
+                        <a href="/rxflow-demo/messages" class="">
+                            <i class="fas fa-paper-plane"></i><span>الرسائل</span>
+                        </a>
+                        <a href="/rxflow-demo/notifications" class="">
+                            <i class="fas fa-bell"></i><span>التنبيهات والإشعارات</span>
+                        </a>
+                        <a href="/rxflow-demo/users" class="">
+                            <i class="fas fa-users-cog"></i><span>المستخدمين</span>
+                        </a>
+                        <a href="/rxflow-demo/profile" class="">
+                            <i class="fas fa-user-circle"></i><span>الملف الشخصي</span>
+                        </a>
+                        <a href="/rxflow-demo/settings" class="">
+                            <i class="fas fa-cog"></i><span>الإعدادات</span>
+                        </a>
+                                                    <div class="rx-topnav-dropdown-divider"></div>
+                            <a href="/rxflow-demo/admin" class="" style="color: var(--primary);">
+                                <i class="fas fa-server" style="color: var(--primary);"></i><span>الإدارة العامة للمنصة</span>
+                            </a>
+                                            </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Utility Controls Cluster -->
+        <div class="rx-topnav-right">
+            <!-- Compact Command Search Trigger (Opens Search + Options Modal) -->
+            <button type="button" id="rxCommandSearchBtn" class="rx-topnav-search-btn" onclick="window.openCommandSearchModal()" title="البحث السريع عن الأدوية أو الباركود...">
+                <i class="fas fa-search"></i>
+                <span class="rx-search-btn-label">بحث</span>
+                <kbd class="rx-search-kbd">Ctrl K</kbd>
+            </button>
+
+            <!-- Branch Switcher -->
+            <select id="headerBranchSelect" class="rx-topnav-branch-select" onchange="window.changeCurrentBranch(this.value)" title="الفرع الحالي">
+                                                            <option value="alex"
+                            >
+                            فرع الإسكندرية
+                        </option>
+                                            <option value="giza"
+                            >
+                            فرع الجيزة
+                        </option>
+                                            <option value="main"
+                            selected>
+                            الفرع الرئيسي (القاهرة)
+                        </option>
+                                                </select>
+
+            <!-- Language Toggle -->
+            <a href="/rxflow-demo/en/patients/3/statement" class="rx-topnav-icon-btn rx-topnav-lang-link" title="Language / اللغة" id="headerLangToggleBtn">
+                <span class="rx-topnav-lang-tag">EN</span>
+            </a>
+
+            <!-- Theme Toggle -->
+            <button type="button" class="rx-topnav-icon-btn" onclick="window.toggleTheme()" title="تغيير المظهر" id="headerThemeToggleBtn">
+                <i class="theme-toggle-icon fas fa-moon"></i>
+            </button>
+
+            <!-- Notifications Bell + Dropdown -->
+            <div style="position: relative; display: inline-flex;" class="notification-bell-wrapper">
+                <button type="button" class="rx-topnav-icon-btn" title="التنبيهات والإشعارات" id="notificationBellBtn" onclick="window.toggleNotificationDropdown(event)">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge" id="notificationBadgeCount" style="display: none; position: absolute; top: -5px; right: -5px; background: var(--danger); color: white; border-radius: 50%; min-width: 17px; height: 17px; padding: 0 4px; font-size: 0.62rem; align-items: center; justify-content: center; font-weight: 800; border: 2px solid var(--topnav-bg);">0</span>
+                </button>
+
+                <div class="notifications-dropdown" id="notificationsDropdown">
+                    <div class="dropdown-header">
+                        <h3>تنبيهات النظام</h3>
+                        <button onclick="window.markAllNotificationsRead(); event.stopPropagation();" class="mark-read-btn">تحديد الكل كمقروء</button>
+                    </div>
+                    <div class="dropdown-body" id="notificationsList"></div>
+                    <div class="dropdown-footer" style="padding: 10px; text-align: center; border-top: 1px solid var(--panel-border); background: var(--bg-card);">
+                        <a href="/rxflow-demo/notifications" style="color: var(--primary); font-size: 0.8rem; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>عرض جميع التنبيهات</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Pill + Logout -->
+            <div class="rx-user-pill">
+                <div class="rx-user-avatar">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="rx-user-meta">
+                    <span id="activeUserNameText">admin</span>
+                    <span id="activeUserRoleText">مدير النظام</span>
+                </div>
+                <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
+                    <input type="hidden" name="_token" value="z0Nb33xER6RrudKEcjknFhQGoFR4OmyGY4ZiAONa" autocomplete="off">                    <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Mobile Hamburger Drawer Trigger -->
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" onclick="window.openMobileDrawer()" aria-label="القائمة">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+    <main class="main-content">
+        <header class="top-header">
+        <div class="page-title" style="display: flex; flex-direction: column; gap: 2px;">
+        <h1 id="pageTitleText" style="display: flex; align-items: center; margin: 0;">
+            <i class="fas fa-location-dot page-indicator-icon"></i>
+            <span>كشف حساب العميل</span>
+        </h1>
+        <p id="pageSubtitleText" style="margin: 0;">المنصة الصيدلانية الذكية</p>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.openCommandSearchModal()">
+            <i class="fas fa-search" style="color: var(--primary);"></i>
+            <span>بحث سريع</span>
+        </button>
+                    <a href="/rxflow-demo/pos" class="btn-primary" style="padding: 7px 13px; font-size: 0.78rem; text-decoration: none;">
+                <i class="fas fa-cash-register"></i>
+                <span>نقطة البيع POS</span>
+            </a>
+                            <a href="/rxflow-demo/reports" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;">
+                <i class="fas fa-chart-pie" style="color: var(--primary);"></i>
+                <span>التقارير</span>
+            </a>
+            </div>
+</header>
+
+        <!-- Ledger Content -->
+        <section class="tab-content active" id="patient-statement-view">
+            <!-- Breadcrumbs & Quick Actions -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 10px;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <a href="/rxflow-demo/patients" style="color: var(--primary); text-decoration: none; font-size: 0.85rem; font-weight: bold;">
+                        <i class="fas fa-arrow-right"></i> حسابات المرضى
+                    </a>
+                    <span style="color: var(--text-muted); font-size: 0.85rem;">/</span>
+                    <span style="color: var(--text-main); font-size: 0.85rem; font-weight: bold;" id="breadcrumbPatientName">
+                        كشف حساب - محمد عبد الرحمن السيد
+                    </span>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                                            <button class="btn-primary" style="background: var(--success); border-color: var(--success);" onclick="openPaymentModalFromStatement()">
+                            <i class="fas fa-hand-holding-usd"></i> تحصيل سداد
+                        </button>
+                                        <button class="btn-primary" style="background: #25d366; border-color: #25d366;" onclick="window.shareStatementWhatsApp()">
+                        <i class="fab fa-whatsapp"></i> share_whatsapp
+                    </button>
+                    <button class="btn-primary" style="background: var(--secondary); border-color: var(--secondary);" onclick="window.printStatement()">
+                        <i class="fas fa-print"></i> طباعة كشف الحساب
+                    </button>
+                </div>
+            </div>
+
+            <!-- Patient Profile Card -->
+            <div class="widget-card" style="margin-bottom: 1.5rem; padding: 1.5rem;">
+                <div style="display: flex; align-items: center; gap: 16px; border-bottom: 1px solid var(--panel-border); padding-bottom: 1.25rem; margin-bottom: 1.25rem; flex-wrap: wrap;">
+                    <div style="background: var(--primary-glow); color: var(--primary); width: 60px; height: 60px; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: bold;" id="profileAvatarLetter">
+                        م
+                    </div>
+                    <div>
+                        <h2 style="font-size: 1.3rem; color: var(--text-main); margin-bottom: 4px;" id="profilePatientName">محمد عبد الرحمن السيد</h2>
+                        <span style="font-family: var(--font-en); font-size: 0.78rem; color: var(--text-muted);" id="profilePatientId">3</span>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                    <div>
+                        <span style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 4px;">رقم الهاتف</span>
+                        <strong style="color: var(--text-main); font-size: 0.9rem; font-family: var(--font-en);" id="profilePatientPhone">01234567890</strong>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 4px;">الرقم القومي</span>
+                        <strong style="color: var(--text-main); font-size: 0.9rem; font-family: var(--font-en);" id="profilePatientNationalId">28803151234569</strong>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 4px;">البريد الإلكتروني</span>
+                        <strong style="color: var(--text-main); font-size: 0.9rem; font-family: var(--font-en);" id="profilePatientEmail">mohamed.elsayed@example.com</strong>
+                    </div>
+                    <div>
+                        <span style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 4px;">العنوان بالتفصيل</span>
+                        <strong style="color: var(--text-main); font-size: 0.9rem;" id="profilePatientAddress">الإسكندرية، مصر</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Financial Stats Summary Grid -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 1.5rem;">
+                <div class="metric-card" style="background: var(--bg-panel); border: 1px solid var(--panel-border); padding: 15px 20px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                        <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 4px;">إجمالي المشتريات الآجلة</span>
+                        <strong style="font-size: 1.4rem; color: var(--danger); font-family: var(--font-en);" id="stmtTotalSales">
+                            0.00 ج.م
+                        </strong>
+                    </div>
+                    <div style="background: rgba(239, 68, 68, 0.1); color: var(--danger); width: 42px; height: 42px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                        <i class="fas fa-shopping-basket"></i>
+                    </div>
+                </div>
+                
+                <div class="metric-card" style="background: var(--bg-panel); border: 1px solid var(--panel-border); padding: 15px 20px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                        <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 4px;">إجمالي المبالغ المسددة</span>
+                        <strong style="font-size: 1.4rem; color: var(--success); font-family: var(--font-en);" id="stmtTotalPaid">
+                            0.00 ج.م
+                        </strong>
+                    </div>
+                    <div style="background: rgba(16, 185, 129, 0.1); color: var(--success); width: 42px; height: 42px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                        <i class="fas fa-receipt"></i>
+                    </div>
+                </div>
+                
+                <div class="metric-card" style="background: var(--bg-panel); border: 1px solid var(--panel-border); padding: 15px 20px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                        <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 4px;">المديونية الحالية المتبقية</span>
+                        <strong style="font-size: 1.4rem; color: var(--text-main); font-family: var(--font-en);" id="stmtBalance">
+                            450.50 ج.م
+                        </strong>
+                    </div>
+                    <div style="background: var(--primary-glow); color: var(--primary); width: 42px; height: 42px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                        <i class="fas fa-balance-scale"></i>
+                    </div>
+                </div>
+                
+                <div class="metric-card" style="background: var(--bg-panel); border: 1px solid var(--panel-border); padding: 15px 20px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between;">
+                    <div>
+                        <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-bottom: 4px;">الحد الائتماني</span>
+                        <strong style="font-size: 1.4rem; color: var(--primary); font-family: var(--font-en);" id="stmtCreditLimit">
+                            10,000.00 ج.م
+                        </strong>
+                    </div>
+                    <div style="background: var(--primary-glow); color: var(--primary); width: 42px; height: 42px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transactions Ledger Table -->
+            <div class="widget-card">
+                <div class="card-header" style="flex-wrap: wrap; gap: 15px;">
+                    <span class="card-title"><i class="fas fa-history"></i> سجل المعاملات وحركات كشف الحساب</span>
+                    
+                    <div style="display: flex; gap: 10px; align-items: center; flex-grow: 1; justify-content: flex-end; flex-wrap: wrap;">
+                        <select id="transactionTypeFilter" onchange="filterTransactions()" class="form-control" style="max-width: 150px; margin: 0; padding: 6px 12px; font-size: 0.8rem;">
+                            <option value="all">كل المعاملات</option>
+                            <option value="credit_purchase">المشتريات الآجلة</option>
+                            <option value="payment">المدفوعات والسداد</option>
+                        </select>
+                        <div class="search-box" style="margin: 0; min-width: 200px;">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" id="transactionSearchInput" placeholder="..." onkeyup="filterTransactions()" style="width: 100%; padding-right: 35px;">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="table-custom">
+                        <thead>
+                            <tr>
+                                <th>التوقيت</th>
+                                <th>نوع الحركة</th>
+                                <th>القيمة الإجمالية</th>
+                                <th>نوع الدفع</th>
+                                <th>notes</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="statementTableBody">
+                                                            <tr>
+                                    <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 2rem;">
+                                        <i class="fas fa-receipt" style="font-size: 2rem; display: block; margin-bottom: 0.5rem; color: var(--panel-border);"></i>
+                                        لا توجد حركات سابقة مسجلة.
+                                    </td>
+                                </tr>
+                                                    </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+    <div class="modal" id="collectPaymentModal">
+    <div class="modal-content" style="max-width: 420px;">
+        <button class="modal-close" onclick="closeModal('collectPaymentModal')"><i class="fas fa-times"></i></button>
+        <h3 style="margin-bottom: 1.25rem; color: var(--success);"><i class="fas fa-hand-holding-usd"></i> تحصيل سداد مديونية</h3>
+        <form id="collectPaymentForm" method="POST">
+            <input type="hidden" name="_token" value="z0Nb33xER6RrudKEcjknFhQGoFR4OmyGY4ZiAONa" autocomplete="off">            <input type="hidden" name="patient_id" value="3">
+            <input type="hidden" name="patients[debt]" value="450.50">
+            <div style="background: var(--bg-app); padding: 12px; border-radius: 8px; border: 1px solid var(--panel-border); margin-bottom: 15px;">
+                <span style="font-size: 0.78rem; color: var(--text-muted); display: block; margin-bottom: 3px;">المريض:</span>
+                <strong style="font-size: 0.95rem; color: var(--text-main);" id="collectPatientName">محمد عبد الرحمن السيد</strong><br>
+                <span style="font-size: 0.78rem; color: var(--text-muted); display: block; margin-top: 8px; margin-bottom: 3px;">المديونية الحالية:</span>
+                <strong style="font-size: 1.2rem; color: var(--danger); font-family: var(--font-en);" id="collectCurrentDebt">
+                    450.50 ج.م
+                </strong>
+            </div>
+            
+            <div class="form-group">
+                <label for="collectAmount">المبلغ المدفوع</label>
+                <input type="number" id="collectAmount" name="amount" class="form-control" min="1" max="450.50" step="0.5" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="collectMethod">طريقة الدفع</label>
+                <select id="collectMethod" name="payment_method" class="form-control">
+                    <option value="cash">💵 كاش</option>
+                    <option value="card">💳 بطاقة</option>
+                    <option value="digital">📱 إلكتروني</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="collectNotes">ملاحظات / رقم المعاملة</label>
+                <input type="text" id="collectNotes" name="notes" class="form-control" placeholder="...">
+            </div>
+            
+            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px; background: var(--success); border-color: var(--success);">تأكيد عملية التحصيل والسداد</button>
+        </form>
+    </div>
+</div>
+</div><!-- /.app-container -->
+
+        <!-- Command Search & Quick Options Modal (Triggered from Top-Nav or Ctrl+K) -->
+    <div class="modal" id="rxCommandSearchModal" aria-hidden="true">
+        <div class="modal-content rx-cmd-modal-content">
+            <div class="rx-cmd-header">
+                <div class="rx-cmd-input-row">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="globalSearchInput" autocomplete="off"
+                        placeholder="ابحث عن دواء، باركود، مريض، أو انتقل لشاشة في المنصة..."
+                        oninput="window.handleCommandModalInput(this.value)"
+                        onkeyup="window.handleGlobalSearch(this.value)">
+                    <button type="button" class="rx-cmd-close-kbd" onclick="window.closeCommandSearchModal()">Esc</button>
+                </div>
+
+                <!-- Ready Search Scope Options -->
+                <div class="rx-cmd-filters" id="rxCmdFilterPills">
+                    <button type="button" class="rx-cmd-filter-pill active" data-scope="all" onclick="window.setCommandSearchScope('all', this)">
+                        <i class="fas fa-border-all"></i> الكل
+                    </button>
+                    <button type="button" class="rx-cmd-filter-pill" data-scope="products" onclick="window.setCommandSearchScope('products', this)">
+                        <i class="fas fa-pills"></i> الأدوية والباركود
+                    </button>
+                    <button type="button" class="rx-cmd-filter-pill" data-scope="pages" onclick="window.setCommandSearchScope('pages', this)">
+                        <i class="fas fa-compass"></i> الشاشات والعمليات
+                    </button>
+                    <button type="button" class="rx-cmd-filter-pill" data-scope="patients" onclick="window.setCommandSearchScope('patients', this)">
+                        <i class="fas fa-users"></i> المرضى والعملاء
+                    </button>
+                </div>
+            </div>
+
+            <div class="rx-cmd-body">
+                <div>
+                    <p class="rx-cmd-section-label"><i class="fas fa-bolt"></i> خيارات البحث والوصول السريع</p>
+                    <div class="rx-cmd-quick-chips">
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.applyCommandPreset('Panadol', 'products')">
+                            <i class="fas fa-pills"></i> Panadol
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.applyCommandPreset('Augmentin', 'products')">
+                            <i class="fas fa-capsules"></i> Augmentin
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.location.href = (window.__rxDemoUrl ? window.__rxDemoUrl("/inventory") : "/rxflow-demo/inventory")">
+                            <i class="fas fa-boxes"></i> دليل المخزون والنواقص
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.location.href = (window.__rxDemoUrl ? window.__rxDemoUrl("/pos") : "/rxflow-demo/pos")">
+                            <i class="fas fa-cash-register"></i> فاتورة بيع POS
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.location.href = (window.__rxDemoUrl ? window.__rxDemoUrl("/prescription") : "/rxflow-demo/prescription")">
+                            <i class="fas fa-file-medical"></i> الروشتات الطبية
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.location.href = (window.__rxDemoUrl ? window.__rxDemoUrl("/patients") : "/rxflow-demo/patients")">
+                            <i class="fas fa-file-invoice-dollar"></i> حسابات المرضى
+                        </button>
+                    </div>
+                </div>
+
+                <div id="rxCmdResultsSection">
+                    <p class="rx-cmd-section-label" id="rxCmdResultsLabel"><i class="fas fa-list"></i> النتائج المقترحة</p>
+                    <div class="rx-cmd-results-list" id="rxCmdResultsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- AI Copilot Chat Trigger -->
+    <div class="ai-trigger" onclick="window.toggleAIChat()">
+        <i class="fas fa-robot"></i>
+        <span class="ping-dot"></span>
+    </div>
+    
+    <!-- AI Copilot Chat Window -->
+    <div class="ai-chat-window" id="aiChatWindow">
+        <div class="ai-chat-header">
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-robot" style="color: white;"></i>
+                <div>
+                    <h4 style="margin: 0; font-size: 0.85rem; color: white;">المساعد الذكي (RxBot)</h4>
+                    <span style="font-size: 0.65rem; color: #e0f2fe; display: block;">متصل بالبيانات الحية</span>
+                </div>
+            </div>
+            <button class="modal-close" style="position: static; font-size: 1rem; color: white; background: transparent; border: none; cursor: pointer;" onclick="window.toggleAIChat()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="ai-chat-body" id="aiChatBody">
+            <!-- Messages injected dynamically -->
+        </div>
+        <div class="ai-chat-input-area" style="display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--panel-border); background: var(--bg-panel); align-items: center;">
+            <input type="text" id="aiChatInput" class="form-control" placeholder="اسأل RxBot عن النواقص، مبيعات اليوم..." onkeydown="window.handleAIChatKey(event)" style="flex-grow: 1; margin: 0; height: 42px;">
+            <button class="btn-primary" style="padding: 10px; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin: 0; background: var(--primary); border-color: var(--primary);" onclick="window.sendAIChat()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Common Shared Scripts -->
+    <script>
+(function () {
+    "use strict";
+
+    let cmdScope = "all";
+    let searchTimer = null;
+    let remoteProducts = [];
+
+    const isAr = () => (document.documentElement.lang || "ar") === "ar";
+
+    function getPagesCatalog() {
+        const ar = isAr();
+        return [
+            { title: ar ? "الرئيسية واللوحة التحليلية" : "Dashboard", sub: ar ? "نظرة عامة ومؤشرات الأداء" : "KPI overview & analytics", href: "/dashboard", icon: "fas fa-chart-line", keys: "dashboard home رئيسية لوحة تحكم مؤشرات" },
+            { title: ar ? "نقطة البيع (الكاشير POS)" : "Point of Sale (POS)", sub: ar ? "فواتير البيع السريعة والباركود" : "Fast checkout & barcode", href: "/pos", icon: "fas fa-cash-register", keys: "pos sale cashier بيع كاشير فاتورة نقطة" },
+            { title: ar ? "إدارة الروشتات الطبية" : "Prescriptions", sub: ar ? "تسجيل وصرف الروشتات" : "Manage & dispense prescriptions", href: "/prescription", icon: "fas fa-file-medical", keys: "prescription روشتات روشتة صرف طبي" },
+            { title: ar ? "المخزون والأدوية" : "Inventory & Batches", sub: ar ? "دليل الأدوية والنواقص والصلاحيات" : "Directory, shortages & expiry", href: "/inventory", icon: "fas fa-boxes", keys: "inventory stock drugs medicines batches مخزون ادوية نواقص صلاحية" },
+            { title: ar ? "حسابات المرضى والآجل" : "Patients & Credit", sub: ar ? "المديونيات والتحصيل وكشوف الحساب" : "Debt accounts & statements", href: "/patients", icon: "fas fa-file-invoice-dollar", keys: "patients debt credit مرضى عملاء اجل مديونية تحصيل" },
+            { title: ar ? "المشتريات والموردين" : "Purchases & Suppliers", sub: ar ? "فواتير التوريد وحسابات الشركات" : "Purchase invoices & suppliers", href: "/purchases", icon: "fas fa-truck", keys: "purchases suppliers invoices مشتريات موردين توريد" },
+            { title: ar ? "التقارير والتدقيق" : "Reports & Audit", sub: ar ? "المبيعات والأرباح وسجل الحركات" : "Sales, profits & activity trail", href: "/reports", icon: "fas fa-chart-pie", keys: "reports sales profit audit تقارير ارباح مبيعات" },
+            { title: ar ? "الورديات والمصاريف" : "Shifts & Expenses", sub: ar ? "صندوق الدرج والمصروفات اليومية" : "Cash drawer & daily expenses", href: "/shifts", icon: "fas fa-clock", keys: "shifts expenses drawer ورديات مصاريف درج" },
+            { title: ar ? "الفروع والحضور" : "Branches & Attendance", sub: ar ? "إدارة الفروع وسجل الحضور" : "Manage branches & attendance", href: "/branches", icon: "fas fa-store", keys: "branches attendance فروع حضور انصراف" },
+            { title: ar ? "مساعد الذكاء الاصطناعي (RxBot)" : "AI Copilot", sub: ar ? "تحليل فوري لبيانات الصيدلية" : "Live pharmacy AI assistant", href: "/chatbot", icon: "fas fa-robot", keys: "ai chatbot copilot rxbot ذكاء مساعد شات" },
+            { title: ar ? "الرسائل والتنبيهات" : "Messages", sub: ar ? "التواصل والرسائل الصادرة" : "Outbox messages & SMS", href: "/messages", icon: "fas fa-paper-plane", keys: "messages whatsapp sms رسائل واتساب" },
+            { title: ar ? "مركز الإشعارات" : "Notifications", sub: ar ? "تنبيهات النواقص وانتهاء الصلاحية" : "Expiry & low stock alerts", href: "/notifications", icon: "fas fa-bell", keys: "notifications alerts اشعارات تنبيهات" },
+            { title: ar ? "المستخدمين والصلاحيات" : "Users & Roles", sub: ar ? "طاقم العمل وأدوار الوصول" : "Staff & access permissions", href: "/users", icon: "fas fa-users-cog", keys: "users staff roles صلاحيات مستخدمين موظفين" },
+            { title: ar ? "الملف الشخصي" : "My Profile", sub: ar ? "تعديل البيانات وكلمة المرور" : "Account info & security", href: "/profile", icon: "fas fa-user-circle", keys: "profile password حسابي ملف شخصي" },
+            { title: ar ? "إعدادات المنصة" : "Settings", sub: ar ? "الهوية واللغة والإعدادات العامة" : "General preferences & config", href: "/settings", icon: "fas fa-cog", keys: "settings config اعدادات لغة عملة" },
+        ];
+    }
+
+    function escapeHtml(str) {
+        return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    window.selectCommandProduct = function (productId, name) {
+        if (typeof window.addToCart === "function" && window.location.pathname.includes("/pos")) {
+            window.addToCart(productId);
+            window.closeCommandSearchModal();
+            return;
+        }
+        window.location.href = (window.__rxDemoUrl ? window.__rxDemoUrl("/pos") : "/rxflow-demo/pos");
+    };
+
+    function renderCommandResults(query) {
+        const listEl = document.getElementById("rxCmdResultsList");
+        const labelEl = document.getElementById("rxCmdResultsLabel");
+        if (!listEl) return;
+
+        const q = (query || "").trim().toLowerCase();
+        const ar = isAr();
+        const htmlParts = [];
+
+        // 1. Products (remote /pos/search or local window.products)
+        if (cmdScope === "all" || cmdScope === "products") {
+            let matchedProducts = [];
+            if (remoteProducts.length > 0 && q.length >= 2) {
+                matchedProducts = remoteProducts;
+            } else if (Array.isArray(window.products) && window.products.length > 0) {
+                matchedProducts = q
+                    ? window.products.filter((p) =>
+                        (p.tradeName || "").toLowerCase().includes(q) ||
+                        (p.scientificName || "").toLowerCase().includes(q) ||
+                        (p.barcode || "").toLowerCase().includes(q)
+                    )
+                    : window.products.slice(0, 4);
+            }
+
+            matchedProducts.slice(0, 6).forEach((p) => {
+                const price = p.sellingPrice ?? p.prices?.[0]?.val ?? 0;
+                const stock = p.stock ?? p.boxQty ?? 0;
+                const isPos = window.location.pathname.includes("/pos") && typeof window.addToCart === "function";
+                const actionHint = isPos ? (ar ? "إضافة للسلة" : "Add to Cart") : (ar ? "فتح في POS" : "Open POS");
+                htmlParts.push(`
+                    <button type="button" class="rx-cmd-result-item" onclick="window.selectCommandProduct(${Number(p.id)}, '${escapeHtml(p.tradeName)}')">
+                        <div class="rx-cmd-result-main">
+                            <div class="rx-cmd-result-icon"><i class="fas fa-pills"></i></div>
+                            <div style="min-width: 0;">
+                                <div class="rx-cmd-result-title">${escapeHtml(p.tradeName)}</div>
+                                <div class="rx-cmd-result-sub">${escapeHtml(p.scientificName || p.activeIngredient || "")} • ${ar ? "المخزون:" : "Stock:"} ${stock} • ${Number(price).toFixed(2)} ${ar ? "ج.م" : "EGP"}</div>
+                            </div>
+                        </div>
+                        <span class="badge-custom info">${actionHint}</span>
+                    </button>
+                `);
+            });
+        }
+
+        // 2. Patients (from window.patients if available)
+        if ((cmdScope === "all" || cmdScope === "patients") && Array.isArray(window.patients) && window.patients.length > 0) {
+            const matchedPatients = q
+                ? window.patients.filter((pt) =>
+                    (pt.name || "").toLowerCase().includes(q) ||
+                    (pt.phone || "").toLowerCase().includes(q)
+                )
+                : window.patients.slice(0, 3);
+
+            matchedPatients.slice(0, 4).forEach((pt) => {
+                htmlParts.push(`
+                    <a href="/rxflow-demo/patients" class="rx-cmd-result-item" onclick="window.closeCommandSearchModal()">
+                        <div class="rx-cmd-result-main">
+                            <div class="rx-cmd-result-icon" style="background: var(--success-bg); color: var(--success);"><i class="fas fa-user"></i></div>
+                            <div style="min-width: 0;">
+                                <div class="rx-cmd-result-title">${escapeHtml(pt.name)}</div>
+                                <div class="rx-cmd-result-sub">${escapeHtml(pt.phone || "")} • ${ar ? "المديونية:" : "Debt:"} ${Number(pt.debt ?? 0).toFixed(2)} ${ar ? "ج.م" : "EGP"}</div>
+                            </div>
+                        </div>
+                        <span class="badge-custom success">${ar ? "حساب مريض" : "Patient"}</span>
+                    </a>
+                `);
+            });
+        }
+
+        // 3. Pages & Quick Jumps
+        if (cmdScope === "all" || cmdScope === "pages") {
+            const pages = getPagesCatalog().filter((pg) =>
+                !q || pg.title.toLowerCase().includes(q) || pg.sub.toLowerCase().includes(q) || pg.keys.toLowerCase().includes(q)
+            );
+            pages.slice(0, q ? 6 : 5).forEach((pg) => {
+                htmlParts.push(`
+                    <a href="${pg.href}" class="rx-cmd-result-item" onclick="window.closeCommandSearchModal()">
+                        <div class="rx-cmd-result-main">
+                            <div class="rx-cmd-result-icon"><i class="${pg.icon}"></i></div>
+                            <div style="min-width: 0;">
+                                <div class="rx-cmd-result-title">${escapeHtml(pg.title)}</div>
+                                <div class="rx-cmd-result-sub">${escapeHtml(pg.sub)}</div>
+                            </div>
+                        </div>
+                        <i class="fas ${ar ? "fa-arrow-left" : "fa-arrow-right"}" style="color: var(--text-muted); font-size: 0.8rem;"></i>
+                    </a>
+                `);
+            });
+        }
+
+        if (labelEl) {
+            labelEl.innerHTML = `<i class="fas fa-list"></i> ${q ? (ar ? `نتائج البحث عن "${escapeHtml(query.trim())}"` : `Results for "${escapeHtml(query.trim())}"`) : (ar ? "النتائج والوصول السريع" : "Suggestions & Destinations")}`;
+        }
+
+        if (htmlParts.length === 0) {
+            listEl.innerHTML = `<div style="padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.84rem;">${ar ? "لم يتم العثور على نتائج مطابقة — جرّب اختيار تصنيف آخر أو الانتقال لدليل الأدوية." : "No matching results found — try another filter or open Inventory."}</div>`;
+            return;
+        }
+
+        listEl.innerHTML = htmlParts.join("");
+    }
+
+    window.handleCommandModalInput = function (val) {
+        renderCommandResults(val);
+
+        const q = (val || "").trim();
+        if (q.length < 2 || (cmdScope !== "all" && cmdScope !== "products")) {
+            remoteProducts = [];
+            return;
+        }
+
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(async () => {
+            try {
+                const res = await fetch(`/pos/search?q=${encodeURIComponent(q)}`, {
+                    headers: { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" }
+                });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data.success && Array.isArray(data.products)) {
+                    remoteProducts = data.products;
+                    const currentInput = document.getElementById("globalSearchInput")?.value || "";
+                    if (currentInput.trim() === q) {
+                        renderCommandResults(currentInput);
+                    }
+                }
+            } catch (e) {}
+        }, 220);
+    };
+
+    window.setCommandSearchScope = function (scope, btnEl) {
+        cmdScope = scope || "all";
+        document.querySelectorAll("#rxCmdFilterPills .rx-cmd-filter-pill").forEach((b) => b.classList.remove("active"));
+        if (btnEl) {
+            btnEl.classList.add("active");
+        } else {
+            document.querySelector(`#rxCmdFilterPills .rx-cmd-filter-pill[data-scope="${cmdScope}"]`)?.classList.add("active");
+        }
+        const input = document.getElementById("globalSearchInput");
+        window.handleCommandModalInput(input?.value || "");
+        input?.focus();
+    };
+
+    window.applyCommandPreset = function (query, scope) {
+        if (scope) window.setCommandSearchScope(scope);
+        const input = document.getElementById("globalSearchInput");
+        if (input) {
+            input.value = query;
+            window.handleCommandModalInput(query);
+            if (typeof window.handleGlobalSearch === "function") {
+                window.handleGlobalSearch(query);
+            }
+            input.focus();
+        }
+    };
+
+    window.openCommandSearchModal = function () {
+        const modal = document.getElementById("rxCommandSearchModal");
+        if (!modal) return;
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+        const input = document.getElementById("globalSearchInput");
+        renderCommandResults(input?.value || "");
+        setTimeout(() => input?.focus(), 40);
+    };
+
+    window.closeCommandSearchModal = function () {
+        const modal = document.getElementById("rxCommandSearchModal");
+        if (!modal) return;
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+    };
+
+    // Ctrl+K / Cmd+K shortcut + Escape
+    document.addEventListener("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            const modal = document.getElementById("rxCommandSearchModal");
+            if (modal?.classList.contains("active")) {
+                window.closeCommandSearchModal();
+            } else {
+                window.openCommandSearchModal();
+            }
+        } else if (e.key === "Escape") {
+            window.closeCommandSearchModal();
+        }
+    });
+})();
+</script>
+            <script>
+    window.CoreAjax = {
+        fetchHeaderNotifications: async function () {
+            const response = await fetch("/notifications/data", {
+                headers: {
+                    "Accept": "application/json",
+                    "X-Requested-With": "XMLHttpRequest",
+                },
+            });
+            if (!response.ok) throw new Error("Failed to fetch notifications");
+            return response.json();
+        },
+
+        markAllNotificationsRead: async function () {
+            const response = await fetch("/notifications/read-all", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                    "X-CSRF-TOKEN": "z0Nb33xER6RrudKEcjknFhQGoFR4OmyGY4ZiAONa",
+                },
+            });
+            if (!response.ok) throw new Error("Failed to mark notifications as read");
+            return response.json();
+        },
+
+        sendAIChat: async function (message) {
+            const response = await fetch("/chatbot/send", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                    "X-CSRF-TOKEN": "z0Nb33xER6RrudKEcjknFhQGoFR4OmyGY4ZiAONa",
+                },
+                body: JSON.stringify({ message: message }),
+            });
+            if (!response.ok) throw new Error("Server error");
+            return response.json();
+        },
+    };
+</script>
+        <script src="/rxflow-demo/js/core.js?v=1797082240"></script>
+        
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/localization/messages_ar.min.js"></script>
+        
+    <script>
+        window.openPaymentModalFromStatement = function() {
+            $('#collectAmount').val('');
+            $('#collectNotes').val('');
+            $('#collectPaymentModal').addClass('active');
+        };
+
+        window.closeModal = function(modalId) {
+            $('#' + modalId).removeClass('active');
+        };
+
+        // DOM filtering of transactions
+        window.filterTransactions = function() {
+            const typeFilter = $('#transactionTypeFilter').val();
+            const searchQuery = $('#transactionSearchInput').val().trim().toLowerCase();
+            
+            $('.tx-row').each(function() {
+                const row = $(this);
+                const type = row.data('type');
+                const notes = row.data('notes');
+                const method = row.data('method');
+                const date = row.data('date');
+                
+                // Check type filter
+                if (typeFilter !== 'all' && type !== typeFilter) {
+                    row.hide();
+                    return;
+                }
+                
+                // Check search query
+                if (searchQuery) {
+                    const matchNotes = notes && notes.includes(searchQuery);
+                    const matchMethod = method && method.includes(searchQuery);
+                    const matchDate = date && date.includes(searchQuery);
+                    
+                    if (!matchNotes && !matchMethod && !matchDate) {
+                        row.hide();
+                        return;
+                    }
+                }
+                
+                row.show();
+            });
+        };
+
+        // Print statement logic using encoded JSON history
+        window.printStatement = function() {
+            const patientName = "محمد عبد الرحمن السيد";
+            const patientCode = "3";
+            const patientPhone = "01234567890";
+            const patientNationalId = "28803151234569";
+            const patientAddress = "الإسكندرية، مصر";
+            const totalSalesFormatted = "0.00 ج.م";
+            const totalPaidFormatted = "0.00 ج.م";
+            const debtFormatted = "450.50 ج.م";
+            const creditLimitFormatted = "10,000.00 ج.م";
+            
+            const history = [];
+                        const activeBranchObj = {"id":"main","name_ar":"\u0627\u0644\u0641\u0631\u0639 \u0627\u0644\u0631\u0626\u064a\u0633\u064a (\u0627\u0644\u0642\u0627\u0647\u0631\u0629)","name_en":"Main Branch (Cairo)","phone":"02-23456789","address_ar":"\u0627\u0644\u0642\u0627\u0647\u0631\u0629 - \u0634\u0627\u0631\u0639 \u0627\u0644\u062a\u062d\u0631\u064a\u0631","address_en":"Cairo - El Tahrir St","created_at":"2026-07-16T18:35:15.000000Z","updated_at":"2026-07-16T18:35:15.000000Z"} || {
+                name_ar: "الفرع الرئيسي (القاهرة)",
+                name_en: "Main Branch (Cairo)",
+                address_ar: "القاهرة، مصر",
+                address_en: "Cairo, Egypt",
+                phone: "01000000000"
+            };
+            const isAr = document.documentElement.lang === 'ar';
+            const branchLabel = isAr ? (activeBranchObj.name_ar || activeBranchObj.name) : (activeBranchObj.name_en || activeBranchObj.name);
+            const branchAddress = isAr ? (activeBranchObj.address_ar || activeBranchObj.address) : (activeBranchObj.address_en || activeBranchObj.address);
+            const branchPhone = activeBranchObj.phone || "";
+
+            const printWin = window.open("", "_blank");
+            printWin.document.write(`
+                <html dir="${isAr ? 'rtl' : 'ltr'}" lang="${isAr ? 'ar' : 'en'}">
+                <head>
+                    <title>${isAr ? 'كشف حساب العميل' : 'Client Account Statement'} - ${patientName}</title>
+                    <style>
+                        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 30px; color: #1e293b; line-height: 1.5; text-align: ${isAr ? 'right' : 'left'}; }
+                        .header { text-align: center; border-bottom: 2px solid #0284c7; padding-bottom: 15px; margin-bottom: 25px; }
+                        .title { font-size: 24px; color: #0284c7; margin: 0; font-weight: 800; }
+                        .subtitle { font-size: 13px; color: #64748b; margin: 5px 0 0 0; }
+                        .meta-section { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 20px; border-radius: 8px; margin-bottom: 25px; font-size: 13px; }
+                        .meta-item { margin-bottom: 8px; }
+                        .meta-item strong { color: #475569; }
+                        .stats-grid { display: flex; gap: 15px; margin-bottom: 25px; }
+                        .stat-box { flex: 1; border: 1px solid #cbd5e1; padding: 15px; border-radius: 8px; text-align: center; }
+                        .stat-box span { font-size: 11px; color: #64748b; display: block; margin-bottom: 5px; text-transform: uppercase; }
+                        .stat-box strong { display: block; font-size: 18px; color: #1e293b; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 12px; }
+                        th, td { border: 1px solid #e2e8f0; padding: 12px 10px; text-align: ${isAr ? 'right' : 'left'}; }
+                        th { background: #f1f5f9; color: #475569; font-weight: 700; }
+                        tr:nth-child(even) { background: #f8fafc; }
+                        .type-purchase { color: #ef4444; font-weight: bold; }
+                        .type-payment { color: #10b981; font-weight: bold; }
+                        .footer { text-align: center; margin-top: 50px; font-size: 11px; color: #94a3b8; border-top: 1px dashed #e2e8f0; padding-top: 20px; }
+                    </style>
+                </head>
+                <body onload="window.print(); window.close();">
+                    <div class="header">
+                        <h1 class="title">RxFlow PHARMACY - ${branchLabel}</h1>
+                        <p style="margin: 5px 0 0 0; font-size: 12px; color: #64748b;">${isAr ? 'العنوان' : 'Address'}: ${branchAddress} ${branchPhone ? `| ${isAr ? 'هاتف' : 'Phone'}: ${branchPhone}` : ''}</p>
+                        <p class="subtitle" style="border-top: 1px dashed #cbd5e1; padding-top: 8px; margin-top: 8px;">
+                             ${isAr ? 'كشف مديونيات وحساب العميل التفصيلي الرسمي' : 'Official Detailed Client Account & Debt Statement'}
+                        </p>
+                    </div>
+                    
+                    <div class="meta-section">
+                        <div>
+                            <div class="meta-item"><strong>${isAr ? 'اسم العميل' : 'Client Name'}:</strong> ${patientName}</div>
+                            <div class="meta-item"><strong>${isAr ? 'رمز الحساب' : 'Account Code'}:</strong> ${patientCode}</div>
+                            <div class="meta-item"><strong>${isAr ? 'رقم الهاتف' : 'Phone'}:</strong> ${patientPhone || "-"}</div>
+                        </div>
+                        <div>
+                            <div class="meta-item"><strong>${isAr ? 'الرقم القومي' : 'National ID'}:</strong> ${patientNationalId || "-"}</div>
+                            <div class="meta-item"><strong>${isAr ? 'العنوان' : 'Address'}:</strong> ${patientAddress || "-"}</div>
+                            <div class="meta-item"><strong>${isAr ? 'تاريخ الطباعة' : 'Print Date'}:</strong> ${new Date().toLocaleString(isAr ? 'ar-EG' : 'en-US')}</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-box" style="border-color: #fca5a5; background: #fff5f5;">
+                            <span>${isAr ? 'إجمالي المشتريات الآجلة' : 'Total Credit Purchases'}</span>
+                            <strong style="color: #ef4444;">${totalSalesFormatted}</strong>
+                        </div>
+                        <div class="stat-box" style="border-color: #86efac; background: #f0fdf4;">
+                            <span>${isAr ? 'إجمالي المبالغ المسددة' : 'Total Payments'}</span>
+                            <strong style="color: #10b981;">${totalPaidFormatted}</strong>
+                        </div>
+                        <div class="stat-box" style="border-color: #cbd5e1; background: #f8fafc;">
+                            <span>${isAr ? 'المديونية المتبقية' : 'Remaining Balance'}</span>
+                            <strong style="color: #1e293b;">${debtFormatted}</strong>
+                        </div>
+                        <div class="stat-box" style="border-color: #bae6fd; background: #f0f9ff;">
+                            <span>${isAr ? 'الحد الائتماني المعتمد' : 'Approved Credit Limit'}</span>
+                            <strong style="color: #0284c7;">${creditLimitFormatted}</strong>
+                        </div>
+                    </div>
+                    
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 25%;">${isAr ? 'التاريخ والوقت' : 'Date & Time'}</th>
+                                <th style="width: 20%;">${isAr ? 'نوع العملية' : 'Transaction Type'}</th>
+                                <th style="width: 15%;">${isAr ? 'القيمة' : 'Amount'}</th>
+                                <th style="width: 15%;">${isAr ? 'طريقة المعاملة' : 'Method'}</th>
+                                <th style="width: 25%;">${isAr ? 'البيان والتفاصيل' : 'Notes/Details'}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${history.map(h => `
+                                <tr>
+                                    <td style="font-family: monospace;">${h.date}</td>
+                                    <td>
+                                        <span class="${h.type === 'credit_purchase' ? 'type-purchase' : 'type-payment'}">
+                                            ${h.type === "credit_purchase" ? (isAr ? "فاتورة شراء آجل" : "Credit Purchase") : (isAr ? "سداد دفعة مالية" : "Debt Payment")}
+                                        </span>
+                                    </td>
+                                    <td style="font-weight: bold; color: ${h.type === 'credit_purchase' ? '#ef4444' : '#10b981'}; font-family: monospace;">
+                                        ${parseFloat(h.amount).toFixed(2)} ${isAr ? 'ج.م' : 'EGP'}
+                                    </td>
+                                    <td>
+                                        ${h.method === 'cash' ? (isAr ? 'نقدي (Cash)' : 'Cash') : h.method === 'card' ? (isAr ? 'فيزا/شبكة (Card)' : 'Card') : h.method === 'digital' ? (isAr ? 'محفظة/رقمي' : 'Digital') : h.method}
+                                    </td>
+                                    <td>${h.notes || ''}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                    
+                    <div class="footer">
+                        <p>${isAr ? 'مستند رسمي إلكتروني صادر عن منصة صيدلية RxFlow السحابية الموحدة لإدارة الصيدليات' : 'Official digital statement generated by RxFlow Pharmacy Cloud Management Platform'}</p>
+                    </div>
+                </body>
+                </html>
+            `);
+            printWin.document.close();
+        };
+
+        window.shareStatementWhatsApp = function() {
+            const patientName = "محمد عبد الرحمن السيد";
+            const patientId = "3";
+            const patientPhone = "01234567890";
+            const patientDebt = parseFloat("450.50");
+            
+            if (!patientPhone || patientPhone === "غير مسجل" || patientPhone === "-") {
+                window.showToast("⚠️ error_no_phone");
+                return;
+            }
+            
+            // Construct Arabic/English text message
+            const isAr = document.documentElement.lang === 'ar';
+            let message = "";
+            
+            if (isAr) {
+                message = `مرحباً أ/ *${patientName}*،\n\n`;
+                message += `يرجى العلم بأن مديونيتكم الحالية لدى *صيدلية RxFlow* هي: *${patientDebt.toFixed(2)} ج.م*.\n\n`;
+                message += `نود شاكرين تذكيركم بتسوية الرصيد المتبقي لتجنب إيقاف الحد الائتماني.\n\n`;
+                message += `للاطلاع على كشف حسابكم الكامل وتفاصيل الفواتير والمدفوعات، يرجى زيارة الرابط التالي:\n`;
+                message += `🔗 ${window.location.origin}/patients/${patientId}/statement\n\n`;
+                message += `شكراً لاختياركم صيدليتنا، ونتمنى لكم دوام الصحة والعافية! ❤️`;
+            } else {
+                message = `Hello Mr/Ms *${patientName}*,\n\n`;
+                message += `Please note that your current balance with *RxFlow Pharmacy* is: *${patientDebt.toFixed(2)} EGP*.\n\n`;
+                message += `We kindly remind you to settle the outstanding amount to avoid credit limit suspension.\n\n`;
+                message += `To view your complete statement of account, please visit the following link:\n`;
+                message += `🔗 ${window.location.origin}/patients/${patientId}/statement\n\n`;
+                message += `Thank you for choosing our pharmacy, wishing you good health! ❤️`;
+            }
+            
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Standardize phone number
+            let cleanPhone = patientPhone.replace(/\s+/g, '');
+            if (cleanPhone.startsWith('01')) {
+                cleanPhone = '2' + cleanPhone; // Add Egypt country code 20 without +
+            }
+            
+            const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodedMessage}`;
+            window.open(whatsappUrl, "_blank");
+        };
+
+        $(document).ready(function() {
+            // Validation & AJAX for collecting payment
+            $('#collectPaymentForm').validate({
+                rules: {
+                    amount: {
+                        required: true,
+                        min: 0.1
+                    }
+                },
+                submitHandler: function(form) {
+                    let submitBtn = $(form).find('button[type="submit"]');
+                    let originalBtnHtml = submitBtn.html();
+                    submitBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> ...قيد المعالجة');
+
+                    $.ajax({
+                        url: "/patients/collect", // Placeholder endpoint: change to your route name or URL as needed
+                        type: "POST",
+                        data: $(form).serialize(),
+                        success: function(response) {
+                            window.showToast(response.message || '✅ Success!');
+                            window.closeModal('collectPaymentModal');
+                            setTimeout(() => location.reload(), 1200);
+                        },
+                        error: function(xhr) {
+                            let errors = xhr.responseJSON ? xhr.responseJSON.errors : null;
+                            if (errors) {
+                                let firstError = errors[Object.keys(errors)[0]][0];
+                                window.showToast('⚠️ ' + firstError);
+                            } else {
+                                window.showToast('⚠️ Error: Something went wrong!');
+                            }
+                            submitBtn.prop('disabled', false).html(originalBtnHtml);
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

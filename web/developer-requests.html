@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <script>
+        if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RxFlow PHARMACY - طلبات التعديل والتطوير</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Custom Styles for Developer Requests page */
+        .requests-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card-mini {
+            background: var(--bg-panel);
+            border: 1px solid var(--panel-border);
+            border-radius: 14px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition);
+        }
+
+        .stat-card-mini:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.02);
+        }
+
+        .stat-card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .status-badge-dot {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            font-size: 0.78rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+        
+        .status-badge-dot::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-badge-dot.pending {
+            background: var(--warning-bg);
+            color: var(--warning-text);
+            border: 1px solid var(--warning-border);
+        }
+        .status-badge-dot.pending::before {
+            background: var(--warning);
+            animation: pulse-orange 1.5s infinite;
+        }
+
+        .status-badge-dot.progress {
+            background: var(--info-bg);
+            color: var(--info);
+            border: 1px solid var(--info-border);
+        }
+        .status-badge-dot.progress::before {
+            background: var(--info);
+            animation: pulse-blue 1.5s infinite;
+        }
+
+        .status-badge-dot.completed {
+            background: var(--success-bg);
+            color: var(--success);
+            border: 1px solid var(--success-border);
+        }
+        .status-badge-dot.completed::before {
+            background: var(--success);
+        }
+
+        .status-badge-dot.postponed {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid var(--danger-border);
+        }
+        .status-badge-dot.postponed::before {
+            background: var(--danger);
+        }
+
+        @keyframes pulse-orange {
+            0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+
+        @keyframes pulse-blue {
+            0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.7); }
+            70% { box-shadow: 0 0 0 6px rgba(14, 165, 233, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
+        }
+
+        /* Priority levels */
+        .priority-badge {
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 6px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .priority-badge.low { background: rgba(148, 163, 184, 0.1); color: var(--secondary); }
+        .priority-badge.medium { background: rgba(59, 130, 246, 0.1); color: #3b82f6; }
+        .priority-badge.high { background: var(--warning-bg); color: var(--warning-text); }
+        .priority-badge.critical { background: var(--danger-bg); color: var(--danger); animation: danger-blink 1.5s infinite; }
+
+        @keyframes danger-blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        /* Drag and Drop Zone */
+        .upload-zone {
+            border: 2px dashed var(--panel-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            background: var(--bg-app);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .upload-zone:hover {
+            border-color: var(--primary);
+            background: var(--primary-glow);
+        }
+
+        /* Chat Panel Drawer styling */
+        .drawer-panel {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: -450px; /* Hidden offscreen on the left for RTL, we transition this */
+            width: 450px;
+            background: var(--bg-panel);
+            border-right: 1px solid var(--panel-border);
+            box-shadow: 10px 0 30px rgba(0,0,0,0.08);
+            z-index: 1000;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+        }
+        [dir="rtl"] .drawer-panel {
+            left: auto;
+            right: -450px;
+            border-right: none;
+            border-left: 1px solid var(--panel-border);
+            box-shadow: -10px 0 30px rgba(0,0,0,0.08);
+        }
+        .drawer-panel.open {
+            left: 0;
+        }
+        [dir="rtl"] .drawer-panel.open {
+            right: 0;
+            left: auto;
+        }
+
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.3);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 999;
+            transition: var(--transition);
+        }
+        .drawer-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .drawer-header {
+            padding: 1.25rem;
+            border-bottom: 1px solid var(--panel-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-app);
+        }
+
+        .drawer-body {
+            padding: 1.25rem;
+            overflow-y: auto;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        /* Timeline style */
+        .status-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            position: relative;
+            padding-inline-start: 24px;
+            margin-bottom: 0.5rem;
+        }
+        .status-timeline::before {
+            content: '';
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            left: 7px;
+            width: 2px;
+            background: var(--panel-border);
+        }
+        [dir="rtl"] .status-timeline::before {
+            left: auto;
+            right: 7px;
+        }
+
+        .timeline-step {
+            position: relative;
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+        .timeline-step::before {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: -21px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--panel-border);
+            border: 2px solid var(--bg-panel);
+        }
+        [dir="rtl"] .timeline-step::before {
+            left: auto;
+            right: -21px;
+        }
+
+        .timeline-step.done::before {
+            background: var(--success);
+        }
+        .timeline-step.active::before {
+            background: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+
+        .timeline-title {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+        .timeline-desc {
+            color: var(--text-muted);
+            font-size: 0.72rem;
+        }
+
+        /* Chat Bubbles */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: var(--bg-app);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid var(--panel-border);
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .chat-msg {
+            max-width: 85%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 0.78rem;
+            line-height: 1.4;
+        }
+        .chat-msg.client {
+            background: var(--primary);
+            color: white;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+        [dir="rtl"] .chat-msg.client {
+            align-self: flex-start;
+            border-bottom-left-radius: 12px;
+            border-bottom-right-radius: 2px;
+        }
+        .chat-msg.developer {
+            background: var(--bg-panel);
+            color: var(--text-main);
+            border: 1px solid var(--panel-border);
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+        [dir="rtl"] .chat-msg.developer {
+            align-self: flex-end;
+            border-bottom-right-radius: 12px;
+            border-bottom-left-radius: 2px;
+        }
+        
+        .chat-msg-time {
+            font-size: 0.65rem;
+            opacity: 0.75;
+            display: block;
+            margin-top: 4px;
+            text-align: end;
+        }
+
+        .drawer-footer {
+            padding: 1rem;
+            border-top: 1px solid var(--panel-border);
+            background: var(--bg-app);
+        }
+
+        /* Layout modifications to make custom side-panel work */
+        .form-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+        @media (max-width: 768px) {
+            .form-grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation Placeholder -->
+        <div id="sidebar-placeholder"></div>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Top Header Placeholder -->
+            <div id="header-placeholder"></div>
+
+            <!-- Page Content -->
+            <section class="tab-content active" id="developer-requests-section">
+                
+                <!-- Stat Cards -->
+                <div class="requests-stats-grid">
+                    <div class="stat-card-mini">
+                        <div class="stat-card-icon" style="background: var(--primary-glow); color: var(--primary);">
+                            <i class="fas fa-list-check"></i>
+                        </div>
+                        <div>
+                            <span style="font-size: 0.72rem; color: var(--text-muted); display: block;" data-translate="totalRequests">إجمالي الطلبات</span>
+                            <strong style="font-size: 1.3rem; color: var(--text-main); font-family: var(--font-en);" id="totalRequestsCount">0</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card-mini">
+                        <div class="stat-card-icon" style="background: var(--warning-bg); color: var(--warning-text);">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                        <div>
+                            <span style="font-size: 0.72rem; color: var(--text-muted); display: block;" data-translate="pendingReview">قيد المراجعة</span>
+                            <strong style="font-size: 1.3rem; color: var(--text-main); font-family: var(--font-en);" id="pendingRequestsCount">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="stat-card-mini">
+                        <div class="stat-card-icon" style="background: var(--info-bg); color: var(--info);">
+                            <i class="fas fa-spinner"></i>
+                        </div>
+                        <div>
+                            <span style="font-size: 0.72rem; color: var(--text-muted); display: block;" data-translate="inProgress">قيد التنفيذ</span>
+                            <strong style="font-size: 1.3rem; color: var(--text-main); font-family: var(--font-en);" id="progressRequestsCount">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="stat-card-mini">
+                        <div class="stat-card-icon" style="background: var(--success-bg); color: var(--success);">
+                            <i class="fas fa-circle-check"></i>
+                        </div>
+                        <div>
+                            <span style="font-size: 0.72rem; color: var(--text-muted); display: block;" data-translate="completed">تم التنفيذ</span>
+                            <strong style="font-size: 1.3rem; color: var(--text-main); font-family: var(--font-en);" id="completedRequestsCount">0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    
+                    <!-- Form Panel: Submit a new request -->
+                    <div class="widget-card" style="grid-column: span 5; height: fit-content;">
+                        <div class="card-header" style="margin-bottom: 0.5rem;">
+                            <div>
+                                <span class="card-title"><i class="fas fa-paper-plane" style="color: var(--primary);"></i> <span data-translate="submitNewRequest">تقديم طلب تعديل جديد</span></span>
+                                <span class="card-subtitle" data-translate="submitNewRequestSubtitle">تواصل مباشرة مع مهندسي النظام واطلب ميزات إضافية</span>
+                            </div>
+                        </div>
+
+                        <form id="developerRequestForm" onsubmit="handleRequestSubmit(event)">
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label for="reqType" data-translate="reqType">نوع الطلب</label>
+                                    <select id="reqType" class="form-control" required>
+                                        <option value="feature" data-translate="optFeature">✨ إضافة ميزة جديدة</option>
+                                        <option value="bug" data-translate="optBug">🐛 حل مشكلة / خطأ</option>
+                                        <option value="ui" data-translate="optUI">🎨 تعديل واجهة المستخدم</option>
+                                        <option value="perf" data-translate="optPerf">🚀 تحسين الأداء</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reqPriority" data-translate="reqPriority">أهمية الطلب</label>
+                                    <select id="reqPriority" class="form-control" required>
+                                        <option value="low" data-translate="priorityLow">منخفضة</option>
+                                        <option value="medium" selected data-translate="priorityMedium">متوسطة</option>
+                                        <option value="high" data-translate="priorityHigh">عاجلة</option>
+                                        <option value="critical" data-translate="priorityCritical">حرج جداً</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-grid-2" style="margin-top: 8px;">
+                                <div class="form-group">
+                                    <label for="reqTitle" data-translate="reqTitle">عنوان الطلب</label>
+                                    <input type="text" id="reqTitle" class="form-control" placeholder="مثال: إضافة زر لطباعة التقارير" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reqModule" data-translate="reqModule">القسم المعني</label>
+                                    <select id="reqModule" class="form-control">
+                                        <option value="pos" data-translate="pos">نقطة البيع</option>
+                                        <option value="inventory" data-translate="inventory">المخزون والطلبيات</option>
+                                        <option value="prescriptions" data-translate="prescriptions">الروشتات</option>
+                                        <option value="patients" data-translate="patients">حسابات المرضى والآجل</option>
+                                        <option value="shifts" data-translate="shifts">الورديات والمصاريف</option>
+                                        <option value="reports" data-translate="reports">التقارير والإحصائيات</option>
+                                        <option value="general" data-translate="generalSys">النظام العام</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group" style="margin-top: 8px;">
+                                <label for="reqDesc" data-translate="reqDesc">تفاصيل التعديل المطلوب</label>
+                                <textarea id="reqDesc" class="form-control" rows="4" placeholder="شرح مفصل للتعديل أو الخطأ وكيفية إعادة إنتاجه أو السلوك المتوقع..." required style="resize: vertical; font-family: inherit;"></textarea>
+                            </div>
+
+                            <!-- Image Upload Preview Area -->
+                            <div class="form-group">
+                                <label data-translate="attachImage"><i class="fas fa-image"></i> إرفاق لقطة شاشة / صورة توضيحية</label>
+                                <div class="upload-zone" id="reqUploadZone">
+                                    <i class="fas fa-cloud-upload-alt" style="font-size: 2rem; color: var(--primary); margin-bottom: 6px; display: block;"></i>
+                                    <span style="font-size: 0.78rem; font-weight: 600; display: block;" data-translate="dragDropText">اسحب وأفلت الصورة هنا أو اضغط للتصفح</span>
+                                    <input type="file" id="reqFile" accept="image/*" style="display: none;">
+                                </div>
+                                <div id="reqFilePreview" style="display: none; align-items: center; justify-content: space-between; margin-top: 8px; padding: 6px 12px; background: var(--primary-glow); border: 1px solid var(--panel-border); border-radius: 8px;">
+                                    <span id="reqFileName" style="font-size: 0.72rem; color: var(--text-main);">filename.png</span>
+                                    <button type="button" onclick="removeAttachedFile()" style="background: none; border: none; color: var(--danger); cursor: pointer;"><i class="fas fa-times-circle"></i></button>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px;" id="btnSubmitRequest">
+                                <i class="fas fa-paper-plane"></i> <span data-translate="sendRequestBtn">إرسال الطلب للمطور</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- List Table: View all requests -->
+                    <div class="widget-card" style="grid-column: span 7;">
+                        <div class="card-header">
+                            <div>
+                                <span class="card-title"><i class="fas fa-clock-history" style="color: var(--secondary);"></i> <span data-translate="registryTitle">سجل الطلبات والمتابعة</span></span>
+                                <span class="card-subtitle" data-translate="registrySubtitle">تحديثات فورية لحالة تنفيذ التعديلات مع ردود المطورين</span>
+                            </div>
+                            <div class="header-search" style="width: 220px;">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="requestsSearchInput" placeholder="بحث في الطلبات..." onkeyup="filterRequestsList(this.value)">
+                            </div>
+                        </div>
+
+                        <div class="table-responsive" style="max-height: 520px;">
+                            <table class="table-custom">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 50px;">ID</th>
+                                        <th data-translate="colTitle">الموضوع / العنوان</th>
+                                        <th data-translate="colPriority" style="text-align: center; width: 80px;">الأولوية</th>
+                                        <th data-translate="colStatus" style="text-align: center; width: 120px;">الحالة</th>
+                                        <th data-translate="colLastUpdate" style="width: 100px;">آخر تحديث</th>
+                                        <th data-translate="colActions" style="text-align: center; width: 80px;">الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="requestsTableBody">
+                                    <!-- Dynamic Rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Slide-out Chat & Detail Panel -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="closeDetailPanel()"></div>
+    <div class="drawer-panel" id="detailDrawer">
+        <div class="drawer-header">
+            <div>
+                <h3 id="drawerReqTitle" style="color: var(--primary); font-size: 1rem; font-weight: 800; margin: 0;">عنوان الطلب</h3>
+                <span id="drawerReqMeta" style="font-size: 0.72rem; color: var(--text-muted);">#ID | ميزة</span>
+            </div>
+            <button class="action-icon-btn" onclick="closeDetailPanel()" style="width: 30px; height: 30px;"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="drawer-body">
+            <!-- Timeline section -->
+            <div style="background: var(--bg-app); border: 1px solid var(--panel-border); padding: 12px; border-radius: 12px;">
+                <strong style="font-size: 0.8rem; color: var(--text-main); display: block; margin-bottom: 10px;" data-translate="reqTimeline">تفاصيل الطلب والجدول الزمني</strong>
+                <div class="status-timeline" id="reqTimelineContainer">
+                    <!-- Dynamic timeline steps -->
+                </div>
+            </div>
+
+            <!-- Description block -->
+            <div>
+                <strong style="font-size: 0.8rem; color: var(--text-main); display: block; margin-bottom: 6px;" data-translate="reqDesc">تفاصيل التعديل المطلوب</strong>
+                <p id="drawerReqDesc" style="font-size: 0.78rem; color: var(--text-muted); background: var(--bg-app); border: 1px solid var(--panel-border); padding: 10px 12px; border-radius: 10px; line-height: 1.5; margin: 0; white-space: pre-wrap;"></p>
+                <div id="drawerAttachmentBlock" style="margin-top: 10px; display: none;">
+                    <span style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 4px;"><i class="fas fa-paperclip"></i> الصورة المرفقة:</span>
+                    <img id="drawerAttachmentImg" src="" alt="Attachment" style="max-width: 100%; border-radius: 8px; border: 1px solid var(--panel-border); cursor: pointer;" onclick="window.open(this.src)">
+                </div>
+            </div>
+
+            <!-- Chat / Interaction thread -->
+            <div style="display: flex; flex-direction: column; gap: 8px; flex-grow: 1;">
+                <strong style="font-size: 0.8rem; color: var(--text-main); display: block;" data-translate="devResponsesTitle">ردود ومناقشات المطور</strong>
+                <div class="chat-container" id="requestChatContainer">
+                    <!-- Message bubbles -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="drawer-footer">
+            <div style="display: flex; gap: 8px;">
+                <input type="text" id="chatMessageInput" class="form-control" placeholder="اكتب رسالة أو استفسار للمطور..." onkeydown="handleChatInputKey(event)">
+                <button class="btn-primary" onclick="submitChatMessage()"><i class="fas fa-paper-plane"></i> <span data-translate="chatSend">إرسال</span></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shared Common Scripts -->
+    <script src="js/common.js"></script>
+
+    <!-- Page logic script -->
+    <script>
+        // Custom translations to merge into the main translation system
+        const localPageTranslations = {
+            ar: {
+                developerRequests: "طلبات التعديل والتطوير",
+                totalRequests: "إجمالي الطلبات",
+                pendingReview: "قيد المراجعة",
+                inProgress: "قيد التنفيذ",
+                completed: "تم التنفيذ",
+                postponed: "مؤجل / ملغى",
+                submitNewRequest: "تقديم طلب تعديل جديد",
+                submitNewRequestSubtitle: "تواصل مباشرة مع مهندسي النظام واطلب ميزات إضافية",
+                reqType: "نوع الطلب",
+                optFeature: "✨ إضافة ميزة جديدة",
+                optBug: "🐛 حل مشكلة / خطأ",
+                optUI: "🎨 تعديل واجهة المستخدم",
+                optPerf: "🚀 تحسين الأداء",
+                reqPriority: "أهمية الطلب",
+                priorityLow: "منخفضة",
+                priorityMedium: "متوسطة",
+                priorityHigh: "عاجلة",
+                priorityCritical: "حرج جداً",
+                reqTitle: "عنوان الطلب",
+                reqModule: "القسم المعني",
+                reqDesc: "تفاصيل التعديل المطلوب",
+                attachImage: "إرفاق لقطة شاشة / صورة توضيحية",
+                dragDropText: "اسحب وأفلت الصورة هنا أو اضغط للتصفح",
+                sendRequestBtn: "إرسال الطلب للمطور",
+                registryTitle: "سجل الطلبات والمتابعة",
+                registrySubtitle: "تحديثات فورية لحالة تنفيذ التعديلات مع ردود المطورين",
+                colTitle: "الموضوع / العنوان",
+                colPriority: "الأولوية",
+                colStatus: "الحالة",
+                colLastUpdate: "آخر تحديث",
+                colActions: "الإجراءات",
+                viewChatBtn: "عرض النقاش والردود",
+                reqTimeline: "تفاصيل الطلب والجدول الزمني",
+                devResponsesTitle: "ردود ومناقشات المطور",
+                chatSend: "إرسال",
+                generalSys: "النظام العام",
+                statusPending: "قيد المراجعة",
+                statusProgress: "قيد التنفيذ",
+                statusCompleted: "تم التنفيذ",
+                statusPostponed: "مؤجل / ملغى",
+                typeFeature: "إضافة ميزة",
+                typeBug: "حل مشكلة / خطأ",
+                typeUI: "تعديل واجهة",
+                typePerf: "تحسين أداء"
+            },
+            en: {
+                developerRequests: "Customization & Dev Requests",
+                totalRequests: "Total Requests",
+                pendingReview: "Pending Review",
+                inProgress: "In Progress",
+                completed: "Completed",
+                postponed: "Postponed / Cancelled",
+                submitNewRequest: "Submit Customization Request",
+                submitNewRequestSubtitle: "Communicate directly with system developers for updates",
+                reqType: "Request Type",
+                optFeature: "✨ Add New Feature",
+                optBug: "🐛 Fix a Bug / Issue",
+                optUI: "🎨 UI/UX Enhancement",
+                optPerf: "🚀 Speed & Performance",
+                reqPriority: "Priority Level",
+                priorityLow: "Low",
+                priorityMedium: "Medium",
+                priorityHigh: "High",
+                priorityCritical: "Critical / Show-stopper",
+                reqTitle: "Request Title",
+                reqModule: "Target Module",
+                reqDesc: "Detailed Description",
+                attachImage: "Attach Screenshot / Mockup",
+                dragDropText: "Drag & drop image here or click to browse",
+                sendRequestBtn: "Send Request to Developers",
+                registryTitle: "Requests Registry & Tracking",
+                registrySubtitle: "Realtime updates on request status & developer feedback",
+                colTitle: "Subject / Topic",
+                colPriority: "Priority",
+                colStatus: "Status",
+                colLastUpdate: "Last Update",
+                colActions: "Actions",
+                viewChatBtn: "View Chat & Discussion",
+                reqTimeline: "Request Lifecycle & Timeline",
+                devResponsesTitle: "Developer Discussions",
+                chatSend: "Send",
+                generalSys: "General System",
+                statusPending: "Pending Review",
+                statusProgress: "In Progress",
+                statusCompleted: "Completed",
+                statusPostponed: "Postponed / Cancelled",
+                typeFeature: "Feature Request",
+                typeBug: "Bug Fix",
+                typeUI: "UI Adjustment",
+                typePerf: "Perf Optimization"
+            }
+        };
+
+        // Mixin local translations immediately so common.js renders them properly
+        if (window.SYSTEM_TRANSLATIONS) {
+            window.SYSTEM_TRANSLATIONS.ar = { ...window.SYSTEM_TRANSLATIONS.ar, ...localPageTranslations.ar };
+            window.SYSTEM_TRANSLATIONS.en = { ...window.SYSTEM_TRANSLATIONS.en, ...localPageTranslations.en };
+        }
+        if (!window.PAGE_TEXTS_TRANSLATIONS) {
+            window.PAGE_TEXTS_TRANSLATIONS = {};
+        }
+        
+        // Merge page text translations for translateDOM
+        Object.assign(window.PAGE_TEXTS_TRANSLATIONS, {
+            "متابعة وطلب تحسينات النظام من المبرمج مباشرة": "Track and request system customizations directly from development team",
+            "تقديم طلب تعديل جديد": "Submit Customization Request",
+            "تواصل مباشرة مع مهندسي النظام واطلب ميزات إضافية": "Communicate directly with system developers for updates",
+            "نوع الطلب": "Request Type",
+            "أهمية الطلب": "Priority Level",
+            "عنوان الطلب": "Request Title",
+            "القسم المعني": "Target Module",
+            "تفاصيل التعديل المطلوب": "Detailed Description",
+            "شرح مفصل للتعديل أو الخطأ وكيفية إعادة إنتاجه أو السلوك المتوقع...": "Detailed description of the modification or bug...",
+            "إرفاق لقطة شاشة / صورة توضيحية": "Attach Screenshot / Mockup",
+            "اسحب وأفلت الصورة هنا أو اضغط للتصفح": "Drag & drop image here or click to browse",
+            "إرسال الطلب للمطور": "Send Request to Developers",
+            "سجل الطلبات والمتابعة": "Requests Registry & Tracking",
+            "تحديثات فورية لحالة تنفيذ التعديلات مع ردود المطورين": "Realtime updates on request status & developer feedback",
+            "الموضوع / العنوان": "Subject / Topic",
+            "الأولوية": "Priority",
+            "الحالة": "Status",
+            "آخر تحديث": "Last Update",
+            "الإجراءات": "Actions",
+            "عرض النقاش والردود": "View Chat & Discussion",
+            "تفاصيل الطلب والجدول الزمني": "Request Lifecycle & Timeline",
+            "ردود ومناقشات المطور": "Developer Discussions",
+            "اكتب رسالة أو استفسار للمطور...": "Type a message or question for the developer...",
+            "إرسال": "Send",
+            "إجمالي الطلبات": "Total Requests",
+            "قيد المراجعة": "Pending Review",
+            "قيد التنفيذ": "In Progress",
+            "تم التنفيذ": "Completed",
+            "مؤجل / ملغى": "Postponed / Cancelled",
+            "منخفضة": "Low",
+            "متوسطة": "Medium",
+            "عاجلة": "Urgent",
+            "حرج جداً": "Critical / Show-stopper",
+            "نقطة البيع": "POS",
+            "المخزون والطلبيات": "Inventory",
+            "الروشتات": "Prescriptions",
+            "حسابات المرضى والآجل": "Patient Accounts",
+            "الورديات والمصاريف": "Shifts & Daily Expenses",
+            "التقارير والإحصائيات": "Reports",
+            "النظام العام": "General System",
+            "بحث في الطلبات...": "Search requests...",
+            "عرض النقاش": "View Discussion"
+        });
+
+        // Mock Database of developer requests stored in localStorage
+        const DEFAULT_REQUESTS = [
+            {
+                id: "REQ-401",
+                title: "إضافة زر لطباعة الفواتير مباشرة بدون معاينة",
+                titleEn: "Add print button to invoices directly without preview",
+                type: "feature",
+                priority: "high",
+                module: "pos",
+                desc: "نحتاج إلى تفعيل ميزة الطباعة الفورية بمجرد إتمام عملية البيع بضغطة زر واحدة لتسريع عملية صرف الأدوية وتجنب فتح شاشات معاينة الطباعة التابعة للمتصفح.",
+                descEn: "We need instant printing upon POS checkout to speed up medication sales and bypass native browser printing dialogues.",
+                status: "progress",
+                lastUpdate: "منذ ساعتين",
+                lastUpdateEn: "2 hours ago",
+                timeline: [
+                    { title: "تم تقديم الطلب", titleEn: "Request Submitted", desc: "بواسطة صاحب الصيدلية", descEn: "By pharmacy administrator", date: "2026-07-02 12:00", active: false, done: true },
+                    { title: "تمت المراجعة من المبرمج", titleEn: "Reviewed by Developer", desc: "تم تقييم الجدوى والجدولة", descEn: "Feasibility and planning done", date: "2026-07-02 14:15", active: false, done: true },
+                    { title: "قيد التطوير والتنفيذ", titleEn: "In Progress", desc: "جاري دمج وظيفة الطباعة الحرارية المباشرة", descEn: "Integrating direct thermal printing", date: "2026-07-02 17:30", active: true, done: false },
+                    { title: "بانتظار الاختبار والتدشين", titleEn: "Awaiting Testing & Deployment", desc: "مرحلة فحص التوافقية", descEn: "Compatibility check phase", date: "-", active: false, done: false }
+                ],
+                chat: [
+                    { sender: "client", text: "يا ريت يا هندسة تكون الطباعة متوافقة مع طابعات XPrinter الحرارية 80 مم.", time: "12:05" },
+                    { sender: "dev", text: "تمام يا فندم، جاري العمل على تعريف بروتوكول الطباعة المباشر، ستدعم الطابعة وتوفر سرعة فائقة.", time: "14:20" }
+                ],
+                attachment: ""
+            },
+            {
+                id: "REQ-402",
+                title: "بطء في تحميل صفحة المبيعات اليومية عند كثرة الفواتير",
+                titleEn: "Slow loading in daily sales page with high volume of invoices",
+                type: "perf",
+                priority: "critical",
+                module: "reports",
+                desc: "عند محاولة عرض تقرير مبيعات اليوم، تستغرق الصفحة حوالي 7 ثوانٍ للتحميل عند وجود أكثر من 500 فاتورة. نحتاج لتحسين الفهرسة والتخزين المؤقت.",
+                descEn: "When generating daily sales reports with over 500 records, loading takes ~7 seconds. Database indexing and query optimization required.",
+                status: "completed",
+                lastUpdate: "منذ يومين",
+                lastUpdateEn: "2 days ago",
+                timeline: [
+                    { title: "تم تقديم الطلب", titleEn: "Request Submitted", desc: "بواسطة د. أحمد كمال", descEn: "By Dr. Ahmed Kamal", date: "2026-06-30 10:00", active: false, done: true },
+                    { title: "قيد المراجعة والتنفيذ", titleEn: "In Progress", desc: "جاري تحسين استعلامات SQL وإضافة فهارس لقاعدة البيانات", descEn: "Refactoring SQL queries & adding indexes", date: "2026-06-30 11:30", active: false, done: true },
+                    { title: "تم الإصلاح والتجربة", titleEn: "Completed", desc: "تم نشر التحديث وتقليص وقت التحميل إلى 45 مللي ثانية فقط", descEn: "Deployment complete. Loading reduced to 45ms.", date: "2026-06-30 16:00", active: false, done: true }
+                ],
+                chat: [
+                    { sender: "dev", text: "تم تحسين استعلامات المبيعات واستبدال العمليات الثقيلة بـ Lazy Loading. هل يمكنك التحقق الآن؟", time: "15:45" },
+                    { sender: "client", text: "الله ينور يا هندسة! التحميل أصبح لحظي وممتاز جداً.", time: "16:05" }
+                ],
+                attachment: ""
+            },
+            {
+                id: "REQ-403",
+                title: "تغيير لون أزرار الدفع في نقطة البيع لتكون أكثر وضوحاً",
+                titleEn: "Change POS checkout buttons colors to be clearer",
+                type: "ui",
+                priority: "medium",
+                module: "pos",
+                desc: "زر الدفع النقدي وزر الآجل لونهم متقارب جداً مما يتسبب في أخطاء إدخال من الكاشير. نرجو تمييز زر الدفع النقدي باللون الأخضر والآجل باللون البرتقالي.",
+                descEn: "Cash and Credit checkout buttons look too similar, causing cashier input mistakes. We request green for Cash and orange/yellow for Credit.",
+                status: "completed",
+                lastUpdate: "منذ 3 أيام",
+                lastUpdateEn: "3 days ago",
+                timeline: [
+                    { title: "تقديم الطلب", titleEn: "Request Submitted", desc: "بواسطة الكاشير مينا", descEn: "By cashier Mina", date: "2026-06-29 09:00", active: false, done: true },
+                    { title: "تعديل الواجهة والوضع الداكن", titleEn: "In Progress", desc: "تطبيق لوحة ألوان متباينة", descEn: "Applying high contrast color palette", date: "2026-06-29 11:00", active: false, done: true },
+                    { title: "تم التثبيت بنجاح", titleEn: "Completed", desc: "تم التعديل ومطابقة التصميم العام للمنصة", descEn: "Adjusted successfully in all theme configurations", date: "2026-06-29 14:00", active: false, done: true }
+                ],
+                chat: [
+                    { sender: "client", text: "التصميم الجديد رائع ويمنع الخطأ تماماً، شكراً لاستجابتكم السريعة.", time: "14:10" }
+                ],
+                attachment: ""
+            },
+            {
+                id: "REQ-404",
+                title: "ربط النظام بجهاز قارئ الباركود اللاسلكي",
+                titleEn: "Integrate system with wireless barcode scanner",
+                type: "feature",
+                priority: "high",
+                module: "general",
+                desc: "نريد التأكد من توافق قارئ الباركود من نوع Honeywell اللاسلكي مع حقول البحث وإدخال المبيعات ليعمل بوضع المحاكاة التلقائية للوحة المفاتيح.",
+                descEn: "We want to ensure Honeywell wireless barcode scanner compatibility with searching and invoice insertion in keyboard emulation mode.",
+                status: "pending",
+                lastUpdate: "منذ 3 ساعات",
+                lastUpdateEn: "3 hours ago",
+                timeline: [
+                    { title: "تم تقديم الطلب", titleEn: "Request Submitted", desc: "بانتظار مراجعة مهندس التطوير", descEn: "Awaiting developer feedback", date: "2026-07-02 16:00", active: true, done: false }
+                ],
+                chat: [],
+                attachment: ""
+            }
+        ];
+
+        let requests = [];
+        let activeRequest = null;
+        let attachedFileBase64 = "";
+
+        // Merge our custom translation system on DOM loaded
+        document.addEventListener("DOMContentLoaded", function() {
+            // Load requests database
+            if (!localStorage.getItem("devRequests")) {
+                localStorage.setItem("devRequests", JSON.stringify(DEFAULT_REQUESTS));
+            }
+            requests = JSON.parse(localStorage.getItem("devRequests"));
+
+            // Build stats and list
+            updateDashboardStats();
+            renderRequestsTable();
+
+            // Set translation engine
+            window.translateDOM();
+
+            // Setup File Upload Zone
+            setupDragAndDrop();
+        });
+
+        // Setup Drag and Drop interactivity
+        function setupDragAndDrop() {
+            const zone = document.getElementById("reqUploadZone");
+            const fileInput = document.getElementById("reqFile");
+            const preview = document.getElementById("reqFilePreview");
+            const fileName = document.getElementById("reqFileName");
+
+            if (zone && fileInput) {
+                zone.addEventListener("click", () => fileInput.click());
+                zone.addEventListener("dragover", (e) => {
+                    e.preventDefault();
+                    zone.style.borderColor = "var(--primary)";
+                    zone.style.background = "var(--primary-glow)";
+                });
+
+                ["dragleave", "dragend"].forEach(type => {
+                    zone.addEventListener(type, () => {
+                        zone.style.borderColor = "var(--panel-border)";
+                        zone.style.background = "var(--bg-app)";
+                    });
+                });
+
+                zone.addEventListener("drop", (e) => {
+                    e.preventDefault();
+                    zone.style.borderColor = "var(--panel-border)";
+                    zone.style.background = "var(--bg-app)";
+                    
+                    if (e.dataTransfer.files.length) {
+                        fileInput.files = e.dataTransfer.files;
+                        handleFileSelect(e.dataTransfer.files[0]);
+                    }
+                });
+
+                fileInput.addEventListener("change", () => {
+                    if (fileInput.files.length) {
+                        handleFileSelect(fileInput.files[0]);
+                    }
+                });
+            }
+        }
+
+        // Convert attached image to Base64 mock
+        function handleFileSelect(file) {
+            const preview = document.getElementById("reqFilePreview");
+            const fileName = document.getElementById("reqFileName");
+            const zone = document.getElementById("reqUploadZone");
+
+            if (file && preview && fileName) {
+                fileName.textContent = file.name;
+                preview.style.display = "flex";
+                zone.style.display = "none";
+
+                // Read file
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    attachedFileBase64 = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function removeAttachedFile() {
+            const preview = document.getElementById("reqFilePreview");
+            const zone = document.getElementById("reqUploadZone");
+            const fileInput = document.getElementById("reqFile");
+
+            if (preview && zone && fileInput) {
+                fileInput.value = "";
+                attachedFileBase64 = "";
+                preview.style.display = "none";
+                zone.style.display = "block";
+            }
+        }
+
+        // Update top stats summary
+        function updateDashboardStats() {
+            const total = requests.length;
+            const pending = requests.filter(r => r.status === "pending").length;
+            const progress = requests.filter(r => r.status === "progress").length;
+            const completed = requests.filter(r => r.status === "completed").length;
+
+            document.getElementById("totalRequestsCount").textContent = total;
+            document.getElementById("pendingRequestsCount").textContent = pending;
+            document.getElementById("progressRequestsCount").textContent = progress;
+            document.getElementById("completedRequestsCount").textContent = completed;
+        }
+
+        // Render request rows into table
+        function renderRequestsTable(filteredRequests = null) {
+            const list = filteredRequests || requests;
+            const tbody = document.getElementById("requestsTableBody");
+            const isAr = window.currentSystemLang === "ar";
+            
+            if (!tbody) return;
+            tbody.innerHTML = "";
+
+            if (list.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 2rem; color: var(--text-muted);">
+                            <i class="fas fa-folder-open" style="font-size: 2rem; margin-bottom: 8px; display: block; opacity: 0.5;"></i>
+                            ${isAr ? 'لا توجد طلبات مطابقة للبحث حالياً.' : 'No requests found matching search.'}
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            list.forEach(req => {
+                const tr = document.createElement("tr");
+                
+                const titleStr = isAr ? req.title : (req.titleEn || req.title);
+                const typeText = isAr ? window.SYSTEM_TRANSLATIONS.ar['type' + capitalize(req.type)] : window.SYSTEM_TRANSLATIONS.en['type' + capitalize(req.type)];
+                const priorityText = isAr ? window.SYSTEM_TRANSLATIONS.ar['priority' + capitalize(req.priority)] : window.SYSTEM_TRANSLATIONS.en['priority' + capitalize(req.priority)];
+                const statusText = isAr ? window.SYSTEM_TRANSLATIONS.ar['status' + capitalize(req.status)] : window.SYSTEM_TRANSLATIONS.en['status' + capitalize(req.status)];
+                const timeText = isAr ? req.lastUpdate : (req.lastUpdateEn || req.lastUpdate);
+
+                tr.innerHTML = `
+                    <td style="font-family: var(--font-en); font-weight: 700; color: var(--text-muted);">${req.id}</td>
+                    <td>
+                        <strong style="display: block; color: var(--text-main); font-size: 0.85rem;">${titleStr}</strong>
+                        <span style="font-size: 0.72rem; color: var(--primary); font-weight: 600; display: inline-flex; align-items: center; gap: 4px; margin-top: 2px;">
+                            <i class="fas fa-tag"></i> ${typeText}
+                        </span>
+                    </td>
+                    <td style="text-align: center;">
+                        <span class="priority-badge ${req.priority}">${priorityText}</span>
+                    </td>
+                    <td style="text-align: center;">
+                        <span class="status-badge-dot ${req.status}">${statusText}</span>
+                    </td>
+                    <td style="font-size: 0.75rem; color: var(--text-muted);">${timeText}</td>
+                    <td style="text-align: center;">
+                        <button class="btn-primary" onclick="openDetailPanel('${req.id}')" style="padding: 6px 12px; font-size: 0.72rem; border-radius: 6px;">
+                            <i class="far fa-comments"></i> <span data-translate="viewChatBtn">عرض النقاش</span>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function capitalize(s) {
+            return s.charAt(0).toUpperCase() + s.slice(1);
+        }
+
+        // Form submission logic
+        function handleRequestSubmit(e) {
+            e.preventDefault();
+
+            const title = document.getElementById("reqTitle").value.trim();
+            const type = document.getElementById("reqType").value;
+            const priority = document.getElementById("reqPriority").value;
+            const module = document.getElementById("reqModule").value;
+            const desc = document.getElementById("reqDesc").value.trim();
+
+            const isAr = window.currentSystemLang === "ar";
+
+            // Generate new ID
+            const newId = "REQ-" + (400 + requests.length + 1);
+
+            const newRequest = {
+                id: newId,
+                title: isAr ? title : "",
+                titleEn: isAr ? "" : title,
+                type: type,
+                priority: priority,
+                module: module,
+                desc: isAr ? desc : "",
+                descEn: isAr ? "" : desc,
+                status: "pending",
+                lastUpdate: "الآن",
+                lastUpdateEn: "Just now",
+                timeline: [
+                    { 
+                        title: isAr ? "تم تقديم الطلب" : "Request Submitted", 
+                        titleEn: isAr ? "Request Submitted" : "Request Submitted", 
+                        desc: isAr ? "بانتظار مراجعة مهندس التطوير" : "Awaiting developer feedback", 
+                        descEn: isAr ? "Awaiting developer feedback" : "Awaiting developer feedback", 
+                        date: new Date().toISOString().slice(0, 16).replace('T', ' '), 
+                        active: true, 
+                        done: false 
+                    }
+                ],
+                chat: [],
+                attachment: attachedFileBase64
+            };
+
+            // If user filled in English, copy to arabic key so it acts as fallback
+            if (!isAr) {
+                newRequest.title = title;
+                newRequest.desc = desc;
+            } else {
+                newRequest.titleEn = title;
+                newRequest.descEn = desc;
+            }
+
+            // Save database
+            requests.unshift(newRequest);
+            localStorage.setItem("devRequests", JSON.stringify(requests));
+
+            // Reset form
+            document.getElementById("developerRequestForm").reset();
+            removeAttachedFile();
+
+            // Refresh view
+            updateDashboardStats();
+            renderRequestsTable();
+            window.translateDOM();
+
+            // Notification toast
+            if (window.showToast) {
+                window.showToast(isAr ? "✅ تم إرسال طلبك بنجاح للمبرمج وجاري المتابعة!" : "✅ Request sent successfully to developers!");
+            } else {
+                alert("تم الإرسال!");
+            }
+        }
+
+        // Search/Filter Requests list
+        function filterRequestsList(query) {
+            const isAr = window.currentSystemLang === "ar";
+            const q = query.toLowerCase().trim();
+            if (!q) {
+                renderRequestsTable();
+                return;
+            }
+
+            const filtered = requests.filter(r => {
+                const titleStr = isAr ? r.title : (r.titleEn || r.title);
+                const descStr = isAr ? r.desc : (r.descEn || r.desc);
+                return r.id.toLowerCase().includes(q) || 
+                       titleStr.toLowerCase().includes(q) || 
+                       descStr.toLowerCase().includes(q) ||
+                       r.type.toLowerCase().includes(q) ||
+                       r.priority.toLowerCase().includes(q);
+            });
+
+            renderRequestsTable(filtered);
+        }
+
+        // Slide out side panel for chat and detail view
+        function openDetailPanel(id) {
+            const req = requests.find(r => r.id === id);
+            if (!req) return;
+            
+            activeRequest = req;
+            const isAr = window.currentSystemLang === "ar";
+
+            // Populate header
+            document.getElementById("drawerReqTitle").textContent = isAr ? req.title : (req.titleEn || req.title);
+            const typeText = isAr ? window.SYSTEM_TRANSLATIONS.ar['type' + capitalize(req.type)] : window.SYSTEM_TRANSLATIONS.en['type' + capitalize(req.type)];
+            document.getElementById("drawerReqMeta").textContent = `${req.id} | ${typeText}`;
+
+            // Populate description
+            document.getElementById("drawerReqDesc").textContent = isAr ? req.desc : (req.descEn || req.desc);
+
+            // Handle image attachment preview
+            const attachBlock = document.getElementById("drawerAttachmentBlock");
+            const attachImg = document.getElementById("drawerAttachmentImg");
+            if (req.attachment) {
+                attachImg.src = req.attachment;
+                attachBlock.style.display = "block";
+            } else {
+                attachBlock.style.display = "none";
+                attachImg.src = "";
+            }
+
+            // Populate Timeline
+            const timelineContainer = document.getElementById("reqTimelineContainer");
+            timelineContainer.innerHTML = "";
+            req.timeline.forEach(step => {
+                const div = document.createElement("div");
+                div.className = `timeline-step ${step.done ? 'done' : ''} ${step.active ? 'active' : ''}`;
+                
+                const title = isAr ? step.title : (step.titleEn || step.title);
+                const desc = isAr ? step.desc : (step.descEn || step.desc);
+
+                div.innerHTML = `
+                    <div class="timeline-title">${title}</div>
+                    <div class="timeline-desc">${desc} <span style="font-family: var(--font-en); font-weight: 500; opacity: 0.75; margin-inline-start: 4px;">(${step.date})</span></div>
+                `;
+                timelineContainer.appendChild(div);
+            });
+
+            // Populate Chat Thread
+            renderChatMessages();
+
+            // Slide open
+            document.getElementById("detailDrawer").classList.add("open");
+            document.getElementById("drawerOverlay").classList.add("active");
+        }
+
+        function closeDetailPanel() {
+            document.getElementById("detailDrawer").classList.remove("open");
+            document.getElementById("drawerOverlay").classList.remove("active");
+            activeRequest = null;
+        }
+
+        // Render chat bubbles
+        function renderChatMessages() {
+            const container = document.getElementById("requestChatContainer");
+            if (!container || !activeRequest) return;
+            container.innerHTML = "";
+            const isAr = window.currentSystemLang === "ar";
+
+            if (activeRequest.chat.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; color: var(--text-muted); font-size: 0.72rem; padding: 1.5rem 0;">
+                        <i class="far fa-comments" style="font-size: 1.5rem; margin-bottom: 4px; display: block; opacity: 0.5;"></i>
+                        ${isAr ? 'لا توجد نقاشات بعد. اكتب تعليقاً لبدء المحادثة.' : 'No comments yet. Post a message to start.'}
+                    </div>
+                `;
+                return;
+            }
+
+            activeRequest.chat.forEach(msg => {
+                const div = document.createElement("div");
+                div.className = `chat-msg ${msg.sender}`;
+                
+                const senderLabel = msg.sender === 'dev' ? (isAr ? 'المطور' : 'Developer') : (isAr ? 'أنت' : 'You');
+                
+                div.innerHTML = `
+                    <strong style="display: block; font-size: 0.65rem; margin-bottom: 2px; opacity: 0.9;">${senderLabel}</strong>
+                    <span>${msg.text}</span>
+                    <span class="chat-msg-time">${msg.time}</span>
+                `;
+                container.appendChild(div);
+            });
+
+            // Scroll to bottom
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Submit comment to developer chat
+        function submitChatMessage() {
+            const input = document.getElementById("chatMessageInput");
+            if (!input || !input.value.trim() || !activeRequest) return;
+
+            const text = input.value.trim();
+            const isAr = window.currentSystemLang === "ar";
+
+            const timeNow = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', hour12: false });
+
+            // Push message
+            activeRequest.chat.push({
+                sender: "client",
+                text: text,
+                time: timeNow
+            });
+
+            // Save DB
+            localStorage.setItem("devRequests", JSON.stringify(requests));
+
+            // Clear input
+            input.value = "";
+
+            // Refresh chat rendering
+            renderChatMessages();
+
+            // Mock automatic developer response after 1.5 seconds to feel interactive!
+            setTimeout(() => {
+                if (activeRequest) {
+                    const devReplies = isAr ? [
+                        "تمام يا فندم، وضحت الصورة. جاري العمل على التحديث وسأعلمك فور الانتهاء.",
+                        "مفهوم جداً، سنقوم بإدراج هذا التعديل في مراجعة نهاية الأسبوع الحالية.",
+                        "شكراً للتوضيح، هل يمكنك إرسال صورة إضافية للخطأ إذا أمكن؟",
+                        "تم تدوين الملاحظة وإسنادها لمهندس قاعدة البيانات للتحقق منها."
+                    ] : [
+                        "Got it! Thanks for the details. We're on it and will keep you posted.",
+                        "Understood, we will include this adjustment in this weekend's release.",
+                        "Thanks for clarifying, could you send another screenshot if possible?",
+                        "Noted, assigned to database engineer to inspect further."
+                    ];
+
+                    const randomReply = devReplies[Math.floor(Math.random() * devReplies.length)];
+                    const devTime = new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit', hour12: false });
+                    
+                    activeRequest.chat.push({
+                        sender: "dev",
+                        text: randomReply,
+                        time: devTime
+                    });
+
+                    // Save DB again
+                    localStorage.setItem("devRequests", JSON.stringify(requests));
+                    
+                    // Re-render
+                    renderChatMessages();
+                }
+            }, 1500);
+        }
+
+        function handleChatInputKey(e) {
+            if (e.key === "Enter") {
+                submitChatMessage();
+            }
+        }
+    </script>
+</body>
+</html>

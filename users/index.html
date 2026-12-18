@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="icon" href="/rxflow-demo/favicon.svg" type="image/svg+xml">
+    <script src="/rxflow-demo/js/demo-runtime.js"></script>
+    <script>
+                localStorage.setItem("lang", "ar");
+                if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
+        try { if (!/[?&]splash=1(?:&|$)/.test(location.search) && sessionStorage.getItem("rxPharmacySplashShown") === "1") document.documentElement.classList.add("rx-splash-done"); } catch (e) {}
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RxFlow PHARMACY - الطاقم والصلاحيات</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797611055">
+    <meta name="csrf-token" content="3cqbHWurN9SxIP1ETFR6P6noDbkPI7og5LrGqHPc">
+        <style>
+        span.error {
+            color: #e63946 !important;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: block;
+            font-weight: 500;
+        }
+        input.error, select.error {
+            border-color: #e63946 !important;
+            background-color: #fff5f5 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+<nav class="rx-topnav" id="rxTopnav">
+    <div class="rx-topnav-inner">
+        <!-- Brand + Horizontal Primary Tabs -->
+        <div class="rx-topnav-left">
+            <a href="/rxflow-demo/dashboard" class="rx-topnav-brand">
+                <div class="rx-topnav-logo-badge">
+                    <img id="rxTopnavLogoImg" src="" alt="" style="display: none; width: 100%; height: 100%; object-fit: cover; border-radius: 9px;">
+                    <i id="rxTopnavDefaultIcon" class="fas fa-capsules"></i>
+                </div>
+                <span class="brand-name" id="rxTopnavBrandName">RxFlow</span>
+            </a>
+
+            <span class="rx-topnav-divider"></span>
+
+            <ul class="rx-topnav-links">
+                <li class="">
+                    <a href="/rxflow-demo/dashboard" class="rx-topnav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span>الرئيسية</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/pos" class="rx-topnav-link">
+                        <i class="fas fa-cash-register"></i>
+                        <span>نقطة البيع</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/prescription" class="rx-topnav-link">
+                        <i class="fas fa-file-medical"></i>
+                        <span>الروشتات</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/inventory" class="rx-topnav-link">
+                        <i class="fas fa-boxes"></i>
+                        <span>المخزون</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/patients" class="rx-topnav-link">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <span>المرضى</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/purchases" class="rx-topnav-link">
+                        <i class="fas fa-truck"></i>
+                        <span>المشتريات</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/reports" class="rx-topnav-link">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>التقارير</span>
+                    </a>
+                </li>
+
+                <!-- More Operations Dropdown -->
+                <li class="rx-topnav-more-wrapper active">
+                    <button type="button" class="rx-topnav-link" id="rxMoreMenuBtn" onclick="window.toggleRxMoreMenu(event)">
+                        <i class="fas fa-th-large"></i>
+                        <span>المزيد</span>
+                        <i class="fas fa-chevron-down" style="font-size: 0.65rem; opacity: 0.75;"></i>
+                    </button>
+                    <div class="rx-topnav-dropdown" id="rxMoreMenuDropdown">
+                        <a href="/rxflow-demo/shifts" class="">
+                            <i class="fas fa-clock"></i><span>الورديات</span>
+                        </a>
+                        <a href="/rxflow-demo/branches" class="">
+                            <i class="fas fa-store"></i><span>إدارة الفروع</span>
+                        </a>
+                        <a href="/rxflow-demo/chatbot" class="">
+                            <i class="fas fa-robot"></i><span>مساعد الذكاء الاصطناعي</span>
+                        </a>
+                        <a href="/rxflow-demo/messages" class="">
+                            <i class="fas fa-paper-plane"></i><span>الرسائل</span>
+                        </a>
+                        <a href="/rxflow-demo/notifications" class="">
+                            <i class="fas fa-bell"></i><span>التنبيهات والإشعارات</span>
+                        </a>
+                        <a href="/rxflow-demo/users" class="active">
+                            <i class="fas fa-users-cog"></i><span>المستخدمين</span>
+                        </a>
+                        <a href="/rxflow-demo/profile" class="">
+                            <i class="fas fa-user-circle"></i><span>الملف الشخصي</span>
+                        </a>
+                        <a href="/rxflow-demo/settings" class="">
+                            <i class="fas fa-cog"></i><span>الإعدادات</span>
+                        </a>
+                                                    <div class="rx-topnav-dropdown-divider"></div>
+                            <a href="/rxflow-demo/admin" class="" style="color: var(--primary);">
+                                <i class="fas fa-server" style="color: var(--primary);"></i><span>الإدارة العامة للمنصة</span>
+                            </a>
+                                            </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Utility Controls Cluster -->
+        <div class="rx-topnav-right">
+            <!-- Compact Command Search Trigger (Opens Search + Options Modal) -->
+            <button type="button" id="rxCommandSearchBtn" class="rx-topnav-search-btn" onclick="window.openCommandSearchModal()" title="البحث السريع عن الأدوية أو الباركود...">
+                <i class="fas fa-search"></i>
+                <span class="rx-search-btn-label">بحث</span>
+                <kbd class="rx-search-kbd">Ctrl K</kbd>
+            </button>
+
+            <!-- Branch Switcher -->
+            <select id="headerBranchSelect" class="rx-topnav-branch-select" onchange="window.changeCurrentBranch(this.value)" title="الفرع الحالي">
+                                                            <option value="alex"
+                            >
+                            فرع الإسكندرية
+                        </option>
+                                            <option value="giza"
+                            >
+                            فرع الجيزة
+                        </option>
+                                            <option value="main"
+                            selected>
+                            الفرع الرئيسي (القاهرة)
+                        </option>
+                                                </select>
+
+            <!-- Language Toggle -->
+            <a href="/rxflow-demo/en/users" class="rx-topnav-icon-btn rx-topnav-lang-link" title="Language / اللغة" id="headerLangToggleBtn">
+                <span class="rx-topnav-lang-tag">EN</span>
+            </a>
+
+            <!-- Theme Toggle -->
+            <button type="button" class="rx-topnav-icon-btn" onclick="window.toggleTheme()" title="تغيير المظهر" id="headerThemeToggleBtn">
+                <i class="theme-toggle-icon fas fa-moon"></i>
+            </button>
+
+            <!-- Notifications Bell + Dropdown -->
+            <div style="position: relative; display: inline-flex;" class="notification-bell-wrapper">
+                <button type="button" class="rx-topnav-icon-btn" title="التنبيهات والإشعارات" id="notificationBellBtn" onclick="window.toggleNotificationDropdown(event)">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge" id="notificationBadgeCount" style="display: none; position: absolute; top: -5px; right: -5px; background: var(--danger); color: white; border-radius: 50%; min-width: 17px; height: 17px; padding: 0 4px; font-size: 0.62rem; align-items: center; justify-content: center; font-weight: 800; border: 2px solid var(--topnav-bg);">0</span>
+                </button>
+
+                <div class="notifications-dropdown" id="notificationsDropdown">
+                    <div class="dropdown-header">
+                        <h3>تنبيهات النظام</h3>
+                        <button onclick="window.markAllNotificationsRead(); event.stopPropagation();" class="mark-read-btn">تحديد الكل كمقروء</button>
+                    </div>
+                    <div class="dropdown-body" id="notificationsList"></div>
+                    <div class="dropdown-footer" style="padding: 10px; text-align: center; border-top: 1px solid var(--panel-border); background: var(--bg-card);">
+                        <a href="/rxflow-demo/notifications" style="color: var(--primary); font-size: 0.8rem; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>عرض جميع التنبيهات</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Pill + Logout -->
+            <div class="rx-user-pill">
+                <div class="rx-user-avatar">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="rx-user-meta">
+                    <span id="activeUserNameText">admin</span>
+                    <span id="activeUserRoleText">مدير النظام</span>
+                </div>
+                <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
+                    <input type="hidden" name="_token" value="3cqbHWurN9SxIP1ETFR6P6noDbkPI7og5LrGqHPc" autocomplete="off">                    <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Mobile Hamburger Drawer Trigger -->
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" onclick="window.openMobileDrawer()" aria-label="القائمة">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+    <main class="main-content">
+        <header class="top-header">
+        <div class="page-title" style="display: flex; flex-direction: column; gap: 2px;">
+        <h1 id="pageTitleText" style="display: flex; align-items: center; margin: 0;">
+            <i class="fas fa-location-dot page-indicator-icon"></i>
+            <span>الطاقم والصلاحيات</span>
+        </h1>
+        <p id="pageSubtitleText" style="margin: 0;">المنصة الصيدلانية الذكية</p>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.openCommandSearchModal()">
+            <i class="fas fa-search" style="color: var(--primary);"></i>
+            <span>بحث سريع</span>
+        </button>
+                    <a href="/rxflow-demo/pos" class="btn-primary" style="padding: 7px 13px; font-size: 0.78rem; text-decoration: none;">
+                <i class="fas fa-cash-register"></i>
+                <span>نقطة البيع POS</span>
+            </a>
+                            <a href="/rxflow-demo/reports" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;">
+                <i class="fas fa-chart-pie" style="color: var(--primary);"></i>
+                <span>التقارير</span>
+            </a>
+            </div>
+</header>
+
+        
+        <section class="tab-content active" id="users">
+
+            <!-- Unified Top Stats, Role Filter & Add CTA Bar -->
+            <div class="usr-opt5-toolbar">
+                <div class="pat-kpi-strip">
+                    <div class="pat-kpi-pill">
+                        <i class="fas fa-users" style="color: var(--primary);"></i>
+                        <span>إجمالي الطاقم:</span>
+                        <strong id="usrTotalCount" style="color: var(--primary);">0</strong>
+                    </div>
+                    <div class="pat-kpi-pill">
+                        <i class="fas fa-user-check" style="color: var(--success);"></i>
+                        <span>نشط:</span>
+                        <strong id="usrActiveCount" style="color: var(--success);">0</strong>
+                    </div>
+                    <div class="pat-kpi-pill">
+                        <i class="fas fa-user-slash" style="color: var(--danger);"></i>
+                        <span>موقوف:</span>
+                        <strong id="usrSuspendedCount" style="color: var(--danger);">0</strong>
+                    </div>
+                </div>
+
+                <div class="pat-controls-row">
+                    <div class="pat-filter-pills" id="usrRoleFilterPills">
+                        <button type="button" class="pat-filter-pill active" data-role="all" onclick="window.filterUserRole('all', this)">
+                            الكل
+                        </button>
+                        <button type="button" class="pat-filter-pill" data-role="admin" onclick="window.filterUserRole('admin', this)">
+                            مدير عام
+                        </button>
+                        <button type="button" class="pat-filter-pill" data-role="pharmacist" onclick="window.filterUserRole('pharmacist', this)">
+                            صيدلي
+                        </button>
+                        <button type="button" class="pat-filter-pill" data-role="cashier" onclick="window.filterUserRole('cashier', this)">
+                            كاشير
+                        </button>
+                    </div>
+
+                    <div class="header-search inv-opt2-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="userSearchInput"
+                            placeholder="ابحث بالاسم أو اسم الدخول..."
+                            oninput="window.renderUsersList && window.renderUsersList()">
+                    </div>
+
+                    <button type="button" class="btn-primary" onclick="showAddUserModal()">
+                        <i class="fas fa-user-plus"></i> إضافة موظف
+                    </button>
+                </div>
+            </div>
+
+            <div class="usr-stack-wrap">
+                <!-- Block 1 (Full-Width): Staff Directory Card -->
+                <div class="widget-card usr-full-card">
+                    <div class="card-header" style="padding-bottom: 0.65rem;">
+                        <span class="card-title"><i class="fas fa-user-shield" style="color: var(--primary);"></i> طاقم العمل والصلاحيات النشطة</span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>الاسم</th>
+                                    <th>اسم المستخدم</th>
+                                    <th>الصلاحية</th>
+                                    <th>حالة الحساب</th>
+                                    <th>التحكم</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <!-- Injected dynamically by users.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Block 2 (Full-Width): Wide RBAC Security Matrix Card -->
+                <div class="widget-card usr-full-card">
+                    <div class="card-header" style="flex-wrap: wrap; gap: 10px;">
+                        <span class="card-title"><i class="fas fa-lock" style="color: var(--primary);"></i> جدول صلاحيات المجموعات الوظيفية</span>
+                        <div class="usr-legend-strip">
+                                                            <span class="usr-legend-chip">ع: عرض</span>
+                                                            <span class="usr-legend-chip">إ: إضافة</span>
+                                                            <span class="usr-legend-chip">ت: تعديل</span>
+                                                            <span class="usr-legend-chip">ح: حذف</span>
+                                                    </div>
+                    </div>
+
+                    <!-- Lock overlay when active user is non-admin -->
+                    <div class="permission-lock-overlay" id="securityLockOverlay" style="display: none;">
+                        <div class="lock-card">
+                            <i class="fas fa-lock" style="font-size: 2.2rem; color: var(--danger); margin-bottom: 0.8rem;"></i>
+                            <h4 style="color: var(--text-main); font-size: 1.1rem; margin-bottom: 0.5rem;">يتطلب صلاحيات &quot;المدير العام&quot;</h4>
+                            <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.5rem;">برجاء تبديل المستخدم النشط في الهيدر إلى حساب &quot;د. أحمد كمال&quot; لتتمكن من تعديل هذه إعدادات الأمنية الحساسة.</p>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table-custom usr-perm-table">
+                            <thead>
+                                <tr>
+                                    <th>المسمى الوظيفي</th>
+                                                                            <th>الرئيسية</th>
+                                                                            <th>الروشتات</th>
+                                                                            <th>نقطة البيع (POS)</th>
+                                                                            <th>المخزون</th>
+                                                                            <th>التوصيل</th>
+                                                                            <th>الوردية</th>
+                                                                            <th>التقارير</th>
+                                                                    </tr>
+                            </thead>
+                            <tbody>
+                                                                    <tr>
+                                        <td>
+                                            <span class="badge-custom info" style="font-size: 0.78rem; padding: 4px 10px;">صيدلي مناوب</span>
+                                        </td>
+                                                                                    <td>
+                                                <div class="usr-perm-cell-grid">
+                                                                                                            <label class="usr-perm-pill" title="عرض">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_dashboard_view"
+                                                                onchange="updatePermissionState('pharmacist', 'dashboard', 'view')">
+                                                            <span>ع</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="إضافة">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_dashboard_add"
+                                                                onchange="updatePermissionState('pharmacist', 'dashboard', 'add')">
+                                                            <span>إ</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="تعديل">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_dashboard_edit"
+                                                                onchange="updatePermissionState('pharmacist', 'dashboard', 'edit')">
+                                                            <span>ت</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="حذف">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_dashboard_delete"
+                                                                onchange="updatePermissionState('pharmacist', 'dashboard', 'delete')">
+                                                            <span>ح</span>
+                                                        </label>
+                                                                                                    </div>
+                                            </td>
+                                                                                    <td>
+                                                <div class="usr-perm-cell-grid">
+                                                                                                            <label class="usr-perm-pill" title="عرض">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_prescriptions_view"
+                                                                onchange="updatePermissionState('pharmacist', 'prescriptions', 'view')">
+                                                            <span>ع</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="إضافة">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_prescriptions_add"
+                                                                onchange="updatePermissionState('pharmacist', 'prescriptions', 'add')">
+                                                            <span>إ</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="تعديل">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_prescriptions_edit"
+                                                                onchange="updatePermissionState('pharmacist', 'prescriptions', 'edit')">
+                                                            <span>ت</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="حذف">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_prescriptions_delete"
+                                                                onchange="updatePermissionState('pharmacist', 'prescriptions', 'delete')">
+                                                            <span>ح</span>
+                                                        </label>
+                                                                                                    </div>
+                                            </td>
+                                                                                    <td>
+                                                <div class="usr-perm-cell-grid">
+                                                                                                            <label class="usr-perm-pill" title="عرض">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_pos_view"
+                                                                onchange="updatePermissionState('pharmacist', 'pos', 'view')">
+                                                            <span>ع</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="إضافة">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_pos_add"
+                                                                onchange="updatePermissionState('pharmacist', 'pos', 'add')">
+                                                            <span>إ</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="تعديل">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_pos_edit"
+                                                                onchange="updatePermissionState('pharmacist', 'pos', 'edit')">
+                                                            <span>ت</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="حذف">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_pos_delete"
+                                                                onchange="updatePermissionState('pharmacist', 'pos', 'delete')">
+                                                            <span>ح</span>
+                                                        </label>
+                                                                                                    </div>
+                                            </td>
+                                                                                    <td>
+                                                <div class="usr-perm-cell-grid">
+                                                                                                            <label class="usr-perm-pill" title="عرض">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_inventory_view"
+                                                                onchange="updatePermissionState('pharmacist', 'inventory', 'view')">
+                                                            <span>ع</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="إضافة">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_inventory_add"
+                                                                onchange="updatePermissionState('pharmacist', 'inventory', 'add')">
+                                                            <span>إ</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="تعديل">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_inventory_edit"
+                                                                onchange="updatePermissionState('pharmacist', 'inventory', 'edit')">
+                                                            <span>ت</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="حذف">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_inventory_delete"
+                                                                onchange="updatePermissionState('pharmacist', 'inventory', 'delete')">
+                                                            <span>ح</span>
+                                                        </label>
+                                                                                                    </div>
+                                            </td>
+                                                                                    <td>
+                                                <div class="usr-perm-cell-grid">
+                                                                                                            <label class="usr-perm-pill" title="عرض">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_delivery_view"
+                                                                onchange="updatePermissionState('pharmacist', 'delivery', 'view')">
+                                                            <span>ع</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="إضافة">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_delivery_add"
+                                                                onchange="updatePermissionState('pharmacist', 'delivery', 'add')">
+                                                            <span>إ</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="تعديل">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_delivery_edit"
+                                                                onchange="updatePermissionState('pharmacist', 'delivery', 'edit')">
+                                                            <span>ت</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="حذف">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_delivery_delete"
+                                                                onchange="updatePermissionState('pharmacist', 'delivery', 'delete')">
+                                                            <span>ح</span>
+                                                        </label>
+                                                                                                    </div>
+                                            </td>
+                                                                                    <td>
+                                                <div class="usr-perm-cell-grid">
+                                                                                                            <label class="usr-perm-pill" title="عرض">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_shifts_view"
+                                                                onchange="updatePermissionState('pharmacist', 'shifts', 'view')">
+                                                            <span>ع</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="إضافة">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_shifts_add"
+                                                                onchange="updatePermissionState('pharmacist', 'shifts', 'add')">
+                                                            <span>إ</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="تعديل">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_shifts_edit"
+                                                                onchange="updatePermissionState('pharmacist', 'shifts', 'edit')">
+                                                            <span>ت</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="حذف">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_shifts_delete"
+                                                                onchange="updatePermissionState('pharmacist', 'shifts', 'delete')">
+                                                            <span>ح</span>
+                                                        </label>
+                                                                                                    </div>
+                                            </td>
+                                                                                    <td>
+                                                <div class="usr-perm-cell-grid">
+                                                                                                            <label class="usr-perm-pill" title="عرض">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_reports_view"
+                                                                onchange="updatePermissionState('pharmacist', 'reports', 'view')">
+                                                            <span>ع</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="إضافة">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_reports_add"
+                                                                onchange="updatePermissionState('pharmacist', 'reports', 'add')">
+                                                            <span>إ</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="تعديل">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_reports_edit"
+                                                                onchange="updatePermissionState('pharmacist', 'reports', 'edit')">
+                                                            <span>ت</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="حذف">
+                                                            <input type="checkbox"
+                                                                id="perm_pharmacist_reports_delete"
+                                                                onchange="updatePermissionState('pharmacist', 'reports', 'delete')">
+                                                            <span>ح</span>
+                                                        </label>
+                                                                                                    </div>
+                                            </td>
+                                                                            </tr>
+                                                                    <tr>
+                                        <td>
+                                            <span class="badge-custom info" style="font-size: 0.78rem; padding: 4px 10px;">كاشير مساعد</span>
+                                        </td>
+                                                                                    <td>
+                                                <div class="usr-perm-cell-grid">
+                                                                                                            <label class="usr-perm-pill" title="عرض">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_dashboard_view"
+                                                                onchange="updatePermissionState('cashier', 'dashboard', 'view')">
+                                                            <span>ع</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="إضافة">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_dashboard_add"
+                                                                onchange="updatePermissionState('cashier', 'dashboard', 'add')">
+                                                            <span>إ</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="تعديل">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_dashboard_edit"
+                                                                onchange="updatePermissionState('cashier', 'dashboard', 'edit')">
+                                                            <span>ت</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="حذف">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_dashboard_delete"
+                                                                onchange="updatePermissionState('cashier', 'dashboard', 'delete')">
+                                                            <span>ح</span>
+                                                        </label>
+                                                                                                    </div>
+                                            </td>
+                                                                                    <td>
+                                                <div class="usr-perm-cell-grid">
+                                                                                                            <label class="usr-perm-pill" title="عرض">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_prescriptions_view"
+                                                                onchange="updatePermissionState('cashier', 'prescriptions', 'view')">
+                                                            <span>ع</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="إضافة">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_prescriptions_add"
+                                                                onchange="updatePermissionState('cashier', 'prescriptions', 'add')">
+                                                            <span>إ</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="تعديل">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_prescriptions_edit"
+                                                                onchange="updatePermissionState('cashier', 'prescriptions', 'edit')">
+                                                            <span>ت</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="حذف">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_prescriptions_delete"
+                                                                onchange="updatePermissionState('cashier', 'prescriptions', 'delete')">
+                                                            <span>ح</span>
+                                                        </label>
+                                                                                                    </div>
+                                            </td>
+                                                                                    <td>
+                                                <div class="usr-perm-cell-grid">
+                                                                                                            <label class="usr-perm-pill" title="عرض">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_pos_view"
+                                                                onchange="updatePermissionState('cashier', 'pos', 'view')">
+                                                            <span>ع</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="إضافة">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_pos_add"
+                                                                onchange="updatePermissionState('cashier', 'pos', 'add')">
+                                                            <span>إ</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="تعديل">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_pos_edit"
+                                                                onchange="updatePermissionState('cashier', 'pos', 'edit')">
+                                                            <span>ت</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="حذف">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_pos_delete"
+                                                                onchange="updatePermissionState('cashier', 'pos', 'delete')">
+                                                            <span>ح</span>
+                                                        </label>
+                                                                                                    </div>
+                                            </td>
+                                                                                    <td>
+                                                <div class="usr-perm-cell-grid">
+                                                                                                            <label class="usr-perm-pill" title="عرض">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_inventory_view"
+                                                                onchange="updatePermissionState('cashier', 'inventory', 'view')">
+                                                            <span>ع</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="إضافة">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_inventory_add"
+                                                                onchange="updatePermissionState('cashier', 'inventory', 'add')">
+                                                            <span>إ</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="تعديل">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_inventory_edit"
+                                                                onchange="updatePermissionState('cashier', 'inventory', 'edit')">
+                                                            <span>ت</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="حذف">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_inventory_delete"
+                                                                onchange="updatePermissionState('cashier', 'inventory', 'delete')">
+                                                            <span>ح</span>
+                                                        </label>
+                                                                                                    </div>
+                                            </td>
+                                                                                    <td>
+                                                <div class="usr-perm-cell-grid">
+                                                                                                            <label class="usr-perm-pill" title="عرض">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_delivery_view"
+                                                                onchange="updatePermissionState('cashier', 'delivery', 'view')">
+                                                            <span>ع</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="إضافة">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_delivery_add"
+                                                                onchange="updatePermissionState('cashier', 'delivery', 'add')">
+                                                            <span>إ</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="تعديل">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_delivery_edit"
+                                                                onchange="updatePermissionState('cashier', 'delivery', 'edit')">
+                                                            <span>ت</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="حذف">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_delivery_delete"
+                                                                onchange="updatePermissionState('cashier', 'delivery', 'delete')">
+                                                            <span>ح</span>
+                                                        </label>
+                                                                                                    </div>
+                                            </td>
+                                                                                    <td>
+                                                <div class="usr-perm-cell-grid">
+                                                                                                            <label class="usr-perm-pill" title="عرض">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_shifts_view"
+                                                                onchange="updatePermissionState('cashier', 'shifts', 'view')">
+                                                            <span>ع</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="إضافة">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_shifts_add"
+                                                                onchange="updatePermissionState('cashier', 'shifts', 'add')">
+                                                            <span>إ</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="تعديل">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_shifts_edit"
+                                                                onchange="updatePermissionState('cashier', 'shifts', 'edit')">
+                                                            <span>ت</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="حذف">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_shifts_delete"
+                                                                onchange="updatePermissionState('cashier', 'shifts', 'delete')">
+                                                            <span>ح</span>
+                                                        </label>
+                                                                                                    </div>
+                                            </td>
+                                                                                    <td>
+                                                <div class="usr-perm-cell-grid">
+                                                                                                            <label class="usr-perm-pill" title="عرض">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_reports_view"
+                                                                onchange="updatePermissionState('cashier', 'reports', 'view')">
+                                                            <span>ع</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="إضافة">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_reports_add"
+                                                                onchange="updatePermissionState('cashier', 'reports', 'add')">
+                                                            <span>إ</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="تعديل">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_reports_edit"
+                                                                onchange="updatePermissionState('cashier', 'reports', 'edit')">
+                                                            <span>ت</span>
+                                                        </label>
+                                                                                                            <label class="usr-perm-pill" title="حذف">
+                                                            <input type="checkbox"
+                                                                id="perm_cashier_reports_delete"
+                                                                onchange="updatePermissionState('cashier', 'reports', 'delete')">
+                                                            <span>ح</span>
+                                                        </label>
+                                                                                                    </div>
+                                            </td>
+                                                                            </tr>
+                                                            </tbody>
+                        </table>
+                    </div>
+
+                    <div style="margin-top: 0.85rem; padding: 10px 12px; background: var(--primary-glow); border: 1px dashed var(--primary); border-radius: 9px; font-size: 0.76rem; color: var(--text-main); line-height: 1.5;">
+                        <i class="fas fa-info-circle" style="color: var(--primary); margin-inline-end: 5px;"></i>
+                        بصفتك مدير النظام، يمكنك سحب أو منح صلاحية الدخول للأقسام المختلفة بالكامل. سيتم حظر أي موظف يحاول الدخول لقسم غير مصرح له به تلقائياً.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================== MODAL: ADD USER ================== -->
+    <div class="modal" id="userModal">
+    <div class="modal-content" style="max-width: 450px;">
+        <button class="modal-close" onclick="closeModal('userModal')"><i class="fas fa-times"></i></button>
+        <h3 style="margin-bottom: 1.25rem; color: var(--primary);"><i class="fas fa-user-plus"></i> تسجيل حساب موظف جديد بالنظام</h3>
+        <form id="addUserForm">
+            <div class="form-group">
+                <label for="usrName">اسم الموظف بالكامل</label>
+                <input type="text" id="usrName" name="usrName" class="form-control" placeholder="مثال: د. سارة أحمد" required>
+            </div>
+            <div class="form-group">
+                <label for="usrRole">الدور الأساسي</label>
+                <select id="usrRole" name="usrRole" class="form-control">
+                    <option value="admin">مدير النظام (Admin)</option>
+                    <option value="pharmacist">صيدلي مناوب (Pharmacist)</option>
+                    <option value="cashier">كاشير / مساعد (Cashier)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="usrUsername">اسم الدخول (Username)</label>
+                <input type="text" id="usrUsername" name="usrUsername" class="form-control" placeholder="sara.ahmed" required>
+            </div>
+            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 10px;">حفظ الموظف الجديد</button>
+        </form>
+    </div>
+</div>
+</div><!-- /.app-container -->
+
+        <!-- Command Search & Quick Options Modal (Triggered from Top-Nav or Ctrl+K) -->
+    <div class="modal" id="rxCommandSearchModal" aria-hidden="true">
+        <div class="modal-content rx-cmd-modal-content">
+            <div class="rx-cmd-header">
+                <div class="rx-cmd-input-row">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="globalSearchInput" autocomplete="off"
+                        placeholder="ابحث عن دواء، باركود، مريض، أو انتقل لشاشة في المنصة..."
+                        oninput="window.handleCommandModalInput(this.value)"
+                        onkeyup="window.handleGlobalSearch(this.value)">
+                    <button type="button" class="rx-cmd-close-kbd" onclick="window.closeCommandSearchModal()">Esc</button>
+                </div>
+
+                <!-- Ready Search Scope Options -->
+                <div class="rx-cmd-filters" id="rxCmdFilterPills">
+                    <button type="button" class="rx-cmd-filter-pill active" data-scope="all" onclick="window.setCommandSearchScope('all', this)">
+                        <i class="fas fa-border-all"></i> الكل
+                    </button>
+                    <button type="button" class="rx-cmd-filter-pill" data-scope="products" onclick="window.setCommandSearchScope('products', this)">
+                        <i class="fas fa-pills"></i> الأدوية والباركود
+                    </button>
+                    <button type="button" class="rx-cmd-filter-pill" data-scope="pages" onclick="window.setCommandSearchScope('pages', this)">
+                        <i class="fas fa-compass"></i> الشاشات والعمليات
+                    </button>
+                    <button type="button" class="rx-cmd-filter-pill" data-scope="patients" onclick="window.setCommandSearchScope('patients', this)">
+                        <i class="fas fa-users"></i> المرضى والعملاء
+                    </button>
+                </div>
+            </div>
+
+            <div class="rx-cmd-body">
+                <div>
+                    <p class="rx-cmd-section-label"><i class="fas fa-bolt"></i> خيارات البحث والوصول السريع</p>
+                    <div class="rx-cmd-quick-chips">
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.applyCommandPreset('Panadol', 'products')">
+                            <i class="fas fa-pills"></i> Panadol
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.applyCommandPreset('Augmentin', 'products')">
+                            <i class="fas fa-capsules"></i> Augmentin
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.location.href = (window.__rxDemoUrl ? window.__rxDemoUrl("/inventory") : "/rxflow-demo/inventory")">
+                            <i class="fas fa-boxes"></i> دليل المخزون والنواقص
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.location.href = (window.__rxDemoUrl ? window.__rxDemoUrl("/pos") : "/rxflow-demo/pos")">
+                            <i class="fas fa-cash-register"></i> فاتورة بيع POS
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.location.href = (window.__rxDemoUrl ? window.__rxDemoUrl("/prescription") : "/rxflow-demo/prescription")">
+                            <i class="fas fa-file-medical"></i> الروشتات الطبية
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.location.href = (window.__rxDemoUrl ? window.__rxDemoUrl("/patients") : "/rxflow-demo/patients")">
+                            <i class="fas fa-file-invoice-dollar"></i> حسابات المرضى
+                        </button>
+                    </div>
+                </div>
+
+                <div id="rxCmdResultsSection">
+                    <p class="rx-cmd-section-label" id="rxCmdResultsLabel"><i class="fas fa-list"></i> النتائج المقترحة</p>
+                    <div class="rx-cmd-results-list" id="rxCmdResultsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- AI Copilot Chat Trigger -->
+    <div class="ai-trigger" onclick="window.toggleAIChat()">
+        <i class="fas fa-robot"></i>
+        <span class="ping-dot"></span>
+    </div>
+    
+    <!-- AI Copilot Chat Window -->
+    <div class="ai-chat-window" id="aiChatWindow">
+        <div class="ai-chat-header">
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-robot" style="color: white;"></i>
+                <div>
+                    <h4 style="margin: 0; font-size: 0.85rem; color: white;">المساعد الذكي (RxBot)</h4>
+                    <span style="font-size: 0.65rem; color: #e0f2fe; display: block;">متصل بالبيانات الحية</span>
+                </div>
+            </div>
+            <button class="modal-close" style="position: static; font-size: 1rem; color: white; background: transparent; border: none; cursor: pointer;" onclick="window.toggleAIChat()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="ai-chat-body" id="aiChatBody">
+            <!-- Messages injected dynamically -->
+        </div>
+        <div class="ai-chat-input-area" style="display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--panel-border); background: var(--bg-panel); align-items: center;">
+            <input type="text" id="aiChatInput" class="form-control" placeholder="اسأل RxBot عن النواقص، مبيعات اليوم..." onkeydown="window.handleAIChatKey(event)" style="flex-grow: 1; margin: 0; height: 42px;">
+            <button class="btn-primary" style="padding: 10px; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin: 0; background: var(--primary); border-color: var(--primary);" onclick="window.sendAIChat()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Common Shared Scripts -->
+    <script>
+(function () {
+    "use strict";
+
+    let cmdScope = "all";
+    let searchTimer = null;
+    let remoteProducts = [];
+
+    const isAr = () => (document.documentElement.lang || "ar") === "ar";
+
+    function getPagesCatalog() {
+        const ar = isAr();
+        return [
+            { title: ar ? "الرئيسية واللوحة التحليلية" : "Dashboard", sub: ar ? "نظرة عامة ومؤشرات الأداء" : "KPI overview & analytics", href: "/dashboard", icon: "fas fa-chart-line", keys: "dashboard home رئيسية لوحة تحكم مؤشرات" },
+            { title: ar ? "نقطة البيع (الكاشير POS)" : "Point of Sale (POS)", sub: ar ? "فواتير البيع السريعة والباركود" : "Fast checkout & barcode", href: "/pos", icon: "fas fa-cash-register", keys: "pos sale cashier بيع كاشير فاتورة نقطة" },
+            { title: ar ? "إدارة الروشتات الطبية" : "Prescriptions", sub: ar ? "تسجيل وصرف الروشتات" : "Manage & dispense prescriptions", href: "/prescription", icon: "fas fa-file-medical", keys: "prescription روشتات روشتة صرف طبي" },
+            { title: ar ? "المخزون والأدوية" : "Inventory & Batches", sub: ar ? "دليل الأدوية والنواقص والصلاحيات" : "Directory, shortages & expiry", href: "/inventory", icon: "fas fa-boxes", keys: "inventory stock drugs medicines batches مخزون ادوية نواقص صلاحية" },
+            { title: ar ? "حسابات المرضى والآجل" : "Patients & Credit", sub: ar ? "المديونيات والتحصيل وكشوف الحساب" : "Debt accounts & statements", href: "/patients", icon: "fas fa-file-invoice-dollar", keys: "patients debt credit مرضى عملاء اجل مديونية تحصيل" },
+            { title: ar ? "المشتريات والموردين" : "Purchases & Suppliers", sub: ar ? "فواتير التوريد وحسابات الشركات" : "Purchase invoices & suppliers", href: "/purchases", icon: "fas fa-truck", keys: "purchases suppliers invoices مشتريات موردين توريد" },
+            { title: ar ? "التقارير والتدقيق" : "Reports & Audit", sub: ar ? "المبيعات والأرباح وسجل الحركات" : "Sales, profits & activity trail", href: "/reports", icon: "fas fa-chart-pie", keys: "reports sales profit audit تقارير ارباح مبيعات" },
+            { title: ar ? "الورديات والمصاريف" : "Shifts & Expenses", sub: ar ? "صندوق الدرج والمصروفات اليومية" : "Cash drawer & daily expenses", href: "/shifts", icon: "fas fa-clock", keys: "shifts expenses drawer ورديات مصاريف درج" },
+            { title: ar ? "الفروع والحضور" : "Branches & Attendance", sub: ar ? "إدارة الفروع وسجل الحضور" : "Manage branches & attendance", href: "/branches", icon: "fas fa-store", keys: "branches attendance فروع حضور انصراف" },
+            { title: ar ? "مساعد الذكاء الاصطناعي (RxBot)" : "AI Copilot", sub: ar ? "تحليل فوري لبيانات الصيدلية" : "Live pharmacy AI assistant", href: "/chatbot", icon: "fas fa-robot", keys: "ai chatbot copilot rxbot ذكاء مساعد شات" },
+            { title: ar ? "الرسائل والتنبيهات" : "Messages", sub: ar ? "التواصل والرسائل الصادرة" : "Outbox messages & SMS", href: "/messages", icon: "fas fa-paper-plane", keys: "messages whatsapp sms رسائل واتساب" },
+            { title: ar ? "مركز الإشعارات" : "Notifications", sub: ar ? "تنبيهات النواقص وانتهاء الصلاحية" : "Expiry & low stock alerts", href: "/notifications", icon: "fas fa-bell", keys: "notifications alerts اشعارات تنبيهات" },
+            { title: ar ? "المستخدمين والصلاحيات" : "Users & Roles", sub: ar ? "طاقم العمل وأدوار الوصول" : "Staff & access permissions", href: "/users", icon: "fas fa-users-cog", keys: "users staff roles صلاحيات مستخدمين موظفين" },
+            { title: ar ? "الملف الشخصي" : "My Profile", sub: ar ? "تعديل البيانات وكلمة المرور" : "Account info & security", href: "/profile", icon: "fas fa-user-circle", keys: "profile password حسابي ملف شخصي" },
+            { title: ar ? "إعدادات المنصة" : "Settings", sub: ar ? "الهوية واللغة والإعدادات العامة" : "General preferences & config", href: "/settings", icon: "fas fa-cog", keys: "settings config اعدادات لغة عملة" },
+        ];
+    }
+
+    function escapeHtml(str) {
+        return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    window.selectCommandProduct = function (productId, name) {
+        if (typeof window.addToCart === "function" && window.location.pathname.includes("/pos")) {
+            window.addToCart(productId);
+            window.closeCommandSearchModal();
+            return;
+        }
+        window.location.href = (window.__rxDemoUrl ? window.__rxDemoUrl("/pos") : "/rxflow-demo/pos");
+    };
+
+    function renderCommandResults(query) {
+        const listEl = document.getElementById("rxCmdResultsList");
+        const labelEl = document.getElementById("rxCmdResultsLabel");
+        if (!listEl) return;
+
+        const q = (query || "").trim().toLowerCase();
+        const ar = isAr();
+        const htmlParts = [];
+
+        // 1. Products (remote /pos/search or local window.products)
+        if (cmdScope === "all" || cmdScope === "products") {
+            let matchedProducts = [];
+            if (remoteProducts.length > 0 && q.length >= 2) {
+                matchedProducts = remoteProducts;
+            } else if (Array.isArray(window.products) && window.products.length > 0) {
+                matchedProducts = q
+                    ? window.products.filter((p) =>
+                        (p.tradeName || "").toLowerCase().includes(q) ||
+                        (p.scientificName || "").toLowerCase().includes(q) ||
+                        (p.barcode || "").toLowerCase().includes(q)
+                    )
+                    : window.products.slice(0, 4);
+            }
+
+            matchedProducts.slice(0, 6).forEach((p) => {
+                const price = p.sellingPrice ?? p.prices?.[0]?.val ?? 0;
+                const stock = p.stock ?? p.boxQty ?? 0;
+                const isPos = window.location.pathname.includes("/pos") && typeof window.addToCart === "function";
+                const actionHint = isPos ? (ar ? "إضافة للسلة" : "Add to Cart") : (ar ? "فتح في POS" : "Open POS");
+                htmlParts.push(`
+                    <button type="button" class="rx-cmd-result-item" onclick="window.selectCommandProduct(${Number(p.id)}, '${escapeHtml(p.tradeName)}')">
+                        <div class="rx-cmd-result-main">
+                            <div class="rx-cmd-result-icon"><i class="fas fa-pills"></i></div>
+                            <div style="min-width: 0;">
+                                <div class="rx-cmd-result-title">${escapeHtml(p.tradeName)}</div>
+                                <div class="rx-cmd-result-sub">${escapeHtml(p.scientificName || p.activeIngredient || "")} • ${ar ? "المخزون:" : "Stock:"} ${stock} • ${Number(price).toFixed(2)} ${ar ? "ج.م" : "EGP"}</div>
+                            </div>
+                        </div>
+                        <span class="badge-custom info">${actionHint}</span>
+                    </button>
+                `);
+            });
+        }
+
+        // 2. Patients (from window.patients if available)
+        if ((cmdScope === "all" || cmdScope === "patients") && Array.isArray(window.patients) && window.patients.length > 0) {
+            const matchedPatients = q
+                ? window.patients.filter((pt) =>
+                    (pt.name || "").toLowerCase().includes(q) ||
+                    (pt.phone || "").toLowerCase().includes(q)
+                )
+                : window.patients.slice(0, 3);
+
+            matchedPatients.slice(0, 4).forEach((pt) => {
+                htmlParts.push(`
+                    <a href="/rxflow-demo/patients" class="rx-cmd-result-item" onclick="window.closeCommandSearchModal()">
+                        <div class="rx-cmd-result-main">
+                            <div class="rx-cmd-result-icon" style="background: var(--success-bg); color: var(--success);"><i class="fas fa-user"></i></div>
+                            <div style="min-width: 0;">
+                                <div class="rx-cmd-result-title">${escapeHtml(pt.name)}</div>
+                                <div class="rx-cmd-result-sub">${escapeHtml(pt.phone || "")} • ${ar ? "المديونية:" : "Debt:"} ${Number(pt.debt ?? 0).toFixed(2)} ${ar ? "ج.م" : "EGP"}</div>
+                            </div>
+                        </div>
+                        <span class="badge-custom success">${ar ? "حساب مريض" : "Patient"}</span>
+                    </a>
+                `);
+            });
+        }
+
+        // 3. Pages & Quick Jumps
+        if (cmdScope === "all" || cmdScope === "pages") {
+            const pages = getPagesCatalog().filter((pg) =>
+                !q || pg.title.toLowerCase().includes(q) || pg.sub.toLowerCase().includes(q) || pg.keys.toLowerCase().includes(q)
+            );
+            pages.slice(0, q ? 6 : 5).forEach((pg) => {
+                htmlParts.push(`
+                    <a href="${pg.href}" class="rx-cmd-result-item" onclick="window.closeCommandSearchModal()">
+                        <div class="rx-cmd-result-main">
+                            <div class="rx-cmd-result-icon"><i class="${pg.icon}"></i></div>
+                            <div style="min-width: 0;">
+                                <div class="rx-cmd-result-title">${escapeHtml(pg.title)}</div>
+                                <div class="rx-cmd-result-sub">${escapeHtml(pg.sub)}</div>
+                            </div>
+                        </div>
+                        <i class="fas ${ar ? "fa-arrow-left" : "fa-arrow-right"}" style="color: var(--text-muted); font-size: 0.8rem;"></i>
+                    </a>
+                `);
+            });
+        }
+
+        if (labelEl) {
+            labelEl.innerHTML = `<i class="fas fa-list"></i> ${q ? (ar ? `نتائج البحث عن "${escapeHtml(query.trim())}"` : `Results for "${escapeHtml(query.trim())}"`) : (ar ? "النتائج والوصول السريع" : "Suggestions & Destinations")}`;
+        }
+
+        if (htmlParts.length === 0) {
+            listEl.innerHTML = `<div style="padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.84rem;">${ar ? "لم يتم العثور على نتائج مطابقة — جرّب اختيار تصنيف آخر أو الانتقال لدليل الأدوية." : "No matching results found — try another filter or open Inventory."}</div>`;
+            return;
+        }
+
+        listEl.innerHTML = htmlParts.join("");
+    }
+
+    window.handleCommandModalInput = function (val) {
+        renderCommandResults(val);
+
+        const q = (val || "").trim();
+        if (q.length < 2 || (cmdScope !== "all" && cmdScope !== "products")) {
+            remoteProducts = [];
+            return;
+        }
+
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(async () => {
+            try {
+                const res = await fetch(`/pos/search?q=${encodeURIComponent(q)}`, {
+                    headers: { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" }
+                });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data.success && Array.isArray(data.products)) {
+                    remoteProducts = data.products;
+                    const currentInput = document.getElementById("globalSearchInput")?.value || "";
+                    if (currentInput.trim() === q) {
+                        renderCommandResults(currentInput);
+                    }
+                }
+            } catch (e) {}
+        }, 220);
+    };
+
+    window.setCommandSearchScope = function (scope, btnEl) {
+        cmdScope = scope || "all";
+        document.querySelectorAll("#rxCmdFilterPills .rx-cmd-filter-pill").forEach((b) => b.classList.remove("active"));
+        if (btnEl) {
+            btnEl.classList.add("active");
+        } else {
+            document.querySelector(`#rxCmdFilterPills .rx-cmd-filter-pill[data-scope="${cmdScope}"]`)?.classList.add("active");
+        }
+        const input = document.getElementById("globalSearchInput");
+        window.handleCommandModalInput(input?.value || "");
+        input?.focus();
+    };
+
+    window.applyCommandPreset = function (query, scope) {
+        if (scope) window.setCommandSearchScope(scope);
+        const input = document.getElementById("globalSearchInput");
+        if (input) {
+            input.value = query;
+            window.handleCommandModalInput(query);
+            if (typeof window.handleGlobalSearch === "function") {
+                window.handleGlobalSearch(query);
+            }
+            input.focus();
+        }
+    };
+
+    window.openCommandSearchModal = function () {
+        const modal = document.getElementById("rxCommandSearchModal");
+        if (!modal) return;
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+        const input = document.getElementById("globalSearchInput");
+        renderCommandResults(input?.value || "");
+        setTimeout(() => input?.focus(), 40);
+    };
+
+    window.closeCommandSearchModal = function () {
+        const modal = document.getElementById("rxCommandSearchModal");
+        if (!modal) return;
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+    };
+
+    // Ctrl+K / Cmd+K shortcut + Escape
+    document.addEventListener("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            const modal = document.getElementById("rxCommandSearchModal");
+            if (modal?.classList.contains("active")) {
+                window.closeCommandSearchModal();
+            } else {
+                window.openCommandSearchModal();
+            }
+        } else if (e.key === "Escape") {
+            window.closeCommandSearchModal();
+        }
+    });
+})();
+</script>
+            <script src="/rxflow-demo/js/common.js?v=1797532136"></script>
+        
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/localization/messages_ar.min.js"></script>
+        <!-- Page Specific Script -->
+    <script src="/rxflow-demo/js/users.js"></script>
+</body>
+</html>

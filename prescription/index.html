@@ -1,0 +1,1638 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="icon" href="/rxflow-demo/favicon.svg" type="image/svg+xml">
+    <script src="/rxflow-demo/js/demo-runtime.js"></script>
+    <script>
+                if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
+        try { if (!/[?&]splash=1(?:&|$)/.test(location.search) && sessionStorage.getItem("rxPharmacySplashShown") === "1") document.documentElement.classList.add("rx-splash-done"); } catch (e) {}
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة وإصدار الروشتات الطبية</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797611055">
+    <meta name="csrf-token" content="KXRbqI3kUf5MYPpS3FuEdjcxEXINzCa2MpLpAiAI">
+    </head>
+<body>
+    <div class="app-container">
+<nav class="rx-topnav" id="rxTopnav">
+    <div class="rx-topnav-inner">
+        <!-- Brand + Horizontal Primary Tabs -->
+        <div class="rx-topnav-left">
+            <a href="/rxflow-demo/dashboard" class="rx-topnav-brand">
+                <div class="rx-topnav-logo-badge">
+                    <img id="rxTopnavLogoImg" src="" alt="" style="display: none; width: 100%; height: 100%; object-fit: cover; border-radius: 9px;">
+                    <i id="rxTopnavDefaultIcon" class="fas fa-capsules"></i>
+                </div>
+                <span class="brand-name" id="rxTopnavBrandName">RxFlow</span>
+            </a>
+
+            <span class="rx-topnav-divider"></span>
+
+            <ul class="rx-topnav-links">
+                <li class="">
+                    <a href="/rxflow-demo/dashboard" class="rx-topnav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span>الرئيسية</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/pos" class="rx-topnav-link">
+                        <i class="fas fa-cash-register"></i>
+                        <span>نقطة البيع</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="/rxflow-demo/prescription" class="rx-topnav-link">
+                        <i class="fas fa-file-medical"></i>
+                        <span>الروشتات</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/inventory" class="rx-topnav-link">
+                        <i class="fas fa-boxes"></i>
+                        <span>المخزون</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/patients" class="rx-topnav-link">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <span>المرضى</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/purchases" class="rx-topnav-link">
+                        <i class="fas fa-truck"></i>
+                        <span>المشتريات</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/reports" class="rx-topnav-link">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>التقارير</span>
+                    </a>
+                </li>
+
+                <!-- More Operations Dropdown -->
+                <li class="rx-topnav-more-wrapper ">
+                    <button type="button" class="rx-topnav-link" id="rxMoreMenuBtn" onclick="window.toggleRxMoreMenu(event)">
+                        <i class="fas fa-th-large"></i>
+                        <span>المزيد</span>
+                        <i class="fas fa-chevron-down" style="font-size: 0.65rem; opacity: 0.75;"></i>
+                    </button>
+                    <div class="rx-topnav-dropdown" id="rxMoreMenuDropdown">
+                        <a href="/rxflow-demo/shifts" class="">
+                            <i class="fas fa-clock"></i><span>الورديات</span>
+                        </a>
+                        <a href="/rxflow-demo/branches" class="">
+                            <i class="fas fa-store"></i><span>إدارة الفروع</span>
+                        </a>
+                        <a href="/rxflow-demo/chatbot" class="">
+                            <i class="fas fa-robot"></i><span>مساعد الذكاء الاصطناعي</span>
+                        </a>
+                        <a href="/rxflow-demo/messages" class="">
+                            <i class="fas fa-paper-plane"></i><span>الرسائل</span>
+                        </a>
+                        <a href="/rxflow-demo/notifications" class="">
+                            <i class="fas fa-bell"></i><span>التنبيهات والإشعارات</span>
+                        </a>
+                        <a href="/rxflow-demo/users" class="">
+                            <i class="fas fa-users-cog"></i><span>المستخدمين</span>
+                        </a>
+                        <a href="/rxflow-demo/profile" class="">
+                            <i class="fas fa-user-circle"></i><span>الملف الشخصي</span>
+                        </a>
+                        <a href="/rxflow-demo/settings" class="">
+                            <i class="fas fa-cog"></i><span>الإعدادات</span>
+                        </a>
+                                                    <div class="rx-topnav-dropdown-divider"></div>
+                            <a href="/rxflow-demo/admin" class="" style="color: var(--primary);">
+                                <i class="fas fa-server" style="color: var(--primary);"></i><span>الإدارة العامة للمنصة</span>
+                            </a>
+                                            </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Utility Controls Cluster -->
+        <div class="rx-topnav-right">
+            <!-- Compact Command Search Trigger (Opens Search + Options Modal) -->
+            <button type="button" id="rxCommandSearchBtn" class="rx-topnav-search-btn" onclick="window.openCommandSearchModal()" title="البحث السريع عن الأدوية أو الباركود...">
+                <i class="fas fa-search"></i>
+                <span class="rx-search-btn-label">بحث</span>
+                <kbd class="rx-search-kbd">Ctrl K</kbd>
+            </button>
+
+            <!-- Branch Switcher -->
+            <select id="headerBranchSelect" class="rx-topnav-branch-select" onchange="window.changeCurrentBranch(this.value)" title="الفرع الحالي">
+                                                            <option value="alex"
+                            >
+                            فرع الإسكندرية
+                        </option>
+                                            <option value="giza"
+                            >
+                            فرع الجيزة
+                        </option>
+                                            <option value="main"
+                            selected>
+                            الفرع الرئيسي (القاهرة)
+                        </option>
+                                                </select>
+
+            <!-- Language Toggle -->
+            <a href="/rxflow-demo/en/prescription" class="rx-topnav-icon-btn rx-topnav-lang-link" title="Language / اللغة" id="headerLangToggleBtn">
+                <span class="rx-topnav-lang-tag">EN</span>
+            </a>
+
+            <!-- Theme Toggle -->
+            <button type="button" class="rx-topnav-icon-btn" onclick="window.toggleTheme()" title="تغيير المظهر" id="headerThemeToggleBtn">
+                <i class="theme-toggle-icon fas fa-moon"></i>
+            </button>
+
+            <!-- Notifications Bell + Dropdown -->
+            <div style="position: relative; display: inline-flex;" class="notification-bell-wrapper">
+                <button type="button" class="rx-topnav-icon-btn" title="التنبيهات والإشعارات" id="notificationBellBtn" onclick="window.toggleNotificationDropdown(event)">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge" id="notificationBadgeCount" style="display: none; position: absolute; top: -5px; right: -5px; background: var(--danger); color: white; border-radius: 50%; min-width: 17px; height: 17px; padding: 0 4px; font-size: 0.62rem; align-items: center; justify-content: center; font-weight: 800; border: 2px solid var(--topnav-bg);">0</span>
+                </button>
+
+                <div class="notifications-dropdown" id="notificationsDropdown">
+                    <div class="dropdown-header">
+                        <h3>تنبيهات النظام</h3>
+                        <button onclick="window.markAllNotificationsRead(); event.stopPropagation();" class="mark-read-btn">تحديد الكل كمقروء</button>
+                    </div>
+                    <div class="dropdown-body" id="notificationsList"></div>
+                    <div class="dropdown-footer" style="padding: 10px; text-align: center; border-top: 1px solid var(--panel-border); background: var(--bg-card);">
+                        <a href="/rxflow-demo/notifications" style="color: var(--primary); font-size: 0.8rem; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>عرض جميع التنبيهات</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Pill + Logout -->
+            <div class="rx-user-pill">
+                <div class="rx-user-avatar">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="rx-user-meta">
+                    <span id="activeUserNameText">admin</span>
+                    <span id="activeUserRoleText">مدير النظام</span>
+                </div>
+                <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
+                    <input type="hidden" name="_token" value="KXRbqI3kUf5MYPpS3FuEdjcxEXINzCa2MpLpAiAI" autocomplete="off">                    <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Mobile Hamburger Drawer Trigger -->
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" onclick="window.openMobileDrawer()" aria-label="القائمة">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+    <main class="main-content">
+        <header class="top-header">
+        <div class="page-title" style="display: flex; flex-direction: column; gap: 2px;">
+        <h1 id="pageTitleText" style="display: flex; align-items: center; margin: 0;">
+            <i class="fas fa-location-dot page-indicator-icon"></i>
+            <span>الروشتات</span>
+        </h1>
+        <p id="pageSubtitleText" style="margin: 0;">المنصة الصيدلانية الذكية</p>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.openCommandSearchModal()">
+            <i class="fas fa-search" style="color: var(--primary);"></i>
+            <span>بحث سريع</span>
+        </button>
+                    <a href="/rxflow-demo/pos" class="btn-primary" style="padding: 7px 13px; font-size: 0.78rem; text-decoration: none;">
+                <i class="fas fa-cash-register"></i>
+                <span>نقطة البيع POS</span>
+            </a>
+                            <a href="/rxflow-demo/reports" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;">
+                <i class="fas fa-chart-pie" style="color: var(--primary);"></i>
+                <span>التقارير</span>
+            </a>
+            </div>
+</header>
+
+        <!-- Prescriptions Content -->
+        <section class="tab-content active" id="prescriptions">
+            <div class="widget-card">
+                <div class="card-header">
+                    <span class="card-title"><i class="fas fa-file-medical"></i> إدارة وإصدار الروشتات الطبية</span>
+                    <button class="btn-primary" onclick="showAddPrescriptionModal()"><i class="fas fa-plus"></i>
+                        إضافة روشتة جديدة</button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table-custom">
+                        <thead>
+                            <tr>
+                                <th>رقم الروشتة</th>
+                                <th>المريض</th>
+                                <th>تاريخ الإصدار</th>
+                                <th>الأدوية المطلوبة</th>
+                                <th>طريقة الدفع</th>
+                                <th>الحالة</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="prescriptionsTableBody">
+                                                            <tr>
+                                    <td><strong
+                                            style="font-family: monospace; color: var(--primary);">RX-10001</strong>
+                                    </td>
+                                    <td><strong>John Smith</strong></td>
+                                    <td>2026-06-24</td>
+                                    <td style="padding: 10px;">
+                                                                                                                                    <div style="margin-bottom: 6px; font-size: 0.8rem; text-align: right;">
+                                                    • <strong>Congestal Tablets</strong>
+                                                    <span class="badge-custom info"
+                                                        style="font-size: 0.65rem; padding: 1px 5px; margin-inline-start: 4px;">الكمية:
+                                                        2</span>
+                                                </div>
+                                                                                            <div style="margin-bottom: 6px; font-size: 0.8rem; text-align: right;">
+                                                    • <strong>Panadol Extra</strong>
+                                                    <span class="badge-custom info"
+                                                        style="font-size: 0.65rem; padding: 1px 5px; margin-inline-start: 4px;">الكمية:
+                                                        1</span>
+                                                </div>
+                                                                                                                        </td>
+                                    <td>
+                                        <span class="badge-custom info" style="background: var(--primary-glow); color: var(--primary);">
+                                            كاش
+                                        </span>
+                                    </td>
+                                    <td>
+                                                                                <span class="badge-custom success">
+                                            تم الصرف (Filled)
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div style="display: flex; gap: 8px; align-items: center; justify-content: center;">
+                                            <a href="/rxflow-demo/prescription/1"
+                                                class="btn-primary"
+                                                style="width: auto; padding: 6px 12px; font-size: 0.75rem; background: var(--primary); color: white; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                                                <i class="fas fa-eye"></i> view
+                                            </a>
+                                            <button type="button" onclick="fetchAndShowInvoice(1)"
+                                                class="btn-primary"
+                                                style="width: auto; padding: 6px 12px; font-size: 0.75rem; background: #10b981; border: none; color: white; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;">
+                                                <i class="fas fa-file-invoice-dollar"></i> عرض الفاتورة
+                                            </button>
+                                            <form action="/rxflow-demo/prescription/1" method="POST"
+                                                style="margin: 0; display: inline-block;">
+                                                <input type="hidden" name="_token" value="KXRbqI3kUf5MYPpS3FuEdjcxEXINzCa2MpLpAiAI" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
+                                                    onclick="return confirm('confirm_delete')"
+                                                    style="background: rgba(239, 68, 68, 0.1); border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer;">
+                                                    <i class="fas fa-trash-alt"
+                                                        style="color: var(--danger); font-size: 0.85rem;"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                                            <tr>
+                                    <td><strong
+                                            style="font-family: monospace; color: var(--primary);">RX-10002</strong>
+                                    </td>
+                                    <td><strong>Sarah Connor</strong></td>
+                                    <td>2026-06-23</td>
+                                    <td style="padding: 10px;">
+                                                                                    <div style="font-size: 0.8rem; color: var(--text-muted);">• No medicines listed</div>
+                                                                            </td>
+                                    <td>
+                                        <span class="badge-custom info" style="background: var(--primary-glow); color: var(--primary);">
+                                            كاش
+                                        </span>
+                                    </td>
+                                    <td>
+                                                                                <span class="badge-custom success">
+                                            تم الصرف (Filled)
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div style="display: flex; gap: 8px; align-items: center; justify-content: center;">
+                                            <a href="/rxflow-demo/prescription/2"
+                                                class="btn-primary"
+                                                style="width: auto; padding: 6px 12px; font-size: 0.75rem; background: var(--primary); color: white; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                                                <i class="fas fa-eye"></i> view
+                                            </a>
+                                            <button type="button" onclick="fetchAndShowInvoice(2)"
+                                                class="btn-primary"
+                                                style="width: auto; padding: 6px 12px; font-size: 0.75rem; background: #10b981; border: none; color: white; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;">
+                                                <i class="fas fa-file-invoice-dollar"></i> عرض الفاتورة
+                                            </button>
+                                            <form action="/rxflow-demo/prescription/2" method="POST"
+                                                style="margin: 0; display: inline-block;">
+                                                <input type="hidden" name="_token" value="KXRbqI3kUf5MYPpS3FuEdjcxEXINzCa2MpLpAiAI" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
+                                                    onclick="return confirm('confirm_delete')"
+                                                    style="background: rgba(239, 68, 68, 0.1); border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer;">
+                                                    <i class="fas fa-trash-alt"
+                                                        style="color: var(--danger); font-size: 0.85rem;"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                                            <tr>
+                                    <td><strong
+                                            style="font-family: monospace; color: var(--primary);">RX-10003</strong>
+                                    </td>
+                                    <td><strong>Michael Johnson</strong></td>
+                                    <td>2026-06-24</td>
+                                    <td style="padding: 10px;">
+                                                                                                                                    <div style="margin-bottom: 6px; font-size: 0.8rem; text-align: right;">
+                                                    • <strong>Centrum Silver</strong>
+                                                    <span class="badge-custom info"
+                                                        style="font-size: 0.65rem; padding: 1px 5px; margin-inline-start: 4px;">الكمية:
+                                                        1</span>
+                                                </div>
+                                                                                            <div style="margin-bottom: 6px; font-size: 0.8rem; text-align: right;">
+                                                    • <strong>Panadol Extra</strong>
+                                                    <span class="badge-custom info"
+                                                        style="font-size: 0.65rem; padding: 1px 5px; margin-inline-start: 4px;">الكمية:
+                                                        2</span>
+                                                </div>
+                                                                                                                        </td>
+                                    <td>
+                                        <span class="badge-custom info" style="background: var(--primary-glow); color: var(--primary);">
+                                            كاش
+                                        </span>
+                                    </td>
+                                    <td>
+                                                                                <span class="badge-custom success">
+                                            تم الصرف (Filled)
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div style="display: flex; gap: 8px; align-items: center; justify-content: center;">
+                                            <a href="/rxflow-demo/prescription/3"
+                                                class="btn-primary"
+                                                style="width: auto; padding: 6px 12px; font-size: 0.75rem; background: var(--primary); color: white; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                                                <i class="fas fa-eye"></i> view
+                                            </a>
+                                            <button type="button" onclick="fetchAndShowInvoice(3)"
+                                                class="btn-primary"
+                                                style="width: auto; padding: 6px 12px; font-size: 0.75rem; background: #10b981; border: none; color: white; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;">
+                                                <i class="fas fa-file-invoice-dollar"></i> عرض الفاتورة
+                                            </button>
+                                            <form action="/rxflow-demo/prescription/3" method="POST"
+                                                style="margin: 0; display: inline-block;">
+                                                <input type="hidden" name="_token" value="KXRbqI3kUf5MYPpS3FuEdjcxEXINzCa2MpLpAiAI" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
+                                                    onclick="return confirm('confirm_delete')"
+                                                    style="background: rgba(239, 68, 68, 0.1); border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer;">
+                                                    <i class="fas fa-trash-alt"
+                                                        style="color: var(--danger); font-size: 0.85rem;"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                                            <tr>
+                                    <td><strong
+                                            style="font-family: monospace; color: var(--primary);">RX-10004</strong>
+                                    </td>
+                                    <td><strong>Emily Davis</strong></td>
+                                    <td>2026-06-22</td>
+                                    <td style="padding: 10px;">
+                                                                                                                                    <div style="margin-bottom: 6px; font-size: 0.8rem; text-align: right;">
+                                                    • <strong>Panadol Extra</strong>
+                                                    <span class="badge-custom info"
+                                                        style="font-size: 0.65rem; padding: 1px 5px; margin-inline-start: 4px;">الكمية:
+                                                        1</span>
+                                                </div>
+                                                                                                                        </td>
+                                    <td>
+                                        <span class="badge-custom info" style="background: var(--primary-glow); color: var(--primary);">
+                                            كاش
+                                        </span>
+                                    </td>
+                                    <td>
+                                                                                <span class="badge-custom success">
+                                            تم الصرف (Filled)
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div style="display: flex; gap: 8px; align-items: center; justify-content: center;">
+                                            <a href="/rxflow-demo/prescription/4"
+                                                class="btn-primary"
+                                                style="width: auto; padding: 6px 12px; font-size: 0.75rem; background: var(--primary); color: white; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                                                <i class="fas fa-eye"></i> view
+                                            </a>
+                                            <button type="button" onclick="fetchAndShowInvoice(4)"
+                                                class="btn-primary"
+                                                style="width: auto; padding: 6px 12px; font-size: 0.75rem; background: #10b981; border: none; color: white; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;">
+                                                <i class="fas fa-file-invoice-dollar"></i> عرض الفاتورة
+                                            </button>
+                                            <form action="/rxflow-demo/prescription/4" method="POST"
+                                                style="margin: 0; display: inline-block;">
+                                                <input type="hidden" name="_token" value="KXRbqI3kUf5MYPpS3FuEdjcxEXINzCa2MpLpAiAI" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
+                                                    onclick="return confirm('confirm_delete')"
+                                                    style="background: rgba(239, 68, 68, 0.1); border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer;">
+                                                    <i class="fas fa-trash-alt"
+                                                        style="color: var(--danger); font-size: 0.85rem;"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                                            <tr>
+                                    <td><strong
+                                            style="font-family: monospace; color: var(--primary);">RX-10005</strong>
+                                    </td>
+                                    <td><strong>David Wilson</strong></td>
+                                    <td>2026-06-24</td>
+                                    <td style="padding: 10px;">
+                                                                                                                                    <div style="margin-bottom: 6px; font-size: 0.8rem; text-align: right;">
+                                                    • <strong>Congestal Tablets</strong>
+                                                    <span class="badge-custom info"
+                                                        style="font-size: 0.65rem; padding: 1px 5px; margin-inline-start: 4px;">الكمية:
+                                                        1</span>
+                                                </div>
+                                                                                                                        </td>
+                                    <td>
+                                        <span class="badge-custom info" style="background: var(--primary-glow); color: var(--primary);">
+                                            كاش
+                                        </span>
+                                    </td>
+                                    <td>
+                                                                                <span class="badge-custom success">
+                                            تم الصرف (Filled)
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div style="display: flex; gap: 8px; align-items: center; justify-content: center;">
+                                            <a href="/rxflow-demo/prescription/5"
+                                                class="btn-primary"
+                                                style="width: auto; padding: 6px 12px; font-size: 0.75rem; background: var(--primary); color: white; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                                                <i class="fas fa-eye"></i> view
+                                            </a>
+                                            <button type="button" onclick="fetchAndShowInvoice(5)"
+                                                class="btn-primary"
+                                                style="width: auto; padding: 6px 12px; font-size: 0.75rem; background: #10b981; border: none; color: white; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;">
+                                                <i class="fas fa-file-invoice-dollar"></i> عرض الفاتورة
+                                            </button>
+                                            <form action="/rxflow-demo/prescription/5" method="POST"
+                                                style="margin: 0; display: inline-block;">
+                                                <input type="hidden" name="_token" value="KXRbqI3kUf5MYPpS3FuEdjcxEXINzCa2MpLpAiAI" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
+                                                    onclick="return confirm('confirm_delete')"
+                                                    style="background: rgba(239, 68, 68, 0.1); border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer;">
+                                                    <i class="fas fa-trash-alt"
+                                                        style="color: var(--danger); font-size: 0.85rem;"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                                            <tr>
+                                    <td><strong
+                                            style="font-family: monospace; color: var(--primary);">RX-10006</strong>
+                                    </td>
+                                    <td><strong>Emma Taylor</strong></td>
+                                    <td>2026-06-21</td>
+                                    <td style="padding: 10px;">
+                                                                                                                                    <div style="margin-bottom: 6px; font-size: 0.8rem; text-align: right;">
+                                                    • <strong>Centrum Silver</strong>
+                                                    <span class="badge-custom info"
+                                                        style="font-size: 0.65rem; padding: 1px 5px; margin-inline-start: 4px;">الكمية:
+                                                        1</span>
+                                                </div>
+                                                                                                                        </td>
+                                    <td>
+                                        <span class="badge-custom info" style="background: var(--primary-glow); color: var(--primary);">
+                                            كاش
+                                        </span>
+                                    </td>
+                                    <td>
+                                                                                <span class="badge-custom success">
+                                            تم الصرف (Filled)
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div style="display: flex; gap: 8px; align-items: center; justify-content: center;">
+                                            <a href="/rxflow-demo/prescription/6"
+                                                class="btn-primary"
+                                                style="width: auto; padding: 6px 12px; font-size: 0.75rem; background: var(--primary); color: white; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                                                <i class="fas fa-eye"></i> view
+                                            </a>
+                                            <button type="button" onclick="fetchAndShowInvoice(6)"
+                                                class="btn-primary"
+                                                style="width: auto; padding: 6px 12px; font-size: 0.75rem; background: #10b981; border: none; color: white; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;">
+                                                <i class="fas fa-file-invoice-dollar"></i> عرض الفاتورة
+                                            </button>
+                                            <form action="/rxflow-demo/prescription/6" method="POST"
+                                                style="margin: 0; display: inline-block;">
+                                                <input type="hidden" name="_token" value="KXRbqI3kUf5MYPpS3FuEdjcxEXINzCa2MpLpAiAI" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
+                                                    onclick="return confirm('confirm_delete')"
+                                                    style="background: rgba(239, 68, 68, 0.1); border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer;">
+                                                    <i class="fas fa-trash-alt"
+                                                        style="color: var(--danger); font-size: 0.85rem;"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                                            <tr>
+                                    <td><strong
+                                            style="font-family: monospace; color: var(--primary);">RX-10007</strong>
+                                    </td>
+                                    <td><strong>James Anderson</strong></td>
+                                    <td>2026-06-24</td>
+                                    <td style="padding: 10px;">
+                                                                                    <div style="font-size: 0.8rem; color: var(--text-muted);">• No medicines listed</div>
+                                                                            </td>
+                                    <td>
+                                        <span class="badge-custom info" style="background: var(--primary-glow); color: var(--primary);">
+                                            كاش
+                                        </span>
+                                    </td>
+                                    <td>
+                                                                                <span class="badge-custom warning">
+                                            قيد المراجعة (Pending)
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div style="display: flex; gap: 8px; align-items: center; justify-content: center;">
+                                            <a href="/rxflow-demo/prescription/7"
+                                                class="btn-primary"
+                                                style="width: auto; padding: 6px 12px; font-size: 0.75rem; background: var(--primary); color: white; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                                                <i class="fas fa-eye"></i> view
+                                            </a>
+                                            <button type="button" onclick="fetchAndShowInvoice(7)"
+                                                class="btn-primary"
+                                                style="width: auto; padding: 6px 12px; font-size: 0.75rem; background: #10b981; border: none; color: white; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;">
+                                                <i class="fas fa-file-invoice-dollar"></i> عرض الفاتورة
+                                            </button>
+                                            <form action="/rxflow-demo/prescription/7" method="POST"
+                                                style="margin: 0; display: inline-block;">
+                                                <input type="hidden" name="_token" value="KXRbqI3kUf5MYPpS3FuEdjcxEXINzCa2MpLpAiAI" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
+                                                    onclick="return confirm('confirm_delete')"
+                                                    style="background: rgba(239, 68, 68, 0.1); border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer;">
+                                                    <i class="fas fa-trash-alt"
+                                                        style="color: var(--danger); font-size: 0.85rem;"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                                            <tr>
+                                    <td><strong
+                                            style="font-family: monospace; color: var(--primary);">RX-10008</strong>
+                                    </td>
+                                    <td><strong>Olivia Thomas</strong></td>
+                                    <td>2026-06-20</td>
+                                    <td style="padding: 10px;">
+                                                                                                                                    <div style="margin-bottom: 6px; font-size: 0.8rem; text-align: right;">
+                                                    • <strong>Panadol Extra</strong>
+                                                    <span class="badge-custom info"
+                                                        style="font-size: 0.65rem; padding: 1px 5px; margin-inline-start: 4px;">الكمية:
+                                                        2</span>
+                                                </div>
+                                                                                            <div style="margin-bottom: 6px; font-size: 0.8rem; text-align: right;">
+                                                    • <strong>Congestal Tablets</strong>
+                                                    <span class="badge-custom info"
+                                                        style="font-size: 0.65rem; padding: 1px 5px; margin-inline-start: 4px;">الكمية:
+                                                        1</span>
+                                                </div>
+                                                                                                                        </td>
+                                    <td>
+                                        <span class="badge-custom info" style="background: var(--primary-glow); color: var(--primary);">
+                                            كاش
+                                        </span>
+                                    </td>
+                                    <td>
+                                                                                <span class="badge-custom success">
+                                            تم الصرف (Filled)
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div style="display: flex; gap: 8px; align-items: center; justify-content: center;">
+                                            <a href="/rxflow-demo/prescription/8"
+                                                class="btn-primary"
+                                                style="width: auto; padding: 6px 12px; font-size: 0.75rem; background: var(--primary); color: white; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                                                <i class="fas fa-eye"></i> view
+                                            </a>
+                                            <button type="button" onclick="fetchAndShowInvoice(8)"
+                                                class="btn-primary"
+                                                style="width: auto; padding: 6px 12px; font-size: 0.75rem; background: #10b981; border: none; color: white; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;">
+                                                <i class="fas fa-file-invoice-dollar"></i> عرض الفاتورة
+                                            </button>
+                                            <form action="/rxflow-demo/prescription/8" method="POST"
+                                                style="margin: 0; display: inline-block;">
+                                                <input type="hidden" name="_token" value="KXRbqI3kUf5MYPpS3FuEdjcxEXINzCa2MpLpAiAI" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
+                                                    onclick="return confirm('confirm_delete')"
+                                                    style="background: rgba(239, 68, 68, 0.1); border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer;">
+                                                    <i class="fas fa-trash-alt"
+                                                        style="color: var(--danger); font-size: 0.85rem;"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                                            <tr>
+                                    <td><strong
+                                            style="font-family: monospace; color: var(--primary);">RX-10009</strong>
+                                    </td>
+                                    <td><strong>Robert Martinez</strong></td>
+                                    <td>2026-06-24</td>
+                                    <td style="padding: 10px;">
+                                                                                                                                    <div style="margin-bottom: 6px; font-size: 0.8rem; text-align: right;">
+                                                    • <strong>Centrum Silver</strong>
+                                                    <span class="badge-custom info"
+                                                        style="font-size: 0.65rem; padding: 1px 5px; margin-inline-start: 4px;">الكمية:
+                                                        1</span>
+                                                </div>
+                                                                                                                        </td>
+                                    <td>
+                                        <span class="badge-custom info" style="background: var(--primary-glow); color: var(--primary);">
+                                            كاش
+                                        </span>
+                                    </td>
+                                    <td>
+                                                                                <span class="badge-custom warning">
+                                            قيد المراجعة (Pending)
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div style="display: flex; gap: 8px; align-items: center; justify-content: center;">
+                                            <a href="/rxflow-demo/prescription/9"
+                                                class="btn-primary"
+                                                style="width: auto; padding: 6px 12px; font-size: 0.75rem; background: var(--primary); color: white; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                                                <i class="fas fa-eye"></i> view
+                                            </a>
+                                            <button type="button" onclick="fetchAndShowInvoice(9)"
+                                                class="btn-primary"
+                                                style="width: auto; padding: 6px 12px; font-size: 0.75rem; background: #10b981; border: none; color: white; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;">
+                                                <i class="fas fa-file-invoice-dollar"></i> عرض الفاتورة
+                                            </button>
+                                            <form action="/rxflow-demo/prescription/9" method="POST"
+                                                style="margin: 0; display: inline-block;">
+                                                <input type="hidden" name="_token" value="KXRbqI3kUf5MYPpS3FuEdjcxEXINzCa2MpLpAiAI" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
+                                                    onclick="return confirm('confirm_delete')"
+                                                    style="background: rgba(239, 68, 68, 0.1); border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer;">
+                                                    <i class="fas fa-trash-alt"
+                                                        style="color: var(--danger); font-size: 0.85rem;"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                                            <tr>
+                                    <td><strong
+                                            style="font-family: monospace; color: var(--primary);">RX-10010</strong>
+                                    </td>
+                                    <td><strong>Sophia White</strong></td>
+                                    <td>2026-06-19</td>
+                                    <td style="padding: 10px;">
+                                                                                                                                    <div style="margin-bottom: 6px; font-size: 0.8rem; text-align: right;">
+                                                    • <strong>Panadol Extra</strong>
+                                                    <span class="badge-custom info"
+                                                        style="font-size: 0.65rem; padding: 1px 5px; margin-inline-start: 4px;">الكمية:
+                                                        1</span>
+                                                </div>
+                                                                                                                        </td>
+                                    <td>
+                                        <span class="badge-custom info" style="background: var(--primary-glow); color: var(--primary);">
+                                            كاش
+                                        </span>
+                                    </td>
+                                    <td>
+                                                                                <span class="badge-custom success">
+                                            تم الصرف (Filled)
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div style="display: flex; gap: 8px; align-items: center; justify-content: center;">
+                                            <a href="/rxflow-demo/prescription/10"
+                                                class="btn-primary"
+                                                style="width: auto; padding: 6px 12px; font-size: 0.75rem; background: var(--primary); color: white; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">
+                                                <i class="fas fa-eye"></i> view
+                                            </a>
+                                            <button type="button" onclick="fetchAndShowInvoice(10)"
+                                                class="btn-primary"
+                                                style="width: auto; padding: 6px 12px; font-size: 0.75rem; background: #10b981; border: none; color: white; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;">
+                                                <i class="fas fa-file-invoice-dollar"></i> عرض الفاتورة
+                                            </button>
+                                            <form action="/rxflow-demo/prescription/10" method="POST"
+                                                style="margin: 0; display: inline-block;">
+                                                <input type="hidden" name="_token" value="KXRbqI3kUf5MYPpS3FuEdjcxEXINzCa2MpLpAiAI" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
+                                                    onclick="return confirm('confirm_delete')"
+                                                    style="background: rgba(239, 68, 68, 0.1); border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer;">
+                                                    <i class="fas fa-trash-alt"
+                                                        style="color: var(--danger); font-size: 0.85rem;"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                                    </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination Links -->
+                <div class="pagination-wrapper" style="margin-top: 1.5rem; display: flex; justify-content: center;">
+                    <nav>
+        <ul class="pagination">
+            
+                            <li class="page-item disabled" aria-disabled="true" aria-label="&laquo; Previous">
+                    <span class="page-link" aria-hidden="true">&lsaquo;</span>
+                </li>
+            
+            
+                            
+                
+                
+                                                                                        <li class="page-item active" aria-current="page"><span class="page-link">1</span></li>
+                                                                                                <li class="page-item"><a class="page-link" href="/rxflow-demo/prescription?page=2">2</a></li>
+                                                                        
+            
+                            <li class="page-item">
+                    <a class="page-link" href="/rxflow-demo/prescription?page=2" rel="next" aria-label="Next &raquo;">&rsaquo;</a>
+                </li>
+                    </ul>
+    </nav>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    
+    <div class="modal" id="addPrescriptionModal">
+    <div class="modal-content" style="max-width: 600px; max-height: 95vh; overflow-y: auto;">
+        <button class="modal-close" onclick="closeModal('addPrescriptionModal')"><i class="fas fa-times"></i></button>
+        <h3 style="margin-bottom: 1.25rem; color: var(--primary);"><i class="fas fa-file-medical"></i>
+            تسجيل روشتة طبية جديدة</h3>
+        <form id="addPrescriptionForm">
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="rxPatientName">اسم المريض</label>
+                    <input type="text" id="rxPatientName" class="form-control"
+                        placeholder="مثال: سارة أحمد" name="patientName">
+                </div>
+                <span class="error" id="patientNameError" style="display: none; color: var(--danger); font-size: 0.8rem;">patient_name_required</span>
+                <div class="form-group">
+                    <label for="rxStatus">الحالة الابتدائية</label>
+                    <select id="rxStatus" class="form-control" name="status">
+                        <option value="Pending">قيد المراجعة (Pending)</option>
+                        <option value="In Progress">جاري التجهيز (In Progress)</option>
+                        <option value="Filled">تم الصرف (Filled)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-grid-2" style="margin-top: 10px;">
+                <div class="form-group">
+                    <label for="rxPaymentMethod">طريقة الدفع</label>
+                    <select id="rxPaymentMethod" class="form-control" name="payment_method">
+                        <option value="cash" selected>كاش</option>
+                        <option value="visa">فيزا</option>
+                        <option value="vodafone_cash">فودافون كاش</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="rxBranchId">الفرع المخصص</label>
+                    <select id="rxBranchId" class="form-control" name="branch_id">
+                                                    <option value="alex">
+                                فرع الإسكندرية
+                            </option>
+                                                    <option value="giza">
+                                فرع الجيزة
+                            </option>
+                                                    <option value="main">
+                                الفرع الرئيسي (القاهرة)
+                            </option>
+                                            </select>
+                </div>
+            </div>
+
+            <!-- Prescription Image Upload Zone -->
+            <div class="form-group" style="margin-bottom: 1.25rem; margin-top: 0.75rem;">
+                <label style="display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.85rem;"><i class="fas fa-image"></i> تحميل صورة الروشتة (لقراءة البيانات تلقائياً)</label>
+                <div class="upload-zone" id="rxImageUploadZone" style="border: 2px dashed var(--primary); border-radius: 12px; padding: 20px; text-align: center; background: var(--primary-glow); cursor: pointer; transition: all 0.2s ease-in-out;">
+                    <i class="fas fa-cloud-upload-alt" style="font-size: 2.2rem; color: var(--primary); margin-bottom: 8px; display: block;"></i>
+                    <span style="font-size: 0.85rem; color: var(--text-main); font-weight: 500; display: block;">اسحب وأفلت صورة الروشتة هنا أو اضغط للتصفح</span>
+                    <span style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-top: 4px;">يدعم صيغ JPG, PNG, WEBP (الحد الأقصى 5 ميجابايت)</span>
+                    <input type="file" id="rxImageFile" name="image" accept="image/*" style="display: none;">
+                </div>
+                <!-- Preview selected image name -->
+                <div id="rxImagePreviewContainer" style="display: none; align-items: center; justify-content: space-between; margin-top: 8px; padding: 8px 12px; background: var(--primary-glow); border-radius: 8px; border: 1px solid var(--panel-border);">
+                    <div style="display: flex; align-items: center; gap: 8px; overflow: hidden; width: 85%;">
+                        <i class="far fa-image" style="color: var(--primary); font-size: 1rem; flex-shrink: 0;"></i>
+                        <span id="rxImageName" style="font-size: 0.78rem; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">filename.jpg</span>
+                    </div>
+                    <button type="button" id="btnRemoveRxImage" style="background: none; border: none; cursor: pointer; color: var(--danger); font-size: 0.85rem; display: flex; align-items: center;">
+                        <i class="fas fa-times-circle"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sub-panel: Add medicines to prescription -->
+            <div
+                style="background: var(--primary-glow); border: 1px dashed var(--primary); padding: 14px; border-radius: 12px; margin-bottom: 1rem; margin-top: 0.5rem;">
+                <strong style="font-size: 0.85rem; color: var(--primary); display: block; margin-bottom: 8px;"><i
+                        class="fas fa-plus"></i> إضافة دواء للروشتة</strong>
+
+                <div class="form-group">
+                    <label for="rxProductSelect">الدواء المطلوب</label>
+                    <select id="rxProductSelect" class="form-control">
+                        <option value="">-- select_medicine --</option>
+                                                    <option value="7" data-name="Augmentin 1g">
+                                Augmentin 1g (Amoxicillin + Clavulanic Acid)</option>
+                                                    <option value="6" data-name="Brufen 400mg">
+                                Brufen 400mg (Ibuprofen)</option>
+                                                    <option value="14" data-name="C-Retard 500mg">
+                                C-Retard 500mg (Ascorbic Acid (Vitamin C))</option>
+                                                    <option value="5" data-name="Cataflam 50mg">
+                                Cataflam 50mg (Diclofenac Potassium)</option>
+                                                    <option value="8" data-name="Centrum Lutein">
+                                Centrum Lutein (Multivitamins + Minerals)</option>
+                                                    <option value="4" data-name="Centrum Silver">
+                                Centrum Silver (Multivitamins + Lutein)</option>
+                                                    <option value="2" data-name="Congestal Tablets">
+                                Congestal Tablets (Paracetamol + Chlorpheniramine)</option>
+                                                    <option value="12" data-name="Flumox 1g">
+                                Flumox 1g (Amoxicillin + Flucloxacillin)</option>
+                                                    <option value="18" data-name="Ketofan 50mg">
+                                Ketofan 50mg (Ketoprofen)</option>
+                                                    <option value="16" data-name="Klacid 500mg">
+                                Klacid 500mg (Clarithromycin)</option>
+                                                    <option value="13" data-name="Neurovit Tablets">
+                                Neurovit Tablets (Vitamin B1 + B6 + B12)</option>
+                                                    <option value="17" data-name="Oramin-F Capsules">
+                                Oramin-F Capsules (Multivitamins + Korean Ginseng)</option>
+                                                    <option value="22" data-name="Oramin-F Capsulesيي">
+                                Oramin-F Capsulesيي (Amoxicillin + Flucloxacillinسسي)</option>
+                                                    <option value="1" data-name="Panadol Extra">
+                                Panadol Extra (Paracetamol + Caffeine)</option>
+                                                    <option value="21" data-name="panadol extraqqw">
+                                panadol extraqqw (Multivitamins + Korean Ginsengضض)</option>
+                                                    <option value="20" data-name="panadol extraثثثثث">
+                                panadol extraثثثثث (caffine)</option>
+                                                    <option value="15" data-name="Prospan Syrup">
+                                Prospan Syrup (Ivy Leaf Dry Extract)</option>
+                                                    <option value="19" data-name="Sansovit Syrup">
+                                Sansovit Syrup (Multivitamins + Calcium)</option>
+                                                    <option value="9" data-name="Voltaren Emulgel">
+                                Voltaren Emulgel (Diclofenac Diethylammonium)</option>
+                                            </select>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="rxQty">الكمية المطلوبة (بالعلبة)</label>
+                        <input type="number" id="rxQty" class="form-control" value="1" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="rxDosage">الجرعة والتعليمات</label>
+                        <input type="text" id="rxDosage" class="form-control"
+                            placeholder="مثال: قرص كل 12 ساعة بعد الأكل">
+                    </div>
+                </div>
+
+                <button type="button" class="btn-primary" onclick="addRxItemToTempList()"
+                    style="width: 100%; margin-top: 6px; background: var(--secondary); border-color: var(--secondary); font-size: 0.8rem; padding: 8px 12px;">
+                    <i class="fas fa-plus-circle"></i> إضافة الدواء للروشتة
+                </button>
+            </div>
+
+            <!-- Preview Table of added drugs -->
+            <div style="margin-bottom: 1rem;">
+                <strong style="font-size: 0.85rem; color: var(--text-main); display: block; margin-bottom: 6px;"><i
+                        class="fas fa-list"></i> الأدوية المدرجة بالروشتة الحالية:</strong>
+                <div
+                    style="max-height: 150px; overflow-y: auto; border: 1px solid var(--panel-border); border-radius: 8px; background: var(--bg-card);">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 0.78rem; text-align: right;">
+                        <thead
+                            style="background: var(--table-header); border-bottom: 1px solid var(--panel-border); position: sticky; top: 0;">
+                            <tr>
+                                <th style="padding: 6px 10px; color: var(--text-muted); width: 40%;">
+                                    اسم الدواء</th>
+                                <th
+                                    style="padding: 6px 10px; color: var(--text-muted); text-align: center; width: 15%;">
+                                    الكمية</th>
+                                <th
+                                    style="padding: 6px 10px; color: var(--text-muted); text-align: center; width: 35%;">
+                                    الجرعة والتعليمات</th>
+                                <th
+                                    style="padding: 6px 10px; color: var(--text-muted); text-align: center; width: 10%;">
+                                    إجراء</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tempRxItemsTableBody">
+                            <!-- Injected dynamically by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary"
+                style="width: 100%; margin-top: 10px;">حفظ الروشتة في النظام</button>
+        </form>
+    </div>
+</div>
+    <div class="modal" id="viewInvoiceModal">
+    <div class="modal-content" style="max-width: 400px;">
+        <button class="modal-close" onclick="closeModal('viewInvoiceModal')"><i class="fas fa-times"></i></button>
+        <h3 style="margin-bottom: 1.25rem; color: var(--primary); text-align: center;"><i
+                class="fas fa-file-invoice-dollar"></i> تفاصيل فاتورة الصرف</h3>
+        <div id="invoiceContent"
+            style="background: var(--bg-app); padding: 1.25rem; border: 1px solid var(--panel-border); border-radius: 12px; font-family: monospace; font-size: 0.85rem; line-height: 1.6; color: var(--text-main); max-height: 380px; overflow-y: auto;">
+            <!-- Injected dynamically by JS -->
+        </div>
+    </div>
+</div>
+</div><!-- /.app-container -->
+
+        <!-- Command Search & Quick Options Modal (Triggered from Top-Nav or Ctrl+K) -->
+    <div class="modal" id="rxCommandSearchModal" aria-hidden="true">
+        <div class="modal-content rx-cmd-modal-content">
+            <div class="rx-cmd-header">
+                <div class="rx-cmd-input-row">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="globalSearchInput" autocomplete="off"
+                        placeholder="ابحث عن دواء، باركود، مريض، أو انتقل لشاشة في المنصة..."
+                        oninput="window.handleCommandModalInput(this.value)"
+                        onkeyup="window.handleGlobalSearch(this.value)">
+                    <button type="button" class="rx-cmd-close-kbd" onclick="window.closeCommandSearchModal()">Esc</button>
+                </div>
+
+                <!-- Ready Search Scope Options -->
+                <div class="rx-cmd-filters" id="rxCmdFilterPills">
+                    <button type="button" class="rx-cmd-filter-pill active" data-scope="all" onclick="window.setCommandSearchScope('all', this)">
+                        <i class="fas fa-border-all"></i> الكل
+                    </button>
+                    <button type="button" class="rx-cmd-filter-pill" data-scope="products" onclick="window.setCommandSearchScope('products', this)">
+                        <i class="fas fa-pills"></i> الأدوية والباركود
+                    </button>
+                    <button type="button" class="rx-cmd-filter-pill" data-scope="pages" onclick="window.setCommandSearchScope('pages', this)">
+                        <i class="fas fa-compass"></i> الشاشات والعمليات
+                    </button>
+                    <button type="button" class="rx-cmd-filter-pill" data-scope="patients" onclick="window.setCommandSearchScope('patients', this)">
+                        <i class="fas fa-users"></i> المرضى والعملاء
+                    </button>
+                </div>
+            </div>
+
+            <div class="rx-cmd-body">
+                <div>
+                    <p class="rx-cmd-section-label"><i class="fas fa-bolt"></i> خيارات البحث والوصول السريع</p>
+                    <div class="rx-cmd-quick-chips">
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.applyCommandPreset('Panadol', 'products')">
+                            <i class="fas fa-pills"></i> Panadol
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.applyCommandPreset('Augmentin', 'products')">
+                            <i class="fas fa-capsules"></i> Augmentin
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.location.href = (window.__rxDemoUrl ? window.__rxDemoUrl("/inventory") : "/rxflow-demo/inventory")">
+                            <i class="fas fa-boxes"></i> دليل المخزون والنواقص
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.location.href = (window.__rxDemoUrl ? window.__rxDemoUrl("/pos") : "/rxflow-demo/pos")">
+                            <i class="fas fa-cash-register"></i> فاتورة بيع POS
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.location.href = (window.__rxDemoUrl ? window.__rxDemoUrl("/prescription") : "/rxflow-demo/prescription")">
+                            <i class="fas fa-file-medical"></i> الروشتات الطبية
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.location.href = (window.__rxDemoUrl ? window.__rxDemoUrl("/patients") : "/rxflow-demo/patients")">
+                            <i class="fas fa-file-invoice-dollar"></i> حسابات المرضى
+                        </button>
+                    </div>
+                </div>
+
+                <div id="rxCmdResultsSection">
+                    <p class="rx-cmd-section-label" id="rxCmdResultsLabel"><i class="fas fa-list"></i> النتائج المقترحة</p>
+                    <div class="rx-cmd-results-list" id="rxCmdResultsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- AI Copilot Chat Trigger -->
+    <div class="ai-trigger" onclick="window.toggleAIChat()">
+        <i class="fas fa-robot"></i>
+        <span class="ping-dot"></span>
+    </div>
+    
+    <!-- AI Copilot Chat Window -->
+    <div class="ai-chat-window" id="aiChatWindow">
+        <div class="ai-chat-header">
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-robot" style="color: white;"></i>
+                <div>
+                    <h4 style="margin: 0; font-size: 0.85rem; color: white;">المساعد الذكي (RxBot)</h4>
+                    <span style="font-size: 0.65rem; color: #e0f2fe; display: block;">متصل بالبيانات الحية</span>
+                </div>
+            </div>
+            <button class="modal-close" style="position: static; font-size: 1rem; color: white; background: transparent; border: none; cursor: pointer;" onclick="window.toggleAIChat()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="ai-chat-body" id="aiChatBody">
+            <!-- Messages injected dynamically -->
+        </div>
+        <div class="ai-chat-input-area" style="display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--panel-border); background: var(--bg-panel); align-items: center;">
+            <input type="text" id="aiChatInput" class="form-control" placeholder="اسأل RxBot عن النواقص، مبيعات اليوم..." onkeydown="window.handleAIChatKey(event)" style="flex-grow: 1; margin: 0; height: 42px;">
+            <button class="btn-primary" style="padding: 10px; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin: 0; background: var(--primary); border-color: var(--primary);" onclick="window.sendAIChat()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Common Shared Scripts -->
+    <script>
+(function () {
+    "use strict";
+
+    let cmdScope = "all";
+    let searchTimer = null;
+    let remoteProducts = [];
+
+    const isAr = () => (document.documentElement.lang || "ar") === "ar";
+
+    function getPagesCatalog() {
+        const ar = isAr();
+        return [
+            { title: ar ? "الرئيسية واللوحة التحليلية" : "Dashboard", sub: ar ? "نظرة عامة ومؤشرات الأداء" : "KPI overview & analytics", href: "/dashboard", icon: "fas fa-chart-line", keys: "dashboard home رئيسية لوحة تحكم مؤشرات" },
+            { title: ar ? "نقطة البيع (الكاشير POS)" : "Point of Sale (POS)", sub: ar ? "فواتير البيع السريعة والباركود" : "Fast checkout & barcode", href: "/pos", icon: "fas fa-cash-register", keys: "pos sale cashier بيع كاشير فاتورة نقطة" },
+            { title: ar ? "إدارة الروشتات الطبية" : "Prescriptions", sub: ar ? "تسجيل وصرف الروشتات" : "Manage & dispense prescriptions", href: "/prescription", icon: "fas fa-file-medical", keys: "prescription روشتات روشتة صرف طبي" },
+            { title: ar ? "المخزون والأدوية" : "Inventory & Batches", sub: ar ? "دليل الأدوية والنواقص والصلاحيات" : "Directory, shortages & expiry", href: "/inventory", icon: "fas fa-boxes", keys: "inventory stock drugs medicines batches مخزون ادوية نواقص صلاحية" },
+            { title: ar ? "حسابات المرضى والآجل" : "Patients & Credit", sub: ar ? "المديونيات والتحصيل وكشوف الحساب" : "Debt accounts & statements", href: "/patients", icon: "fas fa-file-invoice-dollar", keys: "patients debt credit مرضى عملاء اجل مديونية تحصيل" },
+            { title: ar ? "المشتريات والموردين" : "Purchases & Suppliers", sub: ar ? "فواتير التوريد وحسابات الشركات" : "Purchase invoices & suppliers", href: "/purchases", icon: "fas fa-truck", keys: "purchases suppliers invoices مشتريات موردين توريد" },
+            { title: ar ? "التقارير والتدقيق" : "Reports & Audit", sub: ar ? "المبيعات والأرباح وسجل الحركات" : "Sales, profits & activity trail", href: "/reports", icon: "fas fa-chart-pie", keys: "reports sales profit audit تقارير ارباح مبيعات" },
+            { title: ar ? "الورديات والمصاريف" : "Shifts & Expenses", sub: ar ? "صندوق الدرج والمصروفات اليومية" : "Cash drawer & daily expenses", href: "/shifts", icon: "fas fa-clock", keys: "shifts expenses drawer ورديات مصاريف درج" },
+            { title: ar ? "الفروع والحضور" : "Branches & Attendance", sub: ar ? "إدارة الفروع وسجل الحضور" : "Manage branches & attendance", href: "/branches", icon: "fas fa-store", keys: "branches attendance فروع حضور انصراف" },
+            { title: ar ? "مساعد الذكاء الاصطناعي (RxBot)" : "AI Copilot", sub: ar ? "تحليل فوري لبيانات الصيدلية" : "Live pharmacy AI assistant", href: "/chatbot", icon: "fas fa-robot", keys: "ai chatbot copilot rxbot ذكاء مساعد شات" },
+            { title: ar ? "الرسائل والتنبيهات" : "Messages", sub: ar ? "التواصل والرسائل الصادرة" : "Outbox messages & SMS", href: "/messages", icon: "fas fa-paper-plane", keys: "messages whatsapp sms رسائل واتساب" },
+            { title: ar ? "مركز الإشعارات" : "Notifications", sub: ar ? "تنبيهات النواقص وانتهاء الصلاحية" : "Expiry & low stock alerts", href: "/notifications", icon: "fas fa-bell", keys: "notifications alerts اشعارات تنبيهات" },
+            { title: ar ? "المستخدمين والصلاحيات" : "Users & Roles", sub: ar ? "طاقم العمل وأدوار الوصول" : "Staff & access permissions", href: "/users", icon: "fas fa-users-cog", keys: "users staff roles صلاحيات مستخدمين موظفين" },
+            { title: ar ? "الملف الشخصي" : "My Profile", sub: ar ? "تعديل البيانات وكلمة المرور" : "Account info & security", href: "/profile", icon: "fas fa-user-circle", keys: "profile password حسابي ملف شخصي" },
+            { title: ar ? "إعدادات المنصة" : "Settings", sub: ar ? "الهوية واللغة والإعدادات العامة" : "General preferences & config", href: "/settings", icon: "fas fa-cog", keys: "settings config اعدادات لغة عملة" },
+        ];
+    }
+
+    function escapeHtml(str) {
+        return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    window.selectCommandProduct = function (productId, name) {
+        if (typeof window.addToCart === "function" && window.location.pathname.includes("/pos")) {
+            window.addToCart(productId);
+            window.closeCommandSearchModal();
+            return;
+        }
+        window.location.href = (window.__rxDemoUrl ? window.__rxDemoUrl("/pos") : "/rxflow-demo/pos");
+    };
+
+    function renderCommandResults(query) {
+        const listEl = document.getElementById("rxCmdResultsList");
+        const labelEl = document.getElementById("rxCmdResultsLabel");
+        if (!listEl) return;
+
+        const q = (query || "").trim().toLowerCase();
+        const ar = isAr();
+        const htmlParts = [];
+
+        // 1. Products (remote /pos/search or local window.products)
+        if (cmdScope === "all" || cmdScope === "products") {
+            let matchedProducts = [];
+            if (remoteProducts.length > 0 && q.length >= 2) {
+                matchedProducts = remoteProducts;
+            } else if (Array.isArray(window.products) && window.products.length > 0) {
+                matchedProducts = q
+                    ? window.products.filter((p) =>
+                        (p.tradeName || "").toLowerCase().includes(q) ||
+                        (p.scientificName || "").toLowerCase().includes(q) ||
+                        (p.barcode || "").toLowerCase().includes(q)
+                    )
+                    : window.products.slice(0, 4);
+            }
+
+            matchedProducts.slice(0, 6).forEach((p) => {
+                const price = p.sellingPrice ?? p.prices?.[0]?.val ?? 0;
+                const stock = p.stock ?? p.boxQty ?? 0;
+                const isPos = window.location.pathname.includes("/pos") && typeof window.addToCart === "function";
+                const actionHint = isPos ? (ar ? "إضافة للسلة" : "Add to Cart") : (ar ? "فتح في POS" : "Open POS");
+                htmlParts.push(`
+                    <button type="button" class="rx-cmd-result-item" onclick="window.selectCommandProduct(${Number(p.id)}, '${escapeHtml(p.tradeName)}')">
+                        <div class="rx-cmd-result-main">
+                            <div class="rx-cmd-result-icon"><i class="fas fa-pills"></i></div>
+                            <div style="min-width: 0;">
+                                <div class="rx-cmd-result-title">${escapeHtml(p.tradeName)}</div>
+                                <div class="rx-cmd-result-sub">${escapeHtml(p.scientificName || p.activeIngredient || "")} • ${ar ? "المخزون:" : "Stock:"} ${stock} • ${Number(price).toFixed(2)} ${ar ? "ج.م" : "EGP"}</div>
+                            </div>
+                        </div>
+                        <span class="badge-custom info">${actionHint}</span>
+                    </button>
+                `);
+            });
+        }
+
+        // 2. Patients (from window.patients if available)
+        if ((cmdScope === "all" || cmdScope === "patients") && Array.isArray(window.patients) && window.patients.length > 0) {
+            const matchedPatients = q
+                ? window.patients.filter((pt) =>
+                    (pt.name || "").toLowerCase().includes(q) ||
+                    (pt.phone || "").toLowerCase().includes(q)
+                )
+                : window.patients.slice(0, 3);
+
+            matchedPatients.slice(0, 4).forEach((pt) => {
+                htmlParts.push(`
+                    <a href="/rxflow-demo/patients" class="rx-cmd-result-item" onclick="window.closeCommandSearchModal()">
+                        <div class="rx-cmd-result-main">
+                            <div class="rx-cmd-result-icon" style="background: var(--success-bg); color: var(--success);"><i class="fas fa-user"></i></div>
+                            <div style="min-width: 0;">
+                                <div class="rx-cmd-result-title">${escapeHtml(pt.name)}</div>
+                                <div class="rx-cmd-result-sub">${escapeHtml(pt.phone || "")} • ${ar ? "المديونية:" : "Debt:"} ${Number(pt.debt ?? 0).toFixed(2)} ${ar ? "ج.م" : "EGP"}</div>
+                            </div>
+                        </div>
+                        <span class="badge-custom success">${ar ? "حساب مريض" : "Patient"}</span>
+                    </a>
+                `);
+            });
+        }
+
+        // 3. Pages & Quick Jumps
+        if (cmdScope === "all" || cmdScope === "pages") {
+            const pages = getPagesCatalog().filter((pg) =>
+                !q || pg.title.toLowerCase().includes(q) || pg.sub.toLowerCase().includes(q) || pg.keys.toLowerCase().includes(q)
+            );
+            pages.slice(0, q ? 6 : 5).forEach((pg) => {
+                htmlParts.push(`
+                    <a href="${pg.href}" class="rx-cmd-result-item" onclick="window.closeCommandSearchModal()">
+                        <div class="rx-cmd-result-main">
+                            <div class="rx-cmd-result-icon"><i class="${pg.icon}"></i></div>
+                            <div style="min-width: 0;">
+                                <div class="rx-cmd-result-title">${escapeHtml(pg.title)}</div>
+                                <div class="rx-cmd-result-sub">${escapeHtml(pg.sub)}</div>
+                            </div>
+                        </div>
+                        <i class="fas ${ar ? "fa-arrow-left" : "fa-arrow-right"}" style="color: var(--text-muted); font-size: 0.8rem;"></i>
+                    </a>
+                `);
+            });
+        }
+
+        if (labelEl) {
+            labelEl.innerHTML = `<i class="fas fa-list"></i> ${q ? (ar ? `نتائج البحث عن "${escapeHtml(query.trim())}"` : `Results for "${escapeHtml(query.trim())}"`) : (ar ? "النتائج والوصول السريع" : "Suggestions & Destinations")}`;
+        }
+
+        if (htmlParts.length === 0) {
+            listEl.innerHTML = `<div style="padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.84rem;">${ar ? "لم يتم العثور على نتائج مطابقة — جرّب اختيار تصنيف آخر أو الانتقال لدليل الأدوية." : "No matching results found — try another filter or open Inventory."}</div>`;
+            return;
+        }
+
+        listEl.innerHTML = htmlParts.join("");
+    }
+
+    window.handleCommandModalInput = function (val) {
+        renderCommandResults(val);
+
+        const q = (val || "").trim();
+        if (q.length < 2 || (cmdScope !== "all" && cmdScope !== "products")) {
+            remoteProducts = [];
+            return;
+        }
+
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(async () => {
+            try {
+                const res = await fetch(`/pos/search?q=${encodeURIComponent(q)}`, {
+                    headers: { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" }
+                });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data.success && Array.isArray(data.products)) {
+                    remoteProducts = data.products;
+                    const currentInput = document.getElementById("globalSearchInput")?.value || "";
+                    if (currentInput.trim() === q) {
+                        renderCommandResults(currentInput);
+                    }
+                }
+            } catch (e) {}
+        }, 220);
+    };
+
+    window.setCommandSearchScope = function (scope, btnEl) {
+        cmdScope = scope || "all";
+        document.querySelectorAll("#rxCmdFilterPills .rx-cmd-filter-pill").forEach((b) => b.classList.remove("active"));
+        if (btnEl) {
+            btnEl.classList.add("active");
+        } else {
+            document.querySelector(`#rxCmdFilterPills .rx-cmd-filter-pill[data-scope="${cmdScope}"]`)?.classList.add("active");
+        }
+        const input = document.getElementById("globalSearchInput");
+        window.handleCommandModalInput(input?.value || "");
+        input?.focus();
+    };
+
+    window.applyCommandPreset = function (query, scope) {
+        if (scope) window.setCommandSearchScope(scope);
+        const input = document.getElementById("globalSearchInput");
+        if (input) {
+            input.value = query;
+            window.handleCommandModalInput(query);
+            if (typeof window.handleGlobalSearch === "function") {
+                window.handleGlobalSearch(query);
+            }
+            input.focus();
+        }
+    };
+
+    window.openCommandSearchModal = function () {
+        const modal = document.getElementById("rxCommandSearchModal");
+        if (!modal) return;
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+        const input = document.getElementById("globalSearchInput");
+        renderCommandResults(input?.value || "");
+        setTimeout(() => input?.focus(), 40);
+    };
+
+    window.closeCommandSearchModal = function () {
+        const modal = document.getElementById("rxCommandSearchModal");
+        if (!modal) return;
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+    };
+
+    // Ctrl+K / Cmd+K shortcut + Escape
+    document.addEventListener("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            const modal = document.getElementById("rxCommandSearchModal");
+            if (modal?.classList.contains("active")) {
+                window.closeCommandSearchModal();
+            } else {
+                window.openCommandSearchModal();
+            }
+        } else if (e.key === "Escape") {
+            window.closeCommandSearchModal();
+        }
+    });
+})();
+</script>
+            <script>
+    window.CoreAjax = {
+        fetchHeaderNotifications: async function () {
+            const response = await fetch("/notifications/data", {
+                headers: {
+                    "Accept": "application/json",
+                    "X-Requested-With": "XMLHttpRequest",
+                },
+            });
+            if (!response.ok) throw new Error("Failed to fetch notifications");
+            return response.json();
+        },
+
+        markAllNotificationsRead: async function () {
+            const response = await fetch("/notifications/read-all", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                    "X-CSRF-TOKEN": "KXRbqI3kUf5MYPpS3FuEdjcxEXINzCa2MpLpAiAI",
+                },
+            });
+            if (!response.ok) throw new Error("Failed to mark notifications as read");
+            return response.json();
+        },
+
+        sendAIChat: async function (message) {
+            const response = await fetch("/chatbot/send", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                    "X-CSRF-TOKEN": "KXRbqI3kUf5MYPpS3FuEdjcxEXINzCa2MpLpAiAI",
+                },
+                body: JSON.stringify({ message: message }),
+            });
+            if (!response.ok) throw new Error("Server error");
+            return response.json();
+        },
+    };
+</script>
+        <script src="/rxflow-demo/js/core.js?v=1797082240"></script>
+        
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/localization/messages_ar.min.js"></script>
+        <script src="/rxflow-demo/web/js/prescriptions.js"></script>  
+    <style>
+        span.error {
+            color: var(--danger, #ef4444) !important;
+            font-size: 0.78rem;
+            margin-top: 4px;
+            display: block;
+            text-align: inherit;
+        }
+    </style>
+    <script>
+        window.prescriptionBranches = {"alex":{"id":"alex","name_ar":"\u0641\u0631\u0639 \u0627\u0644\u0625\u0633\u0643\u0646\u062f\u0631\u064a\u0629","name_en":"Alexandria Branch","phone":"03-45678901","address_ar":"\u0627\u0644\u0625\u0633\u0643\u0646\u062f\u0631\u064a\u0629 - \u0633\u0645\u0648\u062d\u0629","address_en":"Alexandria - Smouha","created_at":"2026-07-16T18:35:15.000000Z","updated_at":"2026-07-16T18:35:15.000000Z"},"giza":{"id":"giza","name_ar":"\u0641\u0631\u0639 \u0627\u0644\u062c\u064a\u0632\u0629","name_en":"Giza Branch","phone":"02-34567890","address_ar":"\u0627\u0644\u062c\u064a\u0632\u0629 - \u0634\u0627\u0631\u0639 \u0627\u0644\u0647\u0631\u0645","address_en":"Giza - Al Haram St","created_at":"2026-07-16T18:35:15.000000Z","updated_at":"2026-07-16T18:35:15.000000Z"},"main":{"id":"main","name_ar":"\u0627\u0644\u0641\u0631\u0639 \u0627\u0644\u0631\u0626\u064a\u0633\u064a (\u0627\u0644\u0642\u0627\u0647\u0631\u0629)","name_en":"Main Branch (Cairo)","phone":"02-23456789","address_ar":"\u0627\u0644\u0642\u0627\u0647\u0631\u0629 - \u0634\u0627\u0631\u0639 \u0627\u0644\u062a\u062d\u0631\u064a\u0631","address_en":"Cairo - El Tahrir St","created_at":"2026-07-16T18:35:15.000000Z","updated_at":"2026-07-16T18:35:15.000000Z"}};
+        window.activeSessionBranch = "main";
+
+        // Custom Toast and Validation helpers to support your functions
+        function fetchAndShowInvoice(prescriptionId) {
+            const isAr = document.documentElement.lang === 'ar';
+            $.ajax({
+                url: `/prescription/${prescriptionId}/invoice`,
+                type: 'GET',
+                success: function(response) {
+                    if (typeof window.showInvoiceDetails === 'function') {
+                        window.showInvoiceDetails(response);
+                    } else {
+                        console.error("showInvoiceDetails function is not defined");
+                    }
+                },
+                error: function(xhr) {
+                    window.showToast(isAr ? "⚠️ فشل تحميل بيانات الفاتورة!" : "⚠️ Failed to load invoice details!");
+                }
+            });
+        }
+
+        function showSuccessToast(message) {
+            window.showToast(message);
+        }
+        function showErrorToast(message) {
+            window.showToast('⚠️ ' + message);
+        }
+        function showValidationErrors(errors) {
+            $('.error-message').remove();
+            Object.keys(errors).forEach(function(key) {
+                let cleanKey = key.replace(/\./g, '\\.');
+                let element = $('[name="' + cleanKey + '"]');
+                if (element.length === 0) {
+                    element = $('#' + key);
+                }
+                if (element.length > 0) {
+                    element.next("span.error").remove();
+                    element.after('<span class="error error-message" style="color: var(--danger); font-size: 0.8rem; display: block; margin-top: 4px;">' + errors[key][0] + '</span>');
+                } else {
+                    window.showToast('⚠️ ' + errors[key][0]);
+                }
+            });
+        }
+
+        $(document).ready(function(){
+            // Initialize temp Rx items list
+            window.tempRxItems = [];
+
+            // Override original show modal function to reset temp items
+            const originalShowModal = window.showAddPrescriptionModal;
+            window.showAddPrescriptionModal = function() {
+                window.tempRxItems = [];
+                window.renderTempRxItems();
+                
+                // Pre-select current active branch
+                const activeBranch = document.getElementById("headerBranchSelect")?.value || window.activeSessionBranch || "main";
+                const branchSelect = document.getElementById("rxBranchId");
+                if (branchSelect) {
+                    branchSelect.value = activeBranch;
+                }
+                
+                if (typeof originalShowModal === 'function') {
+                    originalShowModal();
+                }
+            };
+
+            // Add medicine to temp list
+            window.addRxItemToTempList = function() {
+                const isAr = document.documentElement.lang === 'ar';
+                const medSelect = document.getElementById("rxProductSelect");
+                if (!medSelect) return;
+                const medId = medSelect.value;
+                const medOption = medSelect.options[medSelect.selectedIndex];
+                const medName = medOption ? medOption.getAttribute("data-name") || medOption.text : "";
+                const qty = parseInt(document.getElementById("rxQty").value) || 0;
+                const dosage = document.getElementById("rxDosage").value.trim();
+
+                if (!medId) {
+                    window.showToast(isAr ? "⚠️ الرجاء اختيار دواء!" : "⚠️ Please select a medicine!");
+                    return;
+                }
+                if (qty <= 0) {
+                    window.showToast(isAr ? "⚠️ الرجاء إدخال كمية صحيحة!" : "⚠️ Please enter a valid quantity!");
+                    return;
+                }
+
+                const existingIndex = window.tempRxItems.findIndex(item => item.product_id === medId);
+                if (existingIndex > -1) {
+                    window.tempRxItems[existingIndex].quantity += qty;
+                    if (dosage) {
+                        window.tempRxItems[existingIndex].dosage = dosage;
+                    }
+                    window.showToast(isAr ? `✅ تم تحديث كمية ${medName} في الروشتة` : `✅ Updated quantity of ${medName} in prescription`);
+                } else {
+                    window.tempRxItems.push({
+                        product_id: medId,
+                        name: medName,
+                        quantity: qty,
+                        dosage: dosage || (isAr ? "قرص عند اللزوم" : "One tablet as needed"),
+                        frequency: isAr ? "عند اللزوم" : "as needed",
+                        duration: isAr ? "3 أيام" : "3 days"
+                    });
+                    window.showToast(isAr ? `✅ تم إضافة ${medName} للروشتة` : `✅ Added ${medName} to prescription`);
+                }
+
+                window.renderTempRxItems();
+                
+                // Reset inputs
+                document.getElementById("rxQty").value = 1;
+                document.getElementById("rxDosage").value = "";
+            };
+
+            // Render temp medicines table
+            window.renderTempRxItems = function() {
+                const isAr = document.documentElement.lang === 'ar';
+                const tbody = document.getElementById("tempRxItemsTableBody");
+                if (!tbody) return;
+                
+                tbody.innerHTML = "";
+                if (window.tempRxItems.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--text-muted); padding: 12px;">${isAr ? 'لم يتم إضافة أي أدوية بعد' : 'No medicines added yet'}</td></tr>`;
+                    return;
+                }
+
+                window.tempRxItems.forEach((item, index) => {
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td style="padding: 6px 10px; border-bottom: 1px solid rgba(0,0,0,0.02); text-align: right;"><strong>${item.name}</strong></td>
+                        <td style="padding: 6px 10px; border-bottom: 1px solid rgba(0,0,0,0.02); text-align: center;">${item.quantity} ${isAr ? 'علبة' : 'Box(es)'}</td>
+                        <td style="padding: 6px 10px; border-bottom: 1px solid rgba(0,0,0,0.02); text-align: center; color: var(--text-muted);">${item.dosage}</td>
+                        <td style="padding: 6px 10px; border-bottom: 1px solid rgba(0,0,0,0.02); text-align: center;">
+                            <button type="button" class="qty-btn" onclick="window.deleteTempRxItem(${index})" style="background: transparent; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; width: auto; height: auto; padding: 4px;">
+                                <i class="fas fa-trash-alt" style="color: var(--danger); font-size: 0.85rem;"></i>
+                            </button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            };
+
+            // Delete item from temp list
+            window.deleteTempRxItem = function(index) {
+                window.tempRxItems.splice(index, 1);
+                window.renderTempRxItems();
+            };
+
+            // Register custom validation methods to match your rules
+            $.validator.addMethod("mimes", function(value, element, param) {
+                if (element.files.length === 0) return true;
+                const file = element.files[0];
+                return param.includes(file.type) || param.some(mime => file.name.endsWith(mime.replace('image/', '.')));
+            }, "Invalid file format");
+
+            $.validator.addMethod("maxsize", function(value, element, param) {
+                if (element.files.length === 0) return true;
+                const file = element.files[0];
+                return file.size <= param;
+            }, "File size is too large");
+
+            $.validator.addMethod("in", function(value, element, param) {
+                return param.includes(value);
+            }, "Invalid value");
+
+            $.validator.addMethod("exists", function(value, element, param) {
+                return true; 
+            }, "Value does not exist");
+
+            $.validator.addMethod("array", function(value, element, param) {
+                return true; 
+            }, "Must be an array");
+
+            $.validator.addMethod("integer", function(value, element, param) {
+                return this.optional(element) || /^-?\d+$/.test(value);
+            }, "Must be an integer");
+
+            // Setup Form Validation and AJAX Submit
+            $('#addPrescriptionForm').validate({
+                rules: {
+                    patientName: {
+                        required: true,
+                        minlength: 3,
+                        maxlength: 50
+                    },
+                    date: {
+                        required: true,
+                        date: true
+                    },
+                    image: {
+                        required: false,
+                        mimes: ['image/jpeg', 'image/png', 'image/jpg', 'image/gif'],
+                        maxsize: 5 * 1024 * 1024
+                    },
+                    status: {
+                        required: true,
+                        in: ['Pending', 'In Progress', 'Filled', 'pending', 'completed', 'cancelled']
+                    },
+                    items: {
+                        required: false
+                    }
+                },
+                messages: {
+                    patientName: {
+                        required: 'اسم المريض مطلوب',
+                        minlength: 'اسم المريض يجب أن يكون 3 أحرف على الأقل',
+                        maxlength: 'اسم المريض يجب أن يكون 50 حرفًا على الأكثر'
+                    },
+                    date: {
+                        required: 'التاريخ مطلوب',
+                        date: 'التاريخ يجب أن يكون تاريخًا صالحًا'
+                    },
+                    image: {
+                        required: 'الصورة مطلوبة',
+                        mimes: 'الصورة يجب أن تكون من نوع JPEG, PNG, JPG, أو GIF',
+                        maxsize: 'رابط الصورة يجب ألا يتجاوز 255 حرفاً.'
+                    },
+                    status: {
+                        required: 'الحالة غير صحيحة.',
+                        in: 'الحالة غير صحيحة.'
+                    }
+                },
+                errorElement: "span",
+                errorClass: "error",
+                errorPlacement: function(error, element) {
+                    element.next("span.error").remove();
+                    element.after(error);
+                },
+                submitHandler: function(form) {
+                    let submitBtn = $(form).find('button[type="submit"]');
+                    let originalBtnHtml = submitBtn.html();
+                    let processingText = "...قيد المعالجة";
+                    
+                    submitBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> ' + processingText);
+                    
+                    const isAr = document.documentElement.lang === 'ar';
+                    if (window.tempRxItems.length === 0) {
+                        window.showToast(isAr ? "⚠️ يجب إضافة دواء واحد على الأقل للروشتة!" : "⚠️ You must add at least one medicine to the prescription!");
+                        submitBtn.prop('disabled', false).html(originalBtnHtml);
+                        return false;
+                    }
+
+                    let formData = new FormData(form);
+                    // Append temp items list
+                    window.tempRxItems.forEach((item, index) => {
+                        formData.append(`items[${index}][product_id]`, item.product_id);
+                        formData.append(`items[${index}][quantity]`, item.quantity);
+                        formData.append(`items[${index}][dosage]`, item.dosage);
+                        formData.append(`items[${index}][frequency]`, item.frequency || 'as needed');
+                        formData.append(`items[${index}][duration]`, item.duration || '3 days');
+                    });
+                    
+                    $.ajax({
+                        url: "/prescription",
+                        type: "POST",
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        success: function(response) {
+                            showSuccessToast(response.message);
+                            $('#addPrescriptionForm')[0].reset();
+                            $('#addPrescriptionForm').validate().resetForm();
+                            window.tempRxItems = [];
+                            window.renderTempRxItems();
+                            $('#addPrescriptionModal').css('display', 'none');
+                            $('.modal-overlay').removeClass('active');
+                            setTimeout(() => {
+                                location.reload();
+                            }, 1500);
+                        },
+                        error: function(xhr) {
+                            // Map jQuery XHR to look like Axios error object for compatibility with your code
+                            let error = {
+                                response: {
+                                    data: xhr.responseJSON || {}
+                                }
+                            };
+                            
+                            if (error.response && error.response.data && error.response.data.errors) {
+                                showValidationErrors(error.response.data.errors);
+                            } else if (error.response && error.response.data && error.response.data.message) {
+                                showErrorToast(error.response.data.message);
+                            } else {
+                                showErrorToast('something_went_wrong');
+                            }
+                        },
+                        complete: function() {
+                            submitBtn.prop('disabled', false).html(originalBtnHtml);
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

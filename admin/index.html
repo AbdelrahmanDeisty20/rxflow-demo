@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="icon" href="/rxflow-demo/favicon.svg" type="image/svg+xml">
+    <script src="/rxflow-demo/js/demo-runtime.js"></script>
+    <script>
+        if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="q0BRMZ0nAWKcmzUkCHPjmLciIkCC0XCPpvZRinJy">
+    <title>RxFlow PHARMACY - الإدارة العامة للمنصة</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS (UI #5 Top-Nav Azure System) -->
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css">
+    <style>
+        :root {
+            --super-admin-primary: #0284c7;
+            --super-admin-glow: rgba(2, 132, 199, 0.12);
+        }
+        html.dark,
+        body.dark {
+            --super-admin-primary: #0ea5e9;
+            --super-admin-glow: rgba(14, 165, 233, 0.16);
+        }
+        body {
+            font-family: Cairo, sans-serif;
+        }
+        .super-admin-title {
+            color: var(--text-main) !important;
+        }
+        .badge-custom.suspended {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid var(--danger-border);
+        }
+        .badge-custom.active-company {
+            background: var(--success-bg);
+            color: var(--success);
+            border: 1px solid var(--success-border);
+        }
+        .btn-super {
+            background: var(--super-admin-primary);
+            border-color: var(--super-admin-primary);
+            color: #ffffff;
+        }
+        .btn-super:hover {
+            background: var(--primary-dark, #0369a1);
+            border-color: var(--primary-dark, #0369a1);
+        }
+        .plan-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.15rem;
+            margin-top: 1rem;
+        }
+        .plan-control-card {
+            background: var(--bg-app);
+            border: 1px solid var(--panel-border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+        .plan-control-card:hover {
+            border-color: var(--super-admin-primary);
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+        }
+        .admin-maintenance-banner {
+            display: none;
+            background: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+            color: var(--danger);
+            padding: 10px 16px;
+            border-radius: 10px;
+            margin-bottom: 1.25rem;
+            font-size: 0.84rem;
+            font-weight: 700;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        /* Responsive Admin Tab Strip when <= 1180px */
+        .admin-mobile-tabs {
+            display: none;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 0.65rem 1rem;
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--panel-border);
+        }
+        .admin-mobile-tabs a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-decoration: none;
+            white-space: nowrap;
+            border: 1px solid var(--panel-border);
+            background: var(--bg-app);
+        }
+        .admin-mobile-tabs a.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+        @media (max-width: 1180px) {
+            .admin-mobile-tabs {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- UI #5 Dark Navy Top-Nav Bar (Admin Console) -->
+        <nav class="rx-topnav" id="adminTopnav">
+            <div class="rx-topnav-inner">
+                <div class="rx-topnav-left">
+                    <a href="#" onclick="showSection('companiesSection', document.querySelector('#adminNavList li:first-child a')); return false;" class="rx-topnav-brand">
+                        <div class="rx-topnav-logo-badge">
+                            <img id="adminSidebarLogo" src="" alt="" style="display: none; width: 100%; height: 100%; border-radius: 9px; object-fit: cover;">
+                            <i id="adminSidebarDefaultIcon" class="fas fa-server"></i>
+                        </div>
+                        <span class="brand-name" id="adminBrandTitle">RxFlow</span>
+                        <span class="rx-topnav-role-badge">ADMIN</span>
+                    </a>
+
+                    <span class="rx-topnav-divider"></span>
+
+                    <ul class="rx-topnav-links" id="adminNavList">
+                        <li class="active">
+                            <a href="#" class="rx-topnav-link" data-section="companiesSection" onclick="showSection('companiesSection', this); return false;">
+                                <i class="fas fa-building"></i>
+                                <span>الصيدليات والاشتراكات</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="rx-topnav-link" data-section="plansSection" onclick="showSection('plansSection', this); return false;">
+                                <i class="fas fa-layer-group"></i>
+                                <span>الباقات والأسعار</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="rx-topnav-link" data-section="paymentsSection" onclick="showSection('paymentsSection', this); return false;">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                                <span>الفواتير والمدفوعات</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="rx-topnav-link" data-section="adminsSection" onclick="showSection('adminsSection', this); return false;">
+                                <i class="fas fa-users-cog"></i>
+                                <span>مدراء المنصة</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="rx-topnav-link" data-section="settingsSection" onclick="showSection('settingsSection', this); return false;">
+                                <i class="fas fa-sliders-h"></i>
+                                <span>إعدادات المنصة</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="rx-topnav-link" data-section="auditSection" onclick="showSection('auditSection', this); return false;">
+                                <i class="fas fa-clipboard-list"></i>
+                                <span>سجل النشاط</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="rx-topnav-right">
+                    <a href="/rxflow-demo/dashboard" class="btn-secondary" style="background: var(--topnav-surface); border-color: #334155; color: #e2e8f0; padding: 6px 11px; font-size: 0.76rem; height: 34px;">
+                        <i class="fas fa-arrow-right" style="color: #38bdf8;"></i>
+                        <span>بوابة الصيدلية</span>
+                    </a>
+
+                    <a href="/rxflow-demo/en/admin" class="rx-topnav-icon-btn" title="Language / اللغة" id="headerLangToggleBtn">
+                        <span class="rx-topnav-lang-tag">EN</span>
+                    </a>
+
+                    <button type="button" class="rx-topnav-icon-btn" onclick="window.toggleTheme()" title="تغيير المظهر" id="themeToggleBtn">
+                        <i class="theme-toggle-icon fas fa-moon"></i>
+                    </button>
+
+                    <div class="rx-user-pill">
+                        <div class="rx-user-avatar">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="rx-user-meta">
+                            <span id="activeUserNameText">admin</span>
+                            <span id="activeUserRoleText">Super Admin</span>
+                        </div>
+                        <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
+                            <input type="hidden" name="_token" value="q0BRMZ0nAWKcmzUkCHPjmLciIkCC0XCPpvZRinJy" autocomplete="off">                            <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem;">
+                                <i class="fas fa-sign-out-alt"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Responsive Scrollable Sub-Tabs for Small Screens -->
+        <div class="admin-mobile-tabs" id="adminMobileTabs">
+            <a href="#" class="active" data-section="companiesSection" onclick="showSection('companiesSection', this); return false;"><i class="fas fa-building"></i> الصيدليات</a>
+            <a href="#" data-section="plansSection" onclick="showSection('plansSection', this); return false;"><i class="fas fa-layer-group"></i> الباقات</a>
+            <a href="#" data-section="paymentsSection" onclick="showSection('paymentsSection', this); return false;"><i class="fas fa-file-invoice-dollar"></i> الفواتير</a>
+            <a href="#" data-section="adminsSection" onclick="showSection('adminsSection', this); return false;"><i class="fas fa-users-cog"></i> المدراء</a>
+            <a href="#" data-section="settingsSection" onclick="showSection('settingsSection', this); return false;"><i class="fas fa-sliders-h"></i> الإعدادات</a>
+            <a href="#" data-section="auditSection" onclick="showSection('auditSection', this); return false;"><i class="fas fa-clipboard-list"></i> السجل</a>
+        </div>
+
+        <!-- Full-Width Workspace -->
+        <main class="main-content">
+            <!-- Page Title & Top Action Bar (UI #5 Header Row) -->
+            <header class="top-header">
+                <div class="page-title">
+                    <h1 class="super-admin-title" id="adminPageTitle">إدارة الصيدليات والاشتراكات</h1>
+                    <p id="adminPlatformSubtitle">لوحة التحكم السحابية الموحدة لإدارة كافة فروع وتراخيص المنصة</p>
+                </div>
+                <div class="header-actions">
+                    <button type="button" class="btn-secondary" onclick="exportPlatformBackup()">
+                        <i class="fas fa-download"></i>
+                        <span>تصدير نسخة احتياطية</span>
+                    </button>
+                    <button type="button" class="btn-primary btn-super" onclick="showAddCompanyModal()">
+                        <i class="fas fa-plus"></i>
+                        <span>تسجيل صيدلية جديدة</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Active Maintenance Alert Banner -->
+            <div id="adminMaintenanceBanner" class="admin-maintenance-banner">
+                <span><i class="fas fa-exclamation-triangle"></i> <span id="adminMaintenanceBannerText">وضع الصيانة العام مفعل حالياً على المنصة!</span></span>
+                <button type="button" class="btn-primary" style="background: var(--danger); border-color: var(--danger); padding: 5px 12px; font-size: 0.75rem;" onclick="disableMaintenanceQuick()">
+                    إيقاف وضع الصيانة
+                </button>
+            </div>
+
+            <!-- METRICS WIDGETS GRID (UI #5 4-Column Row) -->
+            <div class="responsive-grid-4" style="margin-bottom: 1.25rem;">
+                <div class="widget-card">
+                    <div class="widget-header">
+                        <span class="widget-title">إجمالي الصيدليات المشتركة</span>
+                        <i class="fas fa-building" style="font-size: 1.05rem; color: var(--primary);"></i>
+                    </div>
+                    <div class="widget-value" id="statTotalCompanies">0</div>
+                    <div class="widget-trend positive" id="statCompaniesBreakdown"><i class="fas fa-layer-group"></i> ...</div>
+                </div>
+                <div class="widget-card">
+                    <div class="widget-header">
+                        <span class="widget-title">الصيدليات النشطة</span>
+                        <i class="fas fa-check-circle" style="font-size: 1.05rem; color: var(--success);"></i>
+                    </div>
+                    <div class="widget-value" id="statActiveCompanies">0</div>
+                    <div class="widget-trend positive">يعملون بشكل طبيعي</div>
+                </div>
+                <div class="widget-card">
+                    <div class="widget-header">
+                        <span class="widget-title">الحسابات المعطلة / المنتهية</span>
+                        <i class="fas fa-ban" style="font-size: 1.05rem; color: var(--danger);"></i>
+                    </div>
+                    <div class="widget-value" id="statSuspendedCompanies">0</div>
+                    <div class="widget-trend negative">موقوف أو منتهي الاشتراك</div>
+                </div>
+                <div class="widget-card">
+                    <div class="widget-header">
+                        <span class="widget-title">الإيراد الشهري المتوقع (MRR)</span>
+                        <i class="fas fa-wallet" style="font-size: 1.05rem; color: var(--warning);"></i>
+                    </div>
+                    <div class="widget-value" id="statTotalRevenue">0.00 ج.م</div>
+                    <div class="widget-trend positive" id="statCollectedTotal">المحصل: 0.00</div>
+                </div>
+            </div>
+
+            <!-- SECTION 1: COMPANIES LIST -->
+            <section class="admin-section" id="companiesSection">
+                <div class="widget-card">
+                    <div class="card-header" style="justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                        <span class="card-title"><i class="fas fa-building" style="color: var(--primary);"></i> إدارة الصيدليات والمؤسسات المشتركة بالمنصة</span>
+                        <button class="btn-primary btn-super" onclick="showAddCompanyModal()"><i class="fas fa-plus"></i> تسجيل صيدلية جديدة</button>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                        <div class="header-search" style="flex: 1; min-width: 240px; max-width: 380px; margin: 0;">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="ابحث باسم الصيدلية، المالك، الرابط أو الهاتف..." id="companySearchInput" onkeyup="renderCompanies()">
+                        </div>
+                        <select id="companyStatusFilter" class="form-control" style="width: auto; min-width: 145px; margin: 0;" onchange="renderCompanies()">
+                            <option value="all">كل الحالات</option>
+                            <option value="Active">نشط ومفعل</option>
+                            <option value="Suspended">معطل / موقوف</option>
+                        </select>
+                        <select id="companyPlanFilter" class="form-control" style="width: auto; min-width: 155px; margin: 0;" onchange="renderCompanies()">
+                            <option value="all">كل الباقات</option>
+                        </select>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>الكود</th>
+                                    <th>الصيدلية والرابط</th>
+                                    <th>المالك والهاتف</th>
+                                    <th>الباقة والحدود</th>
+                                    <th>تاريخ الانتهاء</th>
+                                    <th>الحالة</th>
+                                    <th>التحكم الكامل</th>
+                                </tr>
+                            </thead>
+                            <tbody id="companiesTableBody">
+                                <!-- Injected dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: PLANS & PRICING -->
+            <section class="admin-section" id="plansSection" style="display: none;">
+                <div class="widget-card">
+                    <div class="card-header" style="justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                        <span class="card-title"><i class="fas fa-layer-group" style="color: var(--primary);"></i> إدارة باقات المنصة والأسعار والمزايا</span>
+                        <button class="btn-primary btn-super" onclick="showAddPlanModal()"><i class="fas fa-plus"></i> إضافة باقة جديدة</button>
+                    </div>
+                    <div id="plansCardsContainer" class="plan-cards-grid">
+                        <!-- Injected dynamically by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: BILLING & PAYMENTS -->
+            <section class="admin-section" id="paymentsSection" style="display: none;">
+                <div class="widget-card">
+                    <div class="card-header" style="justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                        <span class="card-title"><i class="fas fa-file-invoice-dollar" style="color: var(--primary);"></i> سجل مدفوعات وفواتير اشتراكات الصيدليات</span>
+                        <button class="btn-primary btn-super" onclick="showRecordPaymentModal()"><i class="fas fa-plus"></i> تسجيل دفعة مالية</button>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <div class="header-search" style="flex: 1; min-width: 220px; max-width: 360px; margin: 0;">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="ابحث برقم الفاتورة أو اسم الصيدلية..." id="paymentSearchInput" onkeyup="renderPayments()">
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>رقم الفاتورة</th>
+                                    <th>الصيدلية</th>
+                                    <th>البيان / الباقة</th>
+                                    <th>المبلغ</th>
+                                    <th>طريقة الدفع</th>
+                                    <th>التاريخ</th>
+                                    <th>إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paymentsTableBody">
+                                <!-- Injected dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: PLATFORM ADMINS -->
+            <section class="admin-section" id="adminsSection" style="display: none;">
+                <div class="widget-card">
+                    <div class="card-header" style="justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                        <span class="card-title"><i class="fas fa-users-cog" style="color: var(--primary);"></i> مدراء المنصة وأصحاب القرار (Super Admins)</span>
+                        <button class="btn-primary btn-super" onclick="showAddAdminModal()"><i class="fas fa-user-plus"></i> إضافة مدير عام جديد</button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>المعرف</th>
+                                    <th>الاسم بالكامل</th>
+                                    <th>اسم المستخدم</th>
+                                    <th>البريد الإلكتروني</th>
+                                    <th>الدور والصلاحيات</th>
+                                    <th>الحالة</th>
+                                    <th>إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminsTableBody">
+                                <!-- Injected dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: SYSTEM SETTINGS -->
+            <section class="admin-section" id="settingsSection" style="display: none;">
+                <div class="widget-card">
+                    <div class="card-header">
+                        <span class="card-title"><i class="fas fa-sliders-h" style="color: var(--primary);"></i> إعدادات وهوية المنصة السحابية الموحدة</span>
+                    </div>
+
+                    <form id="platformSettingsForm" style="display: flex; flex-direction: column; gap: 16px; margin-top: 8px;">
+                        <!-- Branding & Identity -->
+                        <div style="background: var(--bg-app); border: 1px solid var(--panel-border); padding: 1.25rem; border-radius: 10px;">
+                            <h4 style="margin: 0 0 12px 0; font-size: 0.9rem; color: var(--super-admin-primary);">
+                                <i class="fas fa-palette"></i> الهوية والعلامة التجارية للمنصة
+                            </h4>
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label>اسم المنصة (عربي)</label>
+                                    <input type="text" class="form-control" id="platformName" value="RxFlow">
+                                </div>
+                                <div class="form-group">
+                                    <label>اسم المنصة (إنجليزي)</label>
+                                    <input type="text" class="form-control" id="platformNameEn" value="RxFlow Pharmacy Cloud">
+                                </div>
+                            </div>
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label>الوصف الفرعي للمنصة</label>
+                                    <input type="text" class="form-control" id="platformTagline" value="منصة الصيدلية الذكية">
+                                </div>
+                                <div class="form-group">
+                                    <label>نطاق السيرفر الرئيسي (Domain)</label>
+                                    <input type="text" class="form-control" id="platformDomain" value="https://rxflow.com" style="font-family: monospace; direction: ltr;">
+                                </div>
+                            </div>
+                            <div class="form-grid-3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+                                <div class="form-group">
+                                    <label>بريد الدعم الفني</label>
+                                    <input type="email" class="form-control" id="platformSupportEmail" value="support@rxflow.com" style="font-family: monospace;">
+                                </div>
+                                <div class="form-group">
+                                    <label>هاتف / واتساب الدعم</label>
+                                    <input type="text" class="form-control" id="platformSupportPhone" value="+20 100 000 0000" style="font-family: monospace;">
+                                </div>
+                                <div class="form-group">
+                                    <label>العملة الافتراضية</label>
+                                    <select class="form-control" id="platformCurrency">
+                                        <option value="ج.م">ج.م (EGP)</option>
+                                        <option value="ر.س">ر.س (SAR)</option>
+                                        <option value="د.إ">د.إ (AED)</option>
+                                        <option value="$">$ (USD)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-grid-2">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label>نص حقوق التذييل (Footer)</label>
+                                    <input type="text" class="form-control" id="platformFooterText" value="جميع الحقوق محفوظة لمنصة RxFlow">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label>رابط أو رفع لوجو المنصة</label>
+                                    <div style="display: flex; gap: 8px; align-items: center;">
+                                        <input type="file" id="platformLogoFile" class="form-control" accept="image/*" onchange="handlePlatformLogoUpload(this)" style="padding: 6px;">
+                                        <button type="button" class="qty-btn" onclick="clearPlatformLogo()" title="إزالة اللوجو"><i class="fas fa-times"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Subscription & Discounts Rules -->
+                        <div style="background: var(--bg-app); border: 1px solid var(--panel-border); padding: 1.25rem; border-radius: 10px;">
+                            <h4 style="margin: 0 0 12px 0; font-size: 0.9rem; color: var(--super-admin-primary);">
+                                <i class="fas fa-percent"></i> قواعد الاشتراكات وخصومات التجديد
+                            </h4>
+                            <div class="form-grid-4" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label>أيام التجربة المجانية</label>
+                                    <input type="number" min="1" class="form-control" id="defaultTrialDays" value="14">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label>خصم 3 أشهر (%)</label>
+                                    <input type="number" min="0" max="90" class="form-control" id="discount3Months" value="10">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label>خصم 6 أشهر (%)</label>
+                                    <input type="number" min="0" max="90" class="form-control" id="discount6Months" value="15">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label>خصم السنة (%)</label>
+                                    <input type="number" min="0" max="90" class="form-control" id="discount12Months" value="20">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Global Feature Flags -->
+                        <div style="background: var(--bg-app); border: 1px solid var(--panel-border); padding: 1.25rem; border-radius: 10px;">
+                            <h4 style="margin: 0 0 12px 0; font-size: 0.9rem; color: var(--super-admin-primary);">
+                                <i class="fas fa-toggle-on"></i> مفاتيح التحكم العامة في خصائص المنصة
+                            </h4>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; font-size: 0.84rem;">
+                                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600;">
+                                    <input type="checkbox" id="toggleSelfRegistration" checked style="width: 17px; height: 17px; accent-color: var(--super-admin-primary);">
+                                    <span>السماح بتسجيل الصيدليات ذاتياً</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600;">
+                                    <input type="checkbox" id="toggleGlobalAI" checked style="width: 17px; height: 17px; accent-color: var(--super-admin-primary);">
+                                    <span>تفعيل المساعد الذكي AI بالمنصة</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600;">
+                                    <input type="checkbox" id="toggleGlobalDelivery" checked style="width: 17px; height: 17px; accent-color: var(--super-admin-primary);">
+                                    <span>تفعيل نظام التوصيل والدليفري</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600;">
+                                    <input type="checkbox" id="toggleAutoSuspend" checked style="width: 17px; height: 17px; accent-color: var(--super-admin-primary);">
+                                    <span>تعطيل الصيدلية تلقائياً عند انتهاء الاشتراك</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Maintenance & Backups -->
+                        <div style="background: var(--danger-bg); border: 1px solid var(--danger-border); padding: 1.25rem; border-radius: 10px; display: flex; flex-direction: column; gap: 12px;">
+                            <strong style="color: var(--danger); font-size: 0.92rem;"><i class="fas fa-exclamation-triangle"></i> خيارات الأمان والصيانة والنسخ الاحتياطي:</strong>
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 700;">
+                                <input type="checkbox" id="maintenanceModeToggle" style="width: 17px; height: 17px; accent-color: var(--danger);">
+                                تفعيل وضع الصيانة العام (إظهار تنبيه الصيانة للجميع)
+                            </label>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label style="font-size: 0.8rem;">رسالة وضع الصيانة المخصصة</label>
+                                <input type="text" class="form-control" id="maintenanceMessageInput" value="المنصة في وضع الصيانة المجدولة لتحديث الأنظمة، سنعود خلال دقائق.">
+                            </div>
+                            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 4px;">
+                                <button type="button" class="btn-primary" onclick="exportPlatformBackup()" style="padding: 8px 14px; font-size: 0.8rem;">
+                                    <i class="fas fa-download"></i> تصدير نسخة احتياطية (JSON)
+                                </button>
+                                <label class="btn-secondary" style="padding: 8px 14px; font-size: 0.8rem; cursor: pointer; margin: 0;">
+                                    <i class="fas fa-upload"></i> استيراد نسخة احتياطية
+                                    <input type="file" id="importBackupFile" accept=".json,application/json" style="display: none;" onchange="importPlatformBackup(this)">
+                                </label>
+                                <button type="button" class="btn-primary" onclick="resetPlatformData()" style="background: var(--danger); border-color: var(--danger); padding: 8px 14px; font-size: 0.8rem;">
+                                    <i class="fas fa-undo"></i> إعادة ضبط المصنع للوحة الإدارة
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="savePlatformSettings()" class="btn-primary btn-super" style="margin-top: 4px; padding: 11px; font-weight: 700;">
+                            <i class="fas fa-save"></i> حفظ وتطبيق جميع إعدادات المنصة
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- SECTION 6: AUDIT LOG -->
+            <section class="admin-section" id="auditSection" style="display: none;">
+                <div class="widget-card">
+                    <div class="card-header" style="justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                        <span class="card-title"><i class="fas fa-clipboard-list" style="color: var(--primary);"></i> سجل عمليات وإجراءات إدارة المنصة</span>
+                        <button class="qty-btn" style="width: auto; padding: 6px 12px; color: var(--danger); font-size: 0.78rem;" onclick="clearAuditLogs()">
+                            <i class="fas fa-trash-alt"></i> تفريغ السجل
+                        </button>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <div class="header-search" style="flex: 1; max-width: 380px; margin: 0;">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="ابحث في سجل الأحداث..." id="auditSearchInput" onkeyup="renderAuditLogs()">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>التوقيت</th>
+                                    <th>العملية</th>
+                                    <th>التفاصيل</th>
+                                    <th>المسؤول</th>
+                                </tr>
+                            </thead>
+                            <tbody id="auditTableBody">
+                                <!-- Injected dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ================== MODALS ================== -->
+    <div class="modal" id="addCompanyModal">
+    <div class="modal-content" style="max-width: 560px; max-height: 90vh; overflow-y: auto;">
+        <button class="modal-close" onclick="closeModal('addCompanyModal')"><i class="fas fa-times"></i></button>
+        <h3 id="companyModalTitle" style="margin-bottom: 1.25rem; color: var(--super-admin-primary);">
+            <i class="fas fa-building"></i>
+            تسجيل صيدلية/شركة جديدة في المنصة
+        </h3>
+        <form id="addCompanyForm">
+            <input type="hidden" id="editCompanyId" value="">
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="compName">اسم الصيدلية / المؤسسة</label>
+                    <input type="text" id="compName" class="form-control" placeholder="مثال: مجموعة صيدليات الشفاء" required>
+                </div>
+                <div class="form-group">
+                    <label for="compSlug">الرابط المختصر (Slug)</label>
+                    <input type="text" id="compSlug" class="form-control" placeholder="alshifa" pattern="[a-zA-Z0-9\-]+" style="font-family: monospace; direction: ltr;" required>
+                </div>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="compOwner">اسم المالك الرئيسي</label>
+                    <input type="text" id="compOwner" class="form-control" placeholder="مثال: د. أحمد عمر" required>
+                </div>
+                <div class="form-group">
+                    <label for="compPhone">رقم هاتف المالك</label>
+                    <input type="text" id="compPhone" class="form-control" placeholder="01012345678" required>
+                </div>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="compEmail">البريد الإلكتروني</label>
+                    <input type="email" id="compEmail" class="form-control" placeholder="owner@pharmacy.com" style="font-family: monospace;">
+                </div>
+                <div class="form-group">
+                    <label for="compAddress">المدينة / العنوان</label>
+                    <input type="text" id="compAddress" class="form-control" placeholder="القاهرة - مدينة نصر">
+                </div>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="compPlan">الباقة (خطة الاشتراك)</label>
+                    <select id="compPlan" class="form-control" onchange="onCompanyPlanChange()">
+                        
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="compExpiry">تاريخ انتهاء الاشتراك</label>
+                    <input type="date" id="compExpiry" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="compMaxBranches">الحد الأقصى للفروع</label>
+                    <input type="number" id="compMaxBranches" class="form-control" min="1" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="compMaxUsers">الحد الأقصى للمستخدمين</label>
+                    <input type="number" id="compMaxUsers" class="form-control" min="1" value="5" required>
+                </div>
+            </div>
+
+            <div style="background: var(--bg-app); border: 1px dashed var(--panel-border); padding: 12px; border-radius: 10px; margin-bottom: 1rem;">
+                <strong style="font-size: 0.8rem; color: var(--super-admin-primary); display: block; margin-bottom: 8px;">
+                    <i class="fas fa-user-shield"></i> بيانات حساب مدير الصيدلية الأول
+                </strong>
+                <div class="form-grid-2">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="compAdminUser" style="font-size: 0.75rem;">اسم المستخدم للدخول</label>
+                        <input type="text" id="compAdminUser" class="form-control" placeholder="admin_alshifa" style="font-family: monospace;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="compAdminPass" style="font-size: 0.75rem;">كلمة المرور</label>
+                        <input type="password" id="compAdminPass" class="form-control" placeholder="••••••••">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="compNotes">ملاحظات إدارية</label>
+                <textarea id="compNotes" class="form-control" rows="2" placeholder="أي ملاحظات حول التعاقد أو التخصيص..."></textarea>
+            </div>
+
+            <button type="submit" id="compSubmitBtn" class="btn-primary btn-super" style="width: 100%; margin-top: 6px;">
+                إصدار التراخيص وتفعيل الحساب
+            </button>
+        </form>
+    </div>
+</div>
+    <div class="modal" id="companyDetailsModal">
+    <div class="modal-content" style="max-width: 540px; max-height: 90vh; overflow-y: auto;">
+        <button class="modal-close" onclick="closeModal('companyDetailsModal')"><i class="fas fa-times"></i></button>
+        <h3 style="margin-bottom: 1rem; color: var(--super-admin-primary);">
+            <i class="fas fa-building"></i> تفاصيل اشتراك الصيدلية
+        </h3>
+        <div id="companyDetailsBody" style="display: flex; flex-direction: column; gap: 12px; font-size: 0.85rem;">
+            
+        </div>
+        <button type="button" class="btn-primary btn-super" style="width: 100%; margin-top: 1.25rem;" onclick="closeModal('companyDetailsModal')">
+            إغلاق
+        </button>
+    </div>
+</div>
+    <div class="modal" id="extendSubModal">
+    <div class="modal-content" style="max-width: 440px;">
+        <button class="modal-close" onclick="closeModal('extendSubModal')"><i class="fas fa-times"></i></button>
+        <h3 style="margin-bottom: 1.25rem; color: var(--super-admin-primary);">
+            <i class="fas fa-calendar-plus"></i> تمديد وتجديد اشتراك الصيدلية
+        </h3>
+        <form id="extendSubForm">
+            <input type="hidden" id="extendCompId">
+            <div class="form-group">
+                <label>الصيدلية / الشركة المحددة:</label>
+                <strong style="font-size: 1.05rem; display: block; margin-top: 4px; color: var(--text-main);" id="extendCompName">...</strong>
+                <span style="font-size: 0.78rem; color: var(--text-muted);" id="extendCompPlanInfo">...</span>
+            </div>
+
+            <div class="form-group">
+                <label for="extendDuration">مدة التمديد المطلوبة</label>
+                <select id="extendDuration" class="form-control" onchange="calculateRenewalPrice()">
+                    <option value="1">شهر واحد (1 Month)</option>
+                    <option value="3">3 أشهر (3 Months)</option>
+                    <option value="6">6 أشهر (6 Months)</option>
+                    <option value="12" selected>سنة كاملة (1 Year)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="extendPaymentMethod">طريقة التحصيل / الدفع</label>
+                <select id="extendPaymentMethod" class="form-control">
+                    <option value="bank_transfer">تحويل بنكي (Bank Transfer)</option>
+                    <option value="cash">نقدي (Cash)</option>
+                    <option value="vodafone_cash">محفظة إلكترونية / فودافون كاش</option>
+                    <option value="card">بطاقة ائتمانية (Card)</option>
+                </select>
+            </div>
+
+            <div style="background: var(--bg-app); border: 1px dashed var(--panel-border); padding: 12px; border-radius: 8px; margin-bottom: 1rem;">
+                <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">تكلفة التجديد المترتبة (بعد الخصم):</span>
+                <strong style="font-size: 1.4rem; color: var(--success);" id="renewalCost">0.00 ج.م</strong>
+                <span id="renewalDiscountHint" style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-top: 2px;"></span>
+            </div>
+
+            <button type="submit" class="btn-primary btn-super" style="width: 100%;">
+                تأكيد استلام الدفعة وتمديد الترخيص
+            </button>
+        </form>
+    </div>
+</div>
+    <div class="modal" id="planModal">
+    <div class="modal-content" style="max-width: 500px; max-height: 90vh; overflow-y: auto;">
+        <button class="modal-close" onclick="closeModal('planModal')"><i class="fas fa-times"></i></button>
+        <h3 id="planModalTitle" style="margin-bottom: 1.25rem; color: var(--super-admin-primary);">
+            <i class="fas fa-layer-group"></i> إضافة / تعديل باقة اشتراك
+        </h3>
+        <form id="planForm">
+            <input type="hidden" id="editPlanId" value="">
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="planNameAr">اسم الباقة (عربي)</label>
+                    <input type="text" id="planNameAr" class="form-control" placeholder="الباقة القياسية" required>
+                </div>
+                <div class="form-group">
+                    <label for="planNameEn">اسم الباقة (إنجليزي)</label>
+                    <input type="text" id="planNameEn" class="form-control" placeholder="Standard Pro" required>
+                </div>
+            </div>
+
+            <div class="form-grid-3" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;">
+                <div class="form-group">
+                    <label for="planPrice">السعر الشهري</label>
+                    <input type="number" step="0.01" min="0" id="planPrice" class="form-control" value="1000" required>
+                </div>
+                <div class="form-group">
+                    <label for="planMaxBranches">أقصى فروع</label>
+                    <input type="number" min="1" id="planMaxBranches" class="form-control" value="3" required>
+                </div>
+                <div class="form-group">
+                    <label for="planMaxUsers">أقصى موظفين</label>
+                    <input type="number" min="1" id="planMaxUsers" class="form-control" value="15" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="planDesc">وصف الباقة</label>
+                <input type="text" id="planDesc" class="form-control" placeholder="الحل المتكامل لإدارة الصيدلية...">
+            </div>
+
+            <div style="background: var(--bg-app); border: 1px solid var(--panel-border); padding: 12px; border-radius: 10px; margin-bottom: 1rem;">
+                <strong style="font-size: 0.8rem; color: var(--text-main); display: block; margin-bottom: 8px;">
+                    <i class="fas fa-sliders-h" style="color: var(--super-admin-primary);"></i>
+                    المميزات المتاحة في هذه الباقة:
+                </strong>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.8rem;">
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" id="planFeatAi" checked style="accent-color: var(--super-admin-primary);">
+                        <span>المساعد الذكي AI</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" id="planFeatDelivery" checked style="accent-color: var(--super-admin-primary);">
+                        <span>إدارة الدليفري</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" id="planFeatReports" checked style="accent-color: var(--super-admin-primary);">
+                        <span>التقارير المتقدمة</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" id="planFeatCustomDomain" style="accent-color: var(--super-admin-primary);">
+                        <span>دومين مخصص</span>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" id="planSubmitBtn" class="btn-primary btn-super" style="width: 100%;">
+                حفظ الباقة
+            </button>
+        </form>
+    </div>
+</div>
+    <div class="modal" id="paymentModal">
+    <div class="modal-content" style="max-width: 450px;">
+        <button class="modal-close" onclick="closeModal('paymentModal')"><i class="fas fa-times"></i></button>
+        <h3 style="margin-bottom: 1.25rem; color: var(--super-admin-primary);">
+            <i class="fas fa-file-invoice-dollar"></i> تسجيل دفعة اشتراك جديدة
+        </h3>
+        <form id="paymentForm">
+            <div class="form-group">
+                <label for="payCompanyId">الصيدلية / العميل</label>
+                <select id="payCompanyId" class="form-control" required></select>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="payAmount">المبلغ المدفوع</label>
+                    <input type="number" step="0.01" min="1" id="payAmount" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="payMethod">طريقة الدفع</label>
+                    <select id="payMethod" class="form-control">
+                        <option value="bank_transfer">تحويل بنكي</option>
+                        <option value="cash">نقدي</option>
+                        <option value="vodafone_cash">فودافون كاش</option>
+                        <option value="card">بطاقة بنكية</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="payNotes">البيان / رقم المرجع</label>
+                <input type="text" id="payNotes" class="form-control" placeholder="رسوم اشتراك أو دعم فني..." required>
+            </div>
+
+            <button type="submit" class="btn-primary btn-super" style="width: 100%;">
+                حفظ وإصدار إيصال الدفع
+            </button>
+        </form>
+    </div>
+</div>
+    <div class="modal" id="addAdminModal">
+    <div class="modal-content" style="max-width: 500px; max-height: 90vh; overflow-y: auto;">
+        <button class="modal-close" onclick="closeModal('addAdminModal')"><i class="fas fa-times"></i></button>
+        <h3 id="adminModalTitle" style="margin-bottom: 1.25rem; color: var(--super-admin-primary);">
+            <i class="fas fa-user-plus"></i> تسجيل مدير عام للمنصة
+        </h3>
+        <form id="addAdminForm">
+            <input type="hidden" id="editAdminId" value="">
+
+            <div class="form-group">
+                <label for="admName">الاسم بالكامل</label>
+                <input type="text" id="admName" class="form-control" placeholder="مثال: د. أحمد كمال" required>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="admUsername">اسم المستخدم</label>
+                    <input type="text" id="admUsername" class="form-control" placeholder="ahmed_kamal" required style="font-family: monospace;">
+                </div>
+                <div class="form-group">
+                    <label for="admEmail">البريد الإلكتروني</label>
+                    <input type="email" id="admEmail" class="form-control" placeholder="example@rxflow.com" required style="font-family: monospace;">
+                </div>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="admRole">الدور الوظيفي</label>
+                    <select id="admRole" class="form-control">
+                        <option value="Super Admin">مدير عام كامل (Super Admin)</option>
+                        <option value="Subscriptions Manager">مدير الاشتراكات والصيدليات</option>
+                        <option value="Financial Auditor">مراقب مالي والفواتير</option>
+                        <option value="Technical Support">دعم فني للمنصة</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="admPassword">كلمة المرور</label>
+                    <input type="password" id="admPassword" class="form-control" placeholder="••••••••">
+                </div>
+            </div>
+
+            <div style="background: var(--bg-app); border: 1px solid var(--panel-border); padding: 12px; border-radius: 10px; margin-bottom: 1rem;">
+                <strong style="font-size: 0.8rem; color: var(--text-main); display: block; margin-bottom: 8px;">
+                    <i class="fas fa-key" style="color: var(--super-admin-primary);"></i>
+                    صلاحيات الوصول داخل لوحة الإدارة:
+                </strong>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.8rem;">
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" class="adm-perm-check" value="companies" checked style="accent-color: var(--super-admin-primary);">
+                        <span>إدارة الصيدليات</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" class="adm-perm-check" value="plans" checked style="accent-color: var(--super-admin-primary);">
+                        <span>إدارة الباقات</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" class="adm-perm-check" value="payments" checked style="accent-color: var(--super-admin-primary);">
+                        <span>المالية والفواتير</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" class="adm-perm-check" value="admins" checked style="accent-color: var(--super-admin-primary);">
+                        <span>مدراء المنصة</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" class="adm-perm-check" value="settings" checked style="accent-color: var(--super-admin-primary);">
+                        <span>إعدادات المنصة</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" class="adm-perm-check" value="audit" checked style="accent-color: var(--super-admin-primary);">
+                        <span>سجل النشاط والنسخ</span>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" id="adminSubmitBtn" class="btn-primary btn-super" style="width: 100%; margin-top: 6px;">
+                إضافة وحفظ صلاحيات المدير
+            </button>
+        </form>
+    </div>
+</div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Shared Common Scripts -->
+    <script src="/rxflow-demo/js/common.js"></script>
+    <!-- Super Admin Specific Logic -->
+    <script src="/rxflow-demo/admin-assets/dashboard.js"></script>
+</body>
+</html>

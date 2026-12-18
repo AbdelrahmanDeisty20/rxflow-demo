@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <link rel="icon" href="/rxflow-demo/favicon.svg" type="image/svg+xml">
+    <script src="/rxflow-demo/js/demo-runtime.js"></script>
+    <script>
+        if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="aZVagACYIogyeM6WhM5OtQ0Gpublvl7sxWrkfwK5">
+    <title>RxFlow PHARMACY - Platform Administration</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS (UI #5 Top-Nav Azure System) -->
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css">
+    <style>
+        :root {
+            --super-admin-primary: #0284c7;
+            --super-admin-glow: rgba(2, 132, 199, 0.12);
+        }
+        html.dark,
+        body.dark {
+            --super-admin-primary: #0ea5e9;
+            --super-admin-glow: rgba(14, 165, 233, 0.16);
+        }
+        body {
+            font-family: Outfit, sans-serif;
+        }
+        .super-admin-title {
+            color: var(--text-main) !important;
+        }
+        .badge-custom.suspended {
+            background: var(--danger-bg);
+            color: var(--danger);
+            border: 1px solid var(--danger-border);
+        }
+        .badge-custom.active-company {
+            background: var(--success-bg);
+            color: var(--success);
+            border: 1px solid var(--success-border);
+        }
+        .btn-super {
+            background: var(--super-admin-primary);
+            border-color: var(--super-admin-primary);
+            color: #ffffff;
+        }
+        .btn-super:hover {
+            background: var(--primary-dark, #0369a1);
+            border-color: var(--primary-dark, #0369a1);
+        }
+        .plan-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.15rem;
+            margin-top: 1rem;
+        }
+        .plan-control-card {
+            background: var(--bg-app);
+            border: 1px solid var(--panel-border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+        .plan-control-card:hover {
+            border-color: var(--super-admin-primary);
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
+        }
+        .admin-maintenance-banner {
+            display: none;
+            background: var(--danger-bg);
+            border: 1px solid var(--danger-border);
+            color: var(--danger);
+            padding: 10px 16px;
+            border-radius: 10px;
+            margin-bottom: 1.25rem;
+            font-size: 0.84rem;
+            font-weight: 700;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        /* Responsive Admin Tab Strip when <= 1180px */
+        .admin-mobile-tabs {
+            display: none;
+            gap: 6px;
+            overflow-x: auto;
+            padding: 0.65rem 1rem;
+            background: var(--bg-panel);
+            border-bottom: 1px solid var(--panel-border);
+        }
+        .admin-mobile-tabs a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-decoration: none;
+            white-space: nowrap;
+            border: 1px solid var(--panel-border);
+            background: var(--bg-app);
+        }
+        .admin-mobile-tabs a.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+        @media (max-width: 1180px) {
+            .admin-mobile-tabs {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- UI #5 Dark Navy Top-Nav Bar (Admin Console) -->
+        <nav class="rx-topnav" id="adminTopnav">
+            <div class="rx-topnav-inner">
+                <div class="rx-topnav-left">
+                    <a href="#" onclick="showSection('companiesSection', document.querySelector('#adminNavList li:first-child a')); return false;" class="rx-topnav-brand">
+                        <div class="rx-topnav-logo-badge">
+                            <img id="adminSidebarLogo" src="" alt="" style="display: none; width: 100%; height: 100%; border-radius: 9px; object-fit: cover;">
+                            <i id="adminSidebarDefaultIcon" class="fas fa-server"></i>
+                        </div>
+                        <span class="brand-name" id="adminBrandTitle">RxFlow</span>
+                        <span class="rx-topnav-role-badge">ADMIN</span>
+                    </a>
+
+                    <span class="rx-topnav-divider"></span>
+
+                    <ul class="rx-topnav-links" id="adminNavList">
+                        <li class="active">
+                            <a href="#" class="rx-topnav-link" data-section="companiesSection" onclick="showSection('companiesSection', this); return false;">
+                                <i class="fas fa-building"></i>
+                                <span>Pharmacies</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="rx-topnav-link" data-section="plansSection" onclick="showSection('plansSection', this); return false;">
+                                <i class="fas fa-layer-group"></i>
+                                <span>Plans</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="rx-topnav-link" data-section="paymentsSection" onclick="showSection('paymentsSection', this); return false;">
+                                <i class="fas fa-file-invoice-dollar"></i>
+                                <span>Billing</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="rx-topnav-link" data-section="adminsSection" onclick="showSection('adminsSection', this); return false;">
+                                <i class="fas fa-users-cog"></i>
+                                <span>Admins</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="rx-topnav-link" data-section="settingsSection" onclick="showSection('settingsSection', this); return false;">
+                                <i class="fas fa-sliders-h"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="rx-topnav-link" data-section="auditSection" onclick="showSection('auditSection', this); return false;">
+                                <i class="fas fa-clipboard-list"></i>
+                                <span>Audit</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="rx-topnav-right">
+                    <a href="/rxflow-demo/en/dashboard" class="btn-secondary" style="background: var(--topnav-surface); border-color: #334155; color: #e2e8f0; padding: 6px 11px; font-size: 0.76rem; height: 34px;">
+                        <i class="fas fa-arrow-left" style="color: #38bdf8;"></i>
+                        <span>Pharmacy Portal</span>
+                    </a>
+
+                    <a href="/rxflow-demo/admin" class="rx-topnav-icon-btn" title="Language / اللغة" id="headerLangToggleBtn">
+                        <span class="rx-topnav-lang-tag">AR</span>
+                    </a>
+
+                    <button type="button" class="rx-topnav-icon-btn" onclick="window.toggleTheme()" title="Toggle Theme" id="themeToggleBtn">
+                        <i class="theme-toggle-icon fas fa-moon"></i>
+                    </button>
+
+                    <div class="rx-user-pill">
+                        <div class="rx-user-avatar">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="rx-user-meta">
+                            <span id="activeUserNameText">admin</span>
+                            <span id="activeUserRoleText">Super Admin</span>
+                        </div>
+                        <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
+                            <input type="hidden" name="_token" value="aZVagACYIogyeM6WhM5OtQ0Gpublvl7sxWrkfwK5" autocomplete="off">                            <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem;">
+                                <i class="fas fa-sign-out-alt"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Responsive Scrollable Sub-Tabs for Small Screens -->
+        <div class="admin-mobile-tabs" id="adminMobileTabs">
+            <a href="#" class="active" data-section="companiesSection" onclick="showSection('companiesSection', this); return false;"><i class="fas fa-building"></i> Pharmacies</a>
+            <a href="#" data-section="plansSection" onclick="showSection('plansSection', this); return false;"><i class="fas fa-layer-group"></i> Plans</a>
+            <a href="#" data-section="paymentsSection" onclick="showSection('paymentsSection', this); return false;"><i class="fas fa-file-invoice-dollar"></i> Billing</a>
+            <a href="#" data-section="adminsSection" onclick="showSection('adminsSection', this); return false;"><i class="fas fa-users-cog"></i> Admins</a>
+            <a href="#" data-section="settingsSection" onclick="showSection('settingsSection', this); return false;"><i class="fas fa-sliders-h"></i> Settings</a>
+            <a href="#" data-section="auditSection" onclick="showSection('auditSection', this); return false;"><i class="fas fa-clipboard-list"></i> Audit</a>
+        </div>
+
+        <!-- Full-Width Workspace -->
+        <main class="main-content">
+            <!-- Page Title & Top Action Bar (UI #5 Header Row) -->
+            <header class="top-header">
+                <div class="page-title">
+                    <h1 class="super-admin-title" id="adminPageTitle">Pharmacies &amp; Licenses</h1>
+                    <p id="adminPlatformSubtitle">Manage licensed locations, subscription tiers, and platform controls</p>
+                </div>
+                <div class="header-actions">
+                    <button type="button" class="btn-secondary" onclick="exportPlatformBackup()">
+                        <i class="fas fa-download"></i>
+                        <span>Export Backup</span>
+                    </button>
+                    <button type="button" class="btn-primary btn-super" onclick="showAddCompanyModal()">
+                        <i class="fas fa-plus"></i>
+                        <span>Add Pharmacy</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Active Maintenance Alert Banner -->
+            <div id="adminMaintenanceBanner" class="admin-maintenance-banner">
+                <span><i class="fas fa-exclamation-triangle"></i> <span id="adminMaintenanceBannerText">Global Maintenance Mode is currently active!</span></span>
+                <button type="button" class="btn-primary" style="background: var(--danger); border-color: var(--danger); padding: 5px 12px; font-size: 0.75rem;" onclick="disableMaintenanceQuick()">
+                    Disable Maintenance
+                </button>
+            </div>
+
+            <!-- METRICS WIDGETS GRID (UI #5 4-Column Row) -->
+            <div class="responsive-grid-4" style="margin-bottom: 1.25rem;">
+                <div class="widget-card">
+                    <div class="widget-header">
+                        <span class="widget-title">Total Pharmacies</span>
+                        <i class="fas fa-building" style="font-size: 1.05rem; color: var(--primary);"></i>
+                    </div>
+                    <div class="widget-value" id="statTotalCompanies">0</div>
+                    <div class="widget-trend positive" id="statCompaniesBreakdown"><i class="fas fa-layer-group"></i> ...</div>
+                </div>
+                <div class="widget-card">
+                    <div class="widget-header">
+                        <span class="widget-title">Active Licenses</span>
+                        <i class="fas fa-check-circle" style="font-size: 1.05rem; color: var(--success);"></i>
+                    </div>
+                    <div class="widget-value" id="statActiveCompanies">0</div>
+                    <div class="widget-trend positive">Running normally</div>
+                </div>
+                <div class="widget-card">
+                    <div class="widget-header">
+                        <span class="widget-title">Suspended Accounts</span>
+                        <i class="fas fa-ban" style="font-size: 1.05rem; color: var(--danger);"></i>
+                    </div>
+                    <div class="widget-value" id="statSuspendedCompanies">0</div>
+                    <div class="widget-trend negative">Requires renewal</div>
+                </div>
+                <div class="widget-card">
+                    <div class="widget-header">
+                        <span class="widget-title">Monthly Revenue (MRR)</span>
+                        <i class="fas fa-wallet" style="font-size: 1.05rem; color: var(--warning);"></i>
+                    </div>
+                    <div class="widget-value" id="statTotalRevenue">0.00 ج.م</div>
+                    <div class="widget-trend positive" id="statCollectedTotal">Collected: 0.00</div>
+                </div>
+            </div>
+
+            <!-- SECTION 1: COMPANIES LIST -->
+            <section class="admin-section" id="companiesSection">
+                <div class="widget-card">
+                    <div class="card-header" style="justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                        <span class="card-title"><i class="fas fa-building" style="color: var(--primary);"></i> Pharmacies &amp; Licenses Directory</span>
+                        <button class="btn-primary btn-super" onclick="showAddCompanyModal()"><i class="fas fa-plus"></i> Register New Pharmacy</button>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                        <div class="header-search" style="flex: 1; min-width: 240px; max-width: 380px; margin: 0;">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search pharmacies, owners, slug or phone..." id="companySearchInput" onkeyup="renderCompanies()">
+                        </div>
+                        <select id="companyStatusFilter" class="form-control" style="width: auto; min-width: 145px; margin: 0;" onchange="renderCompanies()">
+                            <option value="all">Status: All</option>
+                            <option value="Active">Active</option>
+                            <option value="Suspended">Suspended</option>
+                        </select>
+                        <select id="companyPlanFilter" class="form-control" style="width: auto; min-width: 155px; margin: 0;" onchange="renderCompanies()">
+                            <option value="all">Plan: All</option>
+                        </select>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Pharmacy &amp; Link</th>
+                                    <th>Owner &amp; Phone</th>
+                                    <th>Plan Tier</th>
+                                    <th>Renewal Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="companiesTableBody">
+                                <!-- Injected dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: PLANS & PRICING -->
+            <section class="admin-section" id="plansSection" style="display: none;">
+                <div class="widget-card">
+                    <div class="card-header" style="justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                        <span class="card-title"><i class="fas fa-layer-group" style="color: var(--primary);"></i> Plans &amp; Pricing Distribution</span>
+                        <button class="btn-primary btn-super" onclick="showAddPlanModal()"><i class="fas fa-plus"></i> Add New Plan</button>
+                    </div>
+                    <div id="plansCardsContainer" class="plan-cards-grid">
+                        <!-- Injected dynamically by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: BILLING & PAYMENTS -->
+            <section class="admin-section" id="paymentsSection" style="display: none;">
+                <div class="widget-card">
+                    <div class="card-header" style="justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                        <span class="card-title"><i class="fas fa-file-invoice-dollar" style="color: var(--primary);"></i> Subscription Payments &amp; Invoices</span>
+                        <button class="btn-primary btn-super" onclick="showRecordPaymentModal()"><i class="fas fa-plus"></i> Record Payment</button>
+                    </div>
+
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <div class="header-search" style="flex: 1; min-width: 220px; max-width: 360px; margin: 0;">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search by invoice ID or pharmacy..." id="paymentSearchInput" onkeyup="renderPayments()">
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>Invoice #</th>
+                                    <th>Pharmacy</th>
+                                    <th>Description / Plan</th>
+                                    <th>Amount</th>
+                                    <th>Method</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paymentsTableBody">
+                                <!-- Injected dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: PLATFORM ADMINS -->
+            <section class="admin-section" id="adminsSection" style="display: none;">
+                <div class="widget-card">
+                    <div class="card-header" style="justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                        <span class="card-title"><i class="fas fa-users-cog" style="color: var(--primary);"></i> Platform Administrators</span>
+                        <button class="btn-primary btn-super" onclick="showAddAdminModal()"><i class="fas fa-user-plus"></i> Add New Platform Admin</button>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Full Name</th>
+                                    <th>Username</th>
+                                    <th>Email Address</th>
+                                    <th>Role &amp; Permissions</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminsTableBody">
+                                <!-- Injected dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: SYSTEM SETTINGS -->
+            <section class="admin-section" id="settingsSection" style="display: none;">
+                <div class="widget-card">
+                    <div class="card-header">
+                        <span class="card-title"><i class="fas fa-sliders-h" style="color: var(--primary);"></i> Unified Platform Identity &amp; Controls</span>
+                    </div>
+
+                    <form id="platformSettingsForm" style="display: flex; flex-direction: column; gap: 16px; margin-top: 8px;">
+                        <!-- Branding & Identity -->
+                        <div style="background: var(--bg-app); border: 1px solid var(--panel-border); padding: 1.25rem; border-radius: 10px;">
+                            <h4 style="margin: 0 0 12px 0; font-size: 0.9rem; color: var(--super-admin-primary);">
+                                <i class="fas fa-palette"></i> Platform Identity &amp; Branding
+                            </h4>
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label>Platform Name (AR)</label>
+                                    <input type="text" class="form-control" id="platformName" value="RxFlow">
+                                </div>
+                                <div class="form-group">
+                                    <label>Platform Name (EN)</label>
+                                    <input type="text" class="form-control" id="platformNameEn" value="RxFlow Pharmacy Cloud">
+                                </div>
+                            </div>
+                            <div class="form-grid-2">
+                                <div class="form-group">
+                                    <label>Platform Tagline</label>
+                                    <input type="text" class="form-control" id="platformTagline" value="منصة الصيدلية الذكية">
+                                </div>
+                                <div class="form-group">
+                                    <label>Main Server Domain</label>
+                                    <input type="text" class="form-control" id="platformDomain" value="https://rxflow.com" style="font-family: monospace; direction: ltr;">
+                                </div>
+                            </div>
+                            <div class="form-grid-3" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px;">
+                                <div class="form-group">
+                                    <label>Support Email</label>
+                                    <input type="email" class="form-control" id="platformSupportEmail" value="support@rxflow.com" style="font-family: monospace;">
+                                </div>
+                                <div class="form-group">
+                                    <label>Support Phone / WhatsApp</label>
+                                    <input type="text" class="form-control" id="platformSupportPhone" value="+20 100 000 0000" style="font-family: monospace;">
+                                </div>
+                                <div class="form-group">
+                                    <label>Default Currency</label>
+                                    <select class="form-control" id="platformCurrency">
+                                        <option value="ج.م">ج.م (EGP)</option>
+                                        <option value="ر.س">ر.س (SAR)</option>
+                                        <option value="د.إ">د.إ (AED)</option>
+                                        <option value="$">$ (USD)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-grid-2">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label>Footer Copyright Text</label>
+                                    <input type="text" class="form-control" id="platformFooterText" value="جميع الحقوق محفوظة لمنصة RxFlow">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label>Platform Logo (Upload / URL)</label>
+                                    <div style="display: flex; gap: 8px; align-items: center;">
+                                        <input type="file" id="platformLogoFile" class="form-control" accept="image/*" onchange="handlePlatformLogoUpload(this)" style="padding: 6px;">
+                                        <button type="button" class="qty-btn" onclick="clearPlatformLogo()" title="Clear Logo"><i class="fas fa-times"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Subscription & Discounts Rules -->
+                        <div style="background: var(--bg-app); border: 1px solid var(--panel-border); padding: 1.25rem; border-radius: 10px;">
+                            <h4 style="margin: 0 0 12px 0; font-size: 0.9rem; color: var(--super-admin-primary);">
+                                <i class="fas fa-percent"></i> Subscription &amp; Renewal Discount Rules
+                            </h4>
+                            <div class="form-grid-4" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label>Default Trial Days</label>
+                                    <input type="number" min="1" class="form-control" id="defaultTrialDays" value="14">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label>3-Month Discount (%)</label>
+                                    <input type="number" min="0" max="90" class="form-control" id="discount3Months" value="10">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label>6-Month Discount (%)</label>
+                                    <input type="number" min="0" max="90" class="form-control" id="discount6Months" value="15">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label>12-Month Discount (%)</label>
+                                    <input type="number" min="0" max="90" class="form-control" id="discount12Months" value="20">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Global Feature Flags -->
+                        <div style="background: var(--bg-app); border: 1px solid var(--panel-border); padding: 1.25rem; border-radius: 10px;">
+                            <h4 style="margin: 0 0 12px 0; font-size: 0.9rem; color: var(--super-admin-primary);">
+                                <i class="fas fa-toggle-on"></i> Global Platform Feature Controls
+                            </h4>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; font-size: 0.84rem;">
+                                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600;">
+                                    <input type="checkbox" id="toggleSelfRegistration" checked style="width: 17px; height: 17px; accent-color: var(--super-admin-primary);">
+                                    <span>Allow Pharmacy Self-Registration</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600;">
+                                    <input type="checkbox" id="toggleGlobalAI" checked style="width: 17px; height: 17px; accent-color: var(--super-admin-primary);">
+                                    <span>Enable Platform AI Copilot</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600;">
+                                    <input type="checkbox" id="toggleGlobalDelivery" checked style="width: 17px; height: 17px; accent-color: var(--super-admin-primary);">
+                                    <span>Enable Delivery Module</span>
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600;">
+                                    <input type="checkbox" id="toggleAutoSuspend" checked style="width: 17px; height: 17px; accent-color: var(--super-admin-primary);">
+                                    <span>Auto-suspend on Expiry</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Maintenance & Backups -->
+                        <div style="background: var(--danger-bg); border: 1px solid var(--danger-border); padding: 1.25rem; border-radius: 10px; display: flex; flex-direction: column; gap: 12px;">
+                            <strong style="color: var(--danger); font-size: 0.92rem;"><i class="fas fa-exclamation-triangle"></i> Security, Maintenance &amp; Backups:</strong>
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 700;">
+                                <input type="checkbox" id="maintenanceModeToggle" style="width: 17px; height: 17px; accent-color: var(--danger);">
+                                Enable global maintenance mode
+                            </label>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label style="font-size: 0.8rem;">Custom Maintenance Message</label>
+                                <input type="text" class="form-control" id="maintenanceMessageInput" value="المنصة في وضع الصيانة المجدولة لتحديث الأنظمة، سنعود خلال دقائق.">
+                            </div>
+                            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 4px;">
+                                <button type="button" class="btn-primary" onclick="exportPlatformBackup()" style="padding: 8px 14px; font-size: 0.8rem;">
+                                    <i class="fas fa-download"></i> Export JSON Backup
+                                </button>
+                                <label class="btn-secondary" style="padding: 8px 14px; font-size: 0.8rem; cursor: pointer; margin: 0;">
+                                    <i class="fas fa-upload"></i> Import Backup
+                                    <input type="file" id="importBackupFile" accept=".json,application/json" style="display: none;" onchange="importPlatformBackup(this)">
+                                </label>
+                                <button type="button" class="btn-primary" onclick="resetPlatformData()" style="background: var(--danger); border-color: var(--danger); padding: 8px 14px; font-size: 0.8rem;">
+                                    <i class="fas fa-undo"></i> Reset Admin Panel Data
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="savePlatformSettings()" class="btn-primary btn-super" style="margin-top: 4px; padding: 11px; font-weight: 700;">
+                            <i class="fas fa-save"></i> Save &amp; Apply All Platform Settings
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- SECTION 6: AUDIT LOG -->
+            <section class="admin-section" id="auditSection" style="display: none;">
+                <div class="widget-card">
+                    <div class="card-header" style="justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+                        <span class="card-title"><i class="fas fa-clipboard-list" style="color: var(--primary);"></i> Platform Audit Log</span>
+                        <button class="qty-btn" style="width: auto; padding: 6px 12px; color: var(--danger); font-size: 0.78rem;" onclick="clearAuditLogs()">
+                            <i class="fas fa-trash-alt"></i> Clear Log
+                        </button>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <div class="header-search" style="flex: 1; max-width: 380px; margin: 0;">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search audit events..." id="auditSearchInput" onkeyup="renderAuditLogs()">
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>Action</th>
+                                    <th>Details</th>
+                                    <th>Actor</th>
+                                </tr>
+                            </thead>
+                            <tbody id="auditTableBody">
+                                <!-- Injected dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ================== MODALS ================== -->
+    <div class="modal" id="addCompanyModal">
+    <div class="modal-content" style="max-width: 560px; max-height: 90vh; overflow-y: auto;">
+        <button class="modal-close" onclick="closeModal('addCompanyModal')"><i class="fas fa-times"></i></button>
+        <h3 id="companyModalTitle" style="margin-bottom: 1.25rem; color: var(--super-admin-primary);">
+            <i class="fas fa-building"></i>
+            Register New Tenancy/Pharmacy
+        </h3>
+        <form id="addCompanyForm">
+            <input type="hidden" id="editCompanyId" value="">
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="compName">Pharmacy/Client Name</label>
+                    <input type="text" id="compName" class="form-control" placeholder="e.g. Al-Shefa Pharmacies Group" required>
+                </div>
+                <div class="form-group">
+                    <label for="compSlug">Pharmacy URL Slug</label>
+                    <input type="text" id="compSlug" class="form-control" placeholder="alshifa" pattern="[a-zA-Z0-9\-]+" style="font-family: monospace; direction: ltr;" required>
+                </div>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="compOwner">Owner/Founder Name</label>
+                    <input type="text" id="compOwner" class="form-control" placeholder="e.g. Dr. Ahmad Omar" required>
+                </div>
+                <div class="form-group">
+                    <label for="compPhone">Owner Phone Number</label>
+                    <input type="text" id="compPhone" class="form-control" placeholder="01012345678" required>
+                </div>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="compEmail">Email Address</label>
+                    <input type="email" id="compEmail" class="form-control" placeholder="owner@pharmacy.com" style="font-family: monospace;">
+                </div>
+                <div class="form-group">
+                    <label for="compAddress">City / Address</label>
+                    <input type="text" id="compAddress" class="form-control" placeholder="Cairo - Nasr City">
+                </div>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="compPlan">Subscription Plan</label>
+                    <select id="compPlan" class="form-control" onchange="onCompanyPlanChange()">
+                        
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="compExpiry">License Expiration Date</label>
+                    <input type="date" id="compExpiry" class="form-control" required>
+                </div>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="compMaxBranches">Max Branches</label>
+                    <input type="number" id="compMaxBranches" class="form-control" min="1" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="compMaxUsers">Max Staff Users</label>
+                    <input type="number" id="compMaxUsers" class="form-control" min="1" value="5" required>
+                </div>
+            </div>
+
+            <div style="background: var(--bg-app); border: 1px dashed var(--panel-border); padding: 12px; border-radius: 10px; margin-bottom: 1rem;">
+                <strong style="font-size: 0.8rem; color: var(--super-admin-primary); display: block; margin-bottom: 8px;">
+                    <i class="fas fa-user-shield"></i> Initial Pharmacy Admin Account
+                </strong>
+                <div class="form-grid-2">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="compAdminUser" style="font-size: 0.75rem;">Admin Username</label>
+                        <input type="text" id="compAdminUser" class="form-control" placeholder="admin_alshifa" style="font-family: monospace;">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="compAdminPass" style="font-size: 0.75rem;">Initial Password</label>
+                        <input type="password" id="compAdminPass" class="form-control" placeholder="••••••••">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="compNotes">Admin Notes</label>
+                <textarea id="compNotes" class="form-control" rows="2" placeholder="Contract or customization notes..."></textarea>
+            </div>
+
+            <button type="submit" id="compSubmitBtn" class="btn-primary btn-super" style="width: 100%; margin-top: 6px;">
+                Issue License &amp; Activate Client
+            </button>
+        </form>
+    </div>
+</div>
+    <div class="modal" id="companyDetailsModal">
+    <div class="modal-content" style="max-width: 540px; max-height: 90vh; overflow-y: auto;">
+        <button class="modal-close" onclick="closeModal('companyDetailsModal')"><i class="fas fa-times"></i></button>
+        <h3 style="margin-bottom: 1rem; color: var(--super-admin-primary);">
+            <i class="fas fa-building"></i> Pharmacy Subscription Details
+        </h3>
+        <div id="companyDetailsBody" style="display: flex; flex-direction: column; gap: 12px; font-size: 0.85rem;">
+            
+        </div>
+        <button type="button" class="btn-primary btn-super" style="width: 100%; margin-top: 1.25rem;" onclick="closeModal('companyDetailsModal')">
+            Close
+        </button>
+    </div>
+</div>
+    <div class="modal" id="extendSubModal">
+    <div class="modal-content" style="max-width: 440px;">
+        <button class="modal-close" onclick="closeModal('extendSubModal')"><i class="fas fa-times"></i></button>
+        <h3 style="margin-bottom: 1.25rem; color: var(--super-admin-primary);">
+            <i class="fas fa-calendar-plus"></i> Renew/Extend License
+        </h3>
+        <form id="extendSubForm">
+            <input type="hidden" id="extendCompId">
+            <div class="form-group">
+                <label>Selected Pharmacy:</label>
+                <strong style="font-size: 1.05rem; display: block; margin-top: 4px; color: var(--text-main);" id="extendCompName">...</strong>
+                <span style="font-size: 0.78rem; color: var(--text-muted);" id="extendCompPlanInfo">...</span>
+            </div>
+
+            <div class="form-group">
+                <label for="extendDuration">Required renewal duration</label>
+                <select id="extendDuration" class="form-control" onchange="calculateRenewalPrice()">
+                    <option value="1">1 Month</option>
+                    <option value="3">3 Months</option>
+                    <option value="6">6 Months</option>
+                    <option value="12" selected>1 Year</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="extendPaymentMethod">Payment Method</label>
+                <select id="extendPaymentMethod" class="form-control">
+                    <option value="bank_transfer">Bank Transfer</option>
+                    <option value="cash">Cash</option>
+                    <option value="vodafone_cash">Mobile Wallet</option>
+                    <option value="card">Credit Card</option>
+                </select>
+            </div>
+
+            <div style="background: var(--bg-app); border: 1px dashed var(--panel-border); padding: 12px; border-radius: 8px; margin-bottom: 1rem;">
+                <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">Calculated renewal cost:</span>
+                <strong style="font-size: 1.4rem; color: var(--success);" id="renewalCost">0.00 ج.م</strong>
+                <span id="renewalDiscountHint" style="font-size: 0.72rem; color: var(--text-muted); display: block; margin-top: 2px;"></span>
+            </div>
+
+            <button type="submit" class="btn-primary btn-super" style="width: 100%;">
+                Confirm payment &amp; extend license
+            </button>
+        </form>
+    </div>
+</div>
+    <div class="modal" id="planModal">
+    <div class="modal-content" style="max-width: 500px; max-height: 90vh; overflow-y: auto;">
+        <button class="modal-close" onclick="closeModal('planModal')"><i class="fas fa-times"></i></button>
+        <h3 id="planModalTitle" style="margin-bottom: 1.25rem; color: var(--super-admin-primary);">
+            <i class="fas fa-layer-group"></i> Add / Edit Subscription Plan
+        </h3>
+        <form id="planForm">
+            <input type="hidden" id="editPlanId" value="">
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="planNameAr">Plan Name (AR)</label>
+                    <input type="text" id="planNameAr" class="form-control" placeholder="الباقة القياسية" required>
+                </div>
+                <div class="form-group">
+                    <label for="planNameEn">Plan Name (EN)</label>
+                    <input type="text" id="planNameEn" class="form-control" placeholder="Standard Pro" required>
+                </div>
+            </div>
+
+            <div class="form-grid-3" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;">
+                <div class="form-group">
+                    <label for="planPrice">Monthly Price</label>
+                    <input type="number" step="0.01" min="0" id="planPrice" class="form-control" value="1000" required>
+                </div>
+                <div class="form-group">
+                    <label for="planMaxBranches">Max Branches</label>
+                    <input type="number" min="1" id="planMaxBranches" class="form-control" value="3" required>
+                </div>
+                <div class="form-group">
+                    <label for="planMaxUsers">Max Users</label>
+                    <input type="number" min="1" id="planMaxUsers" class="form-control" value="15" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="planDesc">Plan Description</label>
+                <input type="text" id="planDesc" class="form-control" placeholder="Comprehensive pharmacy plan...">
+            </div>
+
+            <div style="background: var(--bg-app); border: 1px solid var(--panel-border); padding: 12px; border-radius: 10px; margin-bottom: 1rem;">
+                <strong style="font-size: 0.8rem; color: var(--text-main); display: block; margin-bottom: 8px;">
+                    <i class="fas fa-sliders-h" style="color: var(--super-admin-primary);"></i>
+                    Plan Features:
+                </strong>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.8rem;">
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" id="planFeatAi" checked style="accent-color: var(--super-admin-primary);">
+                        <span>AI Copilot</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" id="planFeatDelivery" checked style="accent-color: var(--super-admin-primary);">
+                        <span>Delivery Module</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" id="planFeatReports" checked style="accent-color: var(--super-admin-primary);">
+                        <span>Advanced Reports</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" id="planFeatCustomDomain" style="accent-color: var(--super-admin-primary);">
+                        <span>Custom Domain</span>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" id="planSubmitBtn" class="btn-primary btn-super" style="width: 100%;">
+                Save Plan
+            </button>
+        </form>
+    </div>
+</div>
+    <div class="modal" id="paymentModal">
+    <div class="modal-content" style="max-width: 450px;">
+        <button class="modal-close" onclick="closeModal('paymentModal')"><i class="fas fa-times"></i></button>
+        <h3 style="margin-bottom: 1.25rem; color: var(--super-admin-primary);">
+            <i class="fas fa-file-invoice-dollar"></i> Record Subscription Payment
+        </h3>
+        <form id="paymentForm">
+            <div class="form-group">
+                <label for="payCompanyId">Pharmacy / Client</label>
+                <select id="payCompanyId" class="form-control" required></select>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="payAmount">Amount Paid</label>
+                    <input type="number" step="0.01" min="1" id="payAmount" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="payMethod">Payment Method</label>
+                    <select id="payMethod" class="form-control">
+                        <option value="bank_transfer">Bank Transfer</option>
+                        <option value="cash">Cash</option>
+                        <option value="vodafone_cash">Mobile Wallet</option>
+                        <option value="card">Card</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="payNotes">Description / Reference</label>
+                <input type="text" id="payNotes" class="form-control" placeholder="Subscription or setup fee..." required>
+            </div>
+
+            <button type="submit" class="btn-primary btn-super" style="width: 100%;">
+                Save Payment Receipt
+            </button>
+        </form>
+    </div>
+</div>
+    <div class="modal" id="addAdminModal">
+    <div class="modal-content" style="max-width: 500px; max-height: 90vh; overflow-y: auto;">
+        <button class="modal-close" onclick="closeModal('addAdminModal')"><i class="fas fa-times"></i></button>
+        <h3 id="adminModalTitle" style="margin-bottom: 1.25rem; color: var(--super-admin-primary);">
+            <i class="fas fa-user-plus"></i> Register New Platform Admin
+        </h3>
+        <form id="addAdminForm">
+            <input type="hidden" id="editAdminId" value="">
+
+            <div class="form-group">
+                <label for="admName">Full Name</label>
+                <input type="text" id="admName" class="form-control" placeholder="e.g. Dr. Ahmad Kamal" required>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="admUsername">Username</label>
+                    <input type="text" id="admUsername" class="form-control" placeholder="ahmed_kamal" required style="font-family: monospace;">
+                </div>
+                <div class="form-group">
+                    <label for="admEmail">Email Address</label>
+                    <input type="email" id="admEmail" class="form-control" placeholder="example@rxflow.com" required style="font-family: monospace;">
+                </div>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="form-group">
+                    <label for="admRole">Admin Role</label>
+                    <select id="admRole" class="form-control">
+                        <option value="Super Admin">Super Admin</option>
+                        <option value="Subscriptions Manager">Subscriptions Manager</option>
+                        <option value="Financial Auditor">Financial Auditor</option>
+                        <option value="Technical Support">Technical Support</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="admPassword">Password</label>
+                    <input type="password" id="admPassword" class="form-control" placeholder="••••••••">
+                </div>
+            </div>
+
+            <div style="background: var(--bg-app); border: 1px solid var(--panel-border); padding: 12px; border-radius: 10px; margin-bottom: 1rem;">
+                <strong style="font-size: 0.8rem; color: var(--text-main); display: block; margin-bottom: 8px;">
+                    <i class="fas fa-key" style="color: var(--super-admin-primary);"></i>
+                    Admin Panel Permissions:
+                </strong>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.8rem;">
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" class="adm-perm-check" value="companies" checked style="accent-color: var(--super-admin-primary);">
+                        <span>Manage Pharmacies</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" class="adm-perm-check" value="plans" checked style="accent-color: var(--super-admin-primary);">
+                        <span>Manage Plans</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" class="adm-perm-check" value="payments" checked style="accent-color: var(--super-admin-primary);">
+                        <span>Billing &amp; Payments</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" class="adm-perm-check" value="admins" checked style="accent-color: var(--super-admin-primary);">
+                        <span>Platform Admins</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" class="adm-perm-check" value="settings" checked style="accent-color: var(--super-admin-primary);">
+                        <span>Platform Settings</span>
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 6px; cursor: pointer;">
+                        <input type="checkbox" class="adm-perm-check" value="audit" checked style="accent-color: var(--super-admin-primary);">
+                        <span>Audit &amp; Backups</span>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" id="adminSubmitBtn" class="btn-primary btn-super" style="width: 100%; margin-top: 6px;">
+                Create Admin Account
+            </button>
+        </form>
+    </div>
+</div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Shared Common Scripts -->
+    <script src="/rxflow-demo/js/common.js"></script>
+    <!-- Super Admin Specific Logic -->
+    <script src="/rxflow-demo/admin-assets/dashboard.js"></script>
+</body>
+</html>

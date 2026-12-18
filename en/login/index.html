@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <link rel="icon" href="/rxflow-demo/favicon.svg" type="image/svg+xml">
+    <script src="/rxflow-demo/js/demo-runtime.js"></script>
+    <script>
+        if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RxFlow PHARMACY - Login</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797611055">
+    <style>
+        span.error {
+            color: var(--danger, #ef4444) !important;
+            font-size: 0.78rem;
+            margin-top: 4px;
+            display: block;
+            text-align: inherit;
+        }
+    </style>
+</head>
+<body class="login-body">
+    <!-- Inline script to load theme instantly to prevent flash -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark');
+            }
+        })();
+    </script>
+
+    <!-- Top Floating Controls (Lang + Theme + Home) -->
+    <div style="position: absolute; top: 20px; right: 20px; display: flex; align-items: center; gap: 8px; z-index: 100;">
+        <button type="button" onclick="toggleLoginTheme()" title="Toggle Theme" style="background: var(--bg-panel); border: 1px solid var(--panel-border); border-radius: 8px; width: 34px; height: 34px; cursor: pointer; color: var(--text-main); display: inline-flex; align-items: center; justify-content: center;">
+            <i class="theme-toggle-icon fas fa-moon"></i>
+        </button>
+        <a href="/rxflow-demo/login" style="background: var(--bg-panel); border: 1px solid var(--panel-border); border-radius: 8px; padding: 6px 12px; cursor: pointer; color: var(--primary); font-size: 0.8rem; font-weight: bold; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: var(--transition);">
+            <i class="fas fa-globe"></i> <span id="lblLoginLangBtn">العربية</span>
+        </a>
+    </div>
+    <script>
+        function toggleLoginTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            document.body.classList.toggle('dark', isDark);
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            document.querySelectorAll('.theme-toggle-icon').forEach(i => {
+                i.className = isDark ? 'theme-toggle-icon fas fa-sun' : 'theme-toggle-icon fas fa-moon';
+            });
+        }
+        window.addEventListener('DOMContentLoaded', () => {
+            const isDark = document.documentElement.classList.contains('dark');
+            document.querySelectorAll('.theme-toggle-icon').forEach(i => {
+                i.className = isDark ? 'theme-toggle-icon fas fa-sun' : 'theme-toggle-icon fas fa-moon';
+            });
+        });
+    </script>
+
+    <div class="login-wrapper">
+        <!-- Left Sidebar (Desktop Only) -->
+        <div class="login-sidebar">
+            <div class="login-sidebar-content">
+                <div class="login-logo-large">
+                    <i class="fas fa-capsules"></i> Rx<span>Flow</span>
+                </div>
+                <h2>The Intelligent Pharmacy Platform</h2>
+                <p>RxFlow integrates sales, inventory control, prescription processing, and advanced medical and financial analytics in one place.</p>
+                <div class="login-sidebar-features">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Precise tracking &amp; dispensing of prescriptions</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Live stock monitoring &amp; low stock alerts</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Advanced financial reporting &amp; performance analytics</span>
+                    </div>
+                </div>
+            </div>
+            <div class="login-sidebar-footer">
+                &copy; 2026 RxFlow Pharmacy. Powered by RxFlow PharmacyOS - Version v1.0.0
+            </div>
+        </div>
+
+        <!-- Right Side - Form Container -->
+        <div class="login-form-container">
+            <div class="login-form-card">
+                <!-- Mobile Logo (Hidden on desktop) -->
+                <div class="mobile-logo">
+                    <div class="logo-box">
+                        <i class="fas fa-capsules"></i>
+                    </div>
+                    <span>Rx<span>Flow</span></span>
+                </div>
+
+                <h3 id="loginTitleText">System Sign In</h3>
+                <p id="loginSubtitleText">Secure access gateway for Pharmacy Management Platform</p>
+                
+                <!-- Alert message for login error -->
+                <div id="loginErrorMsg" style="display: none; background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); border-radius: 8px; padding: 10px; font-size: 0.8rem; margin-bottom: 1.5rem; text-align: left;">
+                    <i class="fas fa-exclamation-triangle" style="margin-right: 6px;"></i> Invalid username or password. Please try again.
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm">
+                    <input type="hidden" name="_token" value="h4birlb1A5q0hCYjAzChWmc0wvidth9YiOXXD9qh" autocomplete="off">                    <div class="form-group" style="text-align: left;">
+                        <label for="loginUser" style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-main);">Username</label>
+                        <div style="position: relative;">
+                            <input type="text" id="loginUser" name="username" class="form-control" placeholder="Enter username..." style="padding-left: 38px; padding-right: 14px; text-align: left;">
+                            <i class="fas fa-user" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.9rem;"></i>
+                        </div>
+                        <span class="error" id="loginUserError" style="display: none; color: var(--danger); font-size: 0.8rem;">Username is required</span>
+                    </div>
+                    <div class="form-group" style="text-align: left; margin-top: 1.25rem;">
+                        <label for="loginPass" style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-main);">Password</label>
+                        <div style="position: relative;">
+                            <input type="password" id="loginPass" name="password" class="form-control" placeholder="••••••••" style="padding-left: 38px; padding-right: 14px; text-align: left;">
+                            <i class="fas fa-lock" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.9rem;"></i>
+                        </div>
+                        <span class="error" id="loginPassError" style="display: none; color: var(--danger); font-size: 0.8rem;">Password is required</span>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" style="width: 100%; margin-top: 2rem; padding: 12px; font-size: 0.9rem;">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+                </form>
+
+                <!-- Quick Demo Roles Panel -->
+                <div class="login-quick-demo">
+                    <h4>Quick demo with different roles:</h4>
+                    <div class="demo-roles-grid">
+                        <button type="button" class="demo-role-btn" data-username="admin" data-password="11223344a">
+                            <span class="role-name">General Manager</span>
+                            <span class="role-user">admin@rxflow.com</span>
+                        </button>
+                        <button type="button" class="demo-role-btn" data-username="admin" data-password="11223344a">
+                            <span class="role-name">System Admin</span>
+                            <span class="role-user">manager@rxflow.com</span>
+                        </button>
+                        <button type="button" class="demo-role-btn" data-username="admin" data-password="11223344a">
+                            <span class="role-name">Financial Accountant</span>
+                            <span class="role-user">accountant@rxflow.com</span>
+                        </button>
+                        <button type="button" class="demo-role-btn" data-username="admin" data-password="11223344a">
+                            <span class="role-name">POS Cashier</span>
+                            <span class="role-user">cashier@rxflow.com</span>
+                        </button>
+                        <button type="button" class="demo-role-btn" data-username="admin" data-password="11223344a">
+                            <span class="role-name">Storekeeper</span>
+                            <span class="role-user">storekeeper@rxflow.com</span>
+                        </button>
+                        <button type="button" class="demo-role-btn" data-username="admin" data-password="11223344a">
+                            <span class="role-name">Human Resources</span>
+                            <span class="role-user">hr@rxflow.com</span>
+                        </button>
+                        <button type="button" class="demo-role-btn" data-username="admin" data-password="11223344a">
+                            <span class="role-name">Sales Representative</span>
+                            <span class="role-user">salesman@rxflow.com</span>
+                        </button>
+                        <button type="button" class="demo-role-btn" data-username="admin" data-password="11223344a">
+                            <span class="role-name">Maintenance Tech</span>
+                            <span class="role-user">tech@rxflow.com</span>
+                        </button>
+                        <button type="button" class="demo-role-btn" data-username="admin" data-password="11223344a">
+                            <span class="role-name">Auditor/Reviewer</span>
+                            <span class="role-user">reviewer@rxflow.com</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+<script>
+    $(document).ready(function() {
+        // Click handler for Quick Demo Roles
+        $(document).on('click', '.demo-role-btn', function() {
+            const username = $(this).attr('data-username');
+            const password = $(this).attr('data-password');
+            $('#loginUser').val(username);
+            $('#loginPass').val(password);
+            $('#loginForm').submit();
+        });
+
+        $("#loginForm").validate({
+            rules: {
+                username: "required",
+                password: "required"
+            },
+            messages: {
+                username: "Username is required",
+                password: "Password is required"
+            },
+            errorElement: "span",
+            errorClass: "error",
+            errorPlacement: function(error, element) {
+                element.next("span.error").remove();
+                element.after(error);
+            },
+            submitHandler: function(form) {
+                let submitBtn = $(form).find('button[type="submit"]');
+                let originalBtnHtml = submitBtn.html();
+                let processingText = "Processing...";
+                
+                submitBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> ' + processingText);
+
+                let formData = new FormData(form);
+                $.ajax({
+                    url: "/login-submit",
+                    type: "POST",
+                    data: formData,
+                    contentType: false,
+                    processData: false,
+                    success: function(response) {
+                        try { sessionStorage.removeItem("rxPharmacySplashShown"); } catch (e) {}
+                        window.location.href = response.url;
+                    },
+                    error: function(xhr) {
+                        submitBtn.prop('disabled', false).html(originalBtnHtml);
+                        var error = xhr.responseJSON || {};
+                        if (error.errors) {
+                            let firstError = Object.values(error.errors)[0][0];
+                            $("#loginErrorMsg").text(firstError).show();
+                        } else if (error.error) {
+                            $("#loginErrorMsg").text(error.error).show();
+                        } else {
+                            $("#loginErrorMsg").text("Invalid username or password. Please try again.").show();
+                        }
+                    }
+                });
+            }
+        });
+    });
+</script>
+</body>
+</html>

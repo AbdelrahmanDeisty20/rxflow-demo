@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>RxFlow Pharmacy - Redirecting...</title>
+    <script>
+        (function () {
+            var base = "/rxflow-demo";
+            var p = window.location.pathname || base + "/";
+            var rel = p.indexOf(base) === 0 ? p.slice(base.length) : p;
+            if (!rel) rel = "/";
+            var isEn = rel === "/en" || rel.indexOf("/en/") === 0;
+            var dest = base + "/";
+            if (/^\/(en\/)?delivery\b/i.test(rel)) {
+                dest = base + (isEn ? "/en/pos" : "/pos");
+            } else if (/^\/(en\/)?patients\/\d+\/statement\b/i.test(rel)) {
+                dest = base + (isEn ? "/en/patients/1/statement/" : "/patients/1/statement/");
+            } else if (/^\/(en\/)?prescription\/\d+\b/i.test(rel)) {
+                dest = base + (isEn ? "/en/prescription/1/" : "/prescription/1/");
+            } else if (/^\/getLang\/en\b/i.test(rel)) {
+                dest = base + "/en/dashboard";
+            } else if (/^\/getLang\/ar\b/i.test(rel)) {
+                dest = base + "/dashboard";
+            } else {
+                dest = base + (isEn ? "/en/" : "/");
+            }
+            window.location.replace(dest);
+        })();
+    </script>
+</head>
+<body></body>
+</html>

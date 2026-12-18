@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <link rel="icon" href="/rxflow-demo/favicon.svg" type="image/svg+xml">
+    <script src="/rxflow-demo/js/demo-runtime.js"></script>
+    <script>
+        localStorage.setItem("lang", "en");
+        if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RxFlow PHARMACY - Platform Administration Login</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css">
+    <style>
+        body.admin-login-body {
+            background: var(--bg-app);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            margin: 0;
+            font-family: Outfit, sans-serif;
+            color: var(--text-main);
+        }
+        .admin-auth-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.25rem;
+        }
+        .admin-login-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--panel-border);
+            border-radius: 16px;
+            padding: 2.25rem 2rem;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+        }
+        .admin-logo-sec {
+            text-align: center;
+            margin-bottom: 1.75rem;
+        }
+        .admin-logo-badge {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background: var(--topnav-bg, #0f172a);
+            color: #38bdf8;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            border: 1px solid #1e293b;
+        }
+        .admin-logo-sec h2 {
+            font-size: 1.45rem;
+            font-weight: 800;
+            margin: 4px 0;
+            color: var(--text-main);
+        }
+        .admin-logo-sec p {
+            color: var(--text-muted);
+            font-size: 0.84rem;
+            margin: 0;
+        }
+        .btn-admin-submit {
+            background: var(--primary);
+            border: 1px solid var(--primary);
+            color: #ffffff;
+            padding: 11px;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: inherit;
+        }
+        .btn-admin-submit:hover {
+            background: var(--primary-dark, #0369a1);
+            border-color: var(--primary-dark, #0369a1);
+        }
+        .btn-admin-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        span.error {
+            color: var(--danger) !important;
+            font-size: 0.78rem;
+            margin-top: 4px;
+            display: block;
+            text-align: inherit;
+        }
+    </style>
+</head>
+<body class="admin-login-body">
+
+    <!-- UI #5 Dark Navy Top Navbar -->
+    <nav class="rx-topnav">
+        <div class="rx-topnav-inner">
+            <div class="rx-topnav-left">
+                <a href="/rxflow-demo/en/" class="rx-topnav-brand">
+                    <div class="rx-topnav-logo-badge">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <span class="brand-name">RxFlow Cloud</span>
+                    <span class="rx-topnav-role-badge">ADMIN</span>
+                </a>
+            </div>
+            <div class="rx-topnav-right">
+                <a href="/rxflow-demo/en/" class="btn-secondary" style="background: var(--topnav-surface); border-color: #334155; color: #e2e8f0; padding: 6px 12px; font-size: 0.78rem; height: 34px;">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Welcome Home</span>
+                </a>
+                <a href="/rxflow-demo/admin/login" class="rx-topnav-icon-btn" title="Language / اللغة">
+                    <span class="rx-topnav-lang-tag">AR</span>
+                </a>
+                <button type="button" class="rx-topnav-icon-btn" onclick="toggleAdminAuthTheme()" title="Toggle Theme">
+                    <i class="theme-toggle-icon fas fa-moon"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="admin-auth-main">
+        <div class="admin-login-card">
+            <div class="admin-logo-sec">
+                <div class="admin-logo-badge">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h2>Platform Admin Sign In</h2>
+                <p>Unified Platform Control &amp; Licensing Console</p>
+            </div>
+
+            <!-- Error box -->
+            <div id="adminLoginError" style="display: none; background: var(--danger-bg); border: 1px solid var(--danger-border); border-radius: 10px; padding: 11px 13px; font-size: 0.82rem; margin-bottom: 1.25rem; color: var(--danger); text-align: left;">
+                <i class="fas fa-exclamation-triangle" style="margin-right: 6px;"></i>
+                <span class="error-msg-txt"></span>
+            </div>
+
+            <form id="adminLoginForm">
+                <input type="hidden" name="_token" value="h4birlb1A5q0hCYjAzChWmc0wvidth9YiOXXD9qh" autocomplete="off">                <div class="form-group" style="text-align: left;">
+                    <label for="adminUser">Admin Username</label>
+                    <div style="position: relative;">
+                        <input type="text" id="adminUser" name="username" class="form-control" placeholder="e.g. admin" required style="padding-left: 38px; padding-right: 14px; text-align: left;">
+                        <i class="fas fa-user-shield" style="position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.9rem;"></i>
+                    </div>
+                </div>
+
+                <div class="form-group" style="text-align: left;">
+                    <label for="adminPass">Password</label>
+                    <div style="position: relative;">
+                        <input type="password" id="adminPass" name="password" class="form-control" placeholder="••••••••" required style="padding-left: 38px; padding-right: 14px; text-align: left;">
+                        <i class="fas fa-key" style="position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 0.9rem;"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-admin-submit" style="margin-top: 1.5rem;">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Secure Login</span>
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        function toggleAdminAuthTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            document.body.classList.toggle('dark', isDark);
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            document.querySelectorAll('.theme-toggle-icon').forEach(i => {
+                i.className = isDark ? 'theme-toggle-icon fas fa-sun' : 'theme-toggle-icon fas fa-moon';
+            });
+        }
+        window.addEventListener('DOMContentLoaded', () => {
+            const isDark = document.documentElement.classList.contains('dark');
+            if (isDark) document.body.classList.add('dark');
+            document.querySelectorAll('.theme-toggle-icon').forEach(i => {
+                i.className = isDark ? 'theme-toggle-icon fas fa-sun' : 'theme-toggle-icon fas fa-moon';
+            });
+        });
+    </script>
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
+<script>
+    $(document).ready(function() {
+        $("#adminLoginForm").validate({
+            rules: {
+                username: "required",
+                password: "required"
+            },
+            messages: {
+                username: "Username is required",
+                password: "Password is required"
+            },
+            errorElement: "span",
+            errorClass: "error",
+            errorPlacement: function(error, element) {
+                element.after(error);
+            },
+            submitHandler: function(form) {
+                let submitBtn = $(form).find('button[type="submit"]');
+                let originalBtnHtml = submitBtn.html();
+                let processingText = "Verifying...";
+                
+                submitBtn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i> ' + processingText);
+                $("#adminLoginError").hide();
+
+                $.ajax({
+                    url: "/admin/login-submit",
+                    type: "POST",
+                    data: $(form).serialize(),
+                    success: function(response) {
+                        // Set Super Admin context in localStorage
+                        localStorage.setItem("currentUser", JSON.stringify({
+                            name: "Platform Director",
+                            role: "super_admin",
+                            username: "admin"
+                        }));
+                        window.location.href = response.url;
+                    },
+                    error: function(xhr) {
+                        submitBtn.prop('disabled', false).html(originalBtnHtml);
+                        let errorObj = xhr.responseJSON || {};
+                        let errMsg = errorObj.error || "An unknown login error occurred.";
+                        $("#adminLoginError").find(".error-msg-txt").text(errMsg);
+                        $("#adminLoginError").show();
+                    }
+                });
+            }
+        });
+    });
+</script>
+</body>
+</html>

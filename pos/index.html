@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <link rel="icon" href="/rxflow-demo/favicon.svg" type="image/svg+xml">
+    <script src="/rxflow-demo/js/demo-runtime.js"></script>
+    <script>
+                localStorage.setItem("lang", "ar");
+                if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
+        try { if (!/[?&]splash=1(?:&|$)/.test(location.search) && sessionStorage.getItem("rxPharmacySplashShown") === "1") document.documentElement.classList.add("rx-splash-done"); } catch (e) {}
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RxFlow PHARMACY - نقطة البيع (POS)</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797611055">
+    <meta name="csrf-token" content="06xihVmCDJe0624he6BU03hZO1sN3PCBGGtEYAMq">
+    <style>
+    .main-content {
+        padding: 0.65rem 1.25rem 0.75rem !important;
+    }
+</style>
+</head>
+<body>
+    <div class="app-container">
+<nav class="rx-topnav" id="rxTopnav">
+    <div class="rx-topnav-inner">
+        <!-- Brand + Horizontal Primary Tabs -->
+        <div class="rx-topnav-left">
+            <a href="/rxflow-demo/dashboard" class="rx-topnav-brand">
+                <div class="rx-topnav-logo-badge">
+                    <img id="rxTopnavLogoImg" src="" alt="" style="display: none; width: 100%; height: 100%; object-fit: cover; border-radius: 9px;">
+                    <i id="rxTopnavDefaultIcon" class="fas fa-capsules"></i>
+                </div>
+                <span class="brand-name" id="rxTopnavBrandName">RxFlow</span>
+            </a>
+
+            <span class="rx-topnav-divider"></span>
+
+            <ul class="rx-topnav-links">
+                <li class="">
+                    <a href="/rxflow-demo/dashboard" class="rx-topnav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span>الرئيسية</span>
+                    </a>
+                </li>
+                <li class="active">
+                    <a href="/rxflow-demo/pos" class="rx-topnav-link">
+                        <i class="fas fa-cash-register"></i>
+                        <span>نقطة البيع</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/prescription" class="rx-topnav-link">
+                        <i class="fas fa-file-medical"></i>
+                        <span>الروشتات</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/inventory" class="rx-topnav-link">
+                        <i class="fas fa-boxes"></i>
+                        <span>المخزون</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/patients" class="rx-topnav-link">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <span>المرضى</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/purchases" class="rx-topnav-link">
+                        <i class="fas fa-truck"></i>
+                        <span>المشتريات</span>
+                    </a>
+                </li>
+                <li class="">
+                    <a href="/rxflow-demo/reports" class="rx-topnav-link">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>التقارير</span>
+                    </a>
+                </li>
+
+                <!-- More Operations Dropdown -->
+                <li class="rx-topnav-more-wrapper ">
+                    <button type="button" class="rx-topnav-link" id="rxMoreMenuBtn" onclick="window.toggleRxMoreMenu(event)">
+                        <i class="fas fa-th-large"></i>
+                        <span>المزيد</span>
+                        <i class="fas fa-chevron-down" style="font-size: 0.65rem; opacity: 0.75;"></i>
+                    </button>
+                    <div class="rx-topnav-dropdown" id="rxMoreMenuDropdown">
+                        <a href="/rxflow-demo/shifts" class="">
+                            <i class="fas fa-clock"></i><span>الورديات</span>
+                        </a>
+                        <a href="/rxflow-demo/branches" class="">
+                            <i class="fas fa-store"></i><span>إدارة الفروع</span>
+                        </a>
+                        <a href="/rxflow-demo/chatbot" class="">
+                            <i class="fas fa-robot"></i><span>مساعد الذكاء الاصطناعي</span>
+                        </a>
+                        <a href="/rxflow-demo/messages" class="">
+                            <i class="fas fa-paper-plane"></i><span>الرسائل</span>
+                        </a>
+                        <a href="/rxflow-demo/notifications" class="">
+                            <i class="fas fa-bell"></i><span>التنبيهات والإشعارات</span>
+                        </a>
+                        <a href="/rxflow-demo/users" class="">
+                            <i class="fas fa-users-cog"></i><span>المستخدمين</span>
+                        </a>
+                        <a href="/rxflow-demo/profile" class="">
+                            <i class="fas fa-user-circle"></i><span>الملف الشخصي</span>
+                        </a>
+                        <a href="/rxflow-demo/settings" class="">
+                            <i class="fas fa-cog"></i><span>الإعدادات</span>
+                        </a>
+                                                    <div class="rx-topnav-dropdown-divider"></div>
+                            <a href="/rxflow-demo/admin" class="" style="color: var(--primary);">
+                                <i class="fas fa-server" style="color: var(--primary);"></i><span>الإدارة العامة للمنصة</span>
+                            </a>
+                                            </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Utility Controls Cluster -->
+        <div class="rx-topnav-right">
+            <!-- Compact Command Search Trigger (Opens Search + Options Modal) -->
+            <button type="button" id="rxCommandSearchBtn" class="rx-topnav-search-btn" onclick="window.openCommandSearchModal()" title="البحث السريع عن الأدوية أو الباركود...">
+                <i class="fas fa-search"></i>
+                <span class="rx-search-btn-label">بحث</span>
+                <kbd class="rx-search-kbd">Ctrl K</kbd>
+            </button>
+
+            <!-- Branch Switcher -->
+            <select id="headerBranchSelect" class="rx-topnav-branch-select" onchange="window.changeCurrentBranch(this.value)" title="الفرع الحالي">
+                                                            <option value="alex"
+                            >
+                            فرع الإسكندرية
+                        </option>
+                                            <option value="giza"
+                            >
+                            فرع الجيزة
+                        </option>
+                                            <option value="main"
+                            selected>
+                            الفرع الرئيسي (القاهرة)
+                        </option>
+                                                </select>
+
+            <!-- Language Toggle -->
+            <a href="/rxflow-demo/en/pos" class="rx-topnav-icon-btn rx-topnav-lang-link" title="Language / اللغة" id="headerLangToggleBtn">
+                <span class="rx-topnav-lang-tag">EN</span>
+            </a>
+
+            <!-- Theme Toggle -->
+            <button type="button" class="rx-topnav-icon-btn" onclick="window.toggleTheme()" title="تغيير المظهر" id="headerThemeToggleBtn">
+                <i class="theme-toggle-icon fas fa-moon"></i>
+            </button>
+
+            <!-- Notifications Bell + Dropdown -->
+            <div style="position: relative; display: inline-flex;" class="notification-bell-wrapper">
+                <button type="button" class="rx-topnav-icon-btn" title="التنبيهات والإشعارات" id="notificationBellBtn" onclick="window.toggleNotificationDropdown(event)">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge" id="notificationBadgeCount" style="display: none; position: absolute; top: -5px; right: -5px; background: var(--danger); color: white; border-radius: 50%; min-width: 17px; height: 17px; padding: 0 4px; font-size: 0.62rem; align-items: center; justify-content: center; font-weight: 800; border: 2px solid var(--topnav-bg);">0</span>
+                </button>
+
+                <div class="notifications-dropdown" id="notificationsDropdown">
+                    <div class="dropdown-header">
+                        <h3>تنبيهات النظام</h3>
+                        <button onclick="window.markAllNotificationsRead(); event.stopPropagation();" class="mark-read-btn">تحديد الكل كمقروء</button>
+                    </div>
+                    <div class="dropdown-body" id="notificationsList"></div>
+                    <div class="dropdown-footer" style="padding: 10px; text-align: center; border-top: 1px solid var(--panel-border); background: var(--bg-card);">
+                        <a href="/rxflow-demo/notifications" style="color: var(--primary); font-size: 0.8rem; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;">
+                            <i class="fas fa-external-link-alt"></i>
+                            <span>عرض جميع التنبيهات</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Pill + Logout -->
+            <div class="rx-user-pill">
+                <div class="rx-user-avatar">
+                    <i class="fas fa-user-md"></i>
+                </div>
+                <div class="rx-user-meta">
+                    <span id="activeUserNameText">admin</span>
+                    <span id="activeUserRoleText">مدير النظام</span>
+                </div>
+                <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
+                    <input type="hidden" name="_token" value="06xihVmCDJe0624he6BU03hZO1sN3PCBGGtEYAMq" autocomplete="off">                    <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Mobile Hamburger Drawer Trigger -->
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" onclick="window.openMobileDrawer()" aria-label="القائمة">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </div>
+</nav>
+    <main class="main-content">
+        <!-- POS Option 3 (Compact 100vh Fit): Color-Stripe Cards + Ticket & Collapsible Numpad -->
+        <section class="tab-content active" id="pos">
+            <!-- Slim POS Utility Strip (Shift Drawer Cash + Branch + Held Carts + Shifts/Reports + Scanner) -->
+            <div class="pos-utility-strip">
+                <div class="pos-utility-left">
+                    <span class="pos-utility-pill shift-live">
+                        <span class="pos-live-dot"></span>
+                        <span>الوردية نشطة</span>
+                        <span class="pos-utility-sep">•</span>
+                        <strong id="posDrawerCashBadge" style="font-family: var(--font-en);">2,500.00 ج.م</strong>
+                    </span>
+
+                    <div class="pos-utility-branch">
+                        <i class="fas fa-store"></i>
+                        <select id="posBranchSelect" onchange="window.changeCurrentBranch(this.value)" title="منفذ البيع:">
+                            <option value="main">القاهرة (الرئيسي)</option>
+                            <option value="giza">فرع الجيزة</option>
+                            <option value="alex">فرع الإسكندرية</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="pos-utility-right">
+                    <button type="button" class="pos-demand-pill-btn" id="posLostDemandToggleBtn" onclick="window.openLostDemandModal()" title="كشكول النواقص — تسجيل طلبات العملاء المفقودة">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>كشكول النواقص</span>
+                        <span class="pos-demand-count" id="posLostDemandCountBadge">0</span>
+                    </button>
+
+                    <button type="button" class="pos-held-pill-btn" id="posHeldToggleBtn" onclick="window.toggleHeldCartsPanel()">
+                        <i class="fas fa-pause-circle"></i>
+                        <span>فواتير معلقة</span>
+                        <span class="pos-held-count" id="posHeldCountBadge">0</span>
+                    </button>
+
+                    <a href="/rxflow-demo/shifts" class="pos-utility-nav-link">
+                        <i class="fas fa-clock"></i>
+                        <span>الورديات</span>
+                    </a>
+                    <a href="/rxflow-demo/reports" class="pos-utility-nav-link">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>التقارير</span>
+                    </a>
+
+                    <div class="scanner-indicator" title="قارئ الباركود نشط تلقائياً">
+                        <i class="fas fa-barcode"></i>
+                        <span>Barcode ON</span>
+                    </div>
+
+                    <div class="pos-hotkeys-compact">
+                        <span><kbd>F2</kbd> بحث</span>
+                        <span><kbd>F8</kbd> تعليق</span>
+                        <span><kbd>F9</kbd> دفع</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pos-container pos-option3-layout">
+                <!-- Left / Start Pane: Inline Toolbar + Color-Stripe Catalog Grid -->
+                <div class="pos-catalog">
+                    <div class="pos-opt3-toolbar">
+                        <div class="pos-search-wrapper pos-opt3-search">
+                            <div class="header-search">
+                                <i class="fas fa-search search-icon"></i>
+                                <input type="text" placeholder="ابحث باسم الدواء، المادة الفعالة أو امسح الباركود [F2]..." id="posSearchInput" autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="pos-smart-triggers">
+                            <button type="button" class="pos-smart-trigger-btn ocr" id="btnOpenRxOcrModal" onclick="window.openPosRxScannerModal()" title="مسح روشتة بالكاميرا أو صورة (AI OCR)">
+                                <i class="fas fa-file-prescription"></i>
+                                <span>مسح روشتة AI</span>
+                            </button>
+                            <button type="button" class="pos-smart-trigger-btn cam" id="btnOpenCamScannerModal" onclick="window.openPosCamScannerModal()" title="مسح الباركود بالكاميرا (html5-qrcode)">
+                                <i class="fas fa-camera"></i>
+                                <span>كاميرا</span>
+                            </button>
+                        </div>
+
+                        <div class="category-chips-wrapper pos-opt3-cats">
+                            <span class="category-chip active" id="pos_cat_all" onclick="filterPOSCategory('all', this)">
+                                <i class="fas fa-border-all"></i>كل التصنيفات
+                            </span>
+                            <span class="category-chip" id="pos_cat_medicines" onclick="filterPOSCategory('medicines', this)">
+                                <i class="fas fa-pills"></i>أدوية
+                            </span>
+                            <span class="category-chip" id="pos_cat_cosmetics" onclick="filterPOSCategory('cosmetics', this)">
+                                <i class="fas fa-spa"></i>مستحضرات تجميل
+                            </span>
+                            <span class="category-chip" id="pos_cat_supplies" onclick="filterPOSCategory('supplies', this)">
+                                <i class="fas fa-pump-medical"></i>مستلزمات طبية
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Active Ingredient Alternatives Filter Alert -->
+                    <div id="activeIngredientFilterBar" style="display: none; background: var(--info-bg); border: 1px solid var(--info-border); padding: 7px 12px; border-radius: 10px; font-size: 0.82rem; color: var(--text-main); justify-content: space-between; align-items: center;">
+                        <span><i class="fas fa-exchange-alt" style="color: var(--primary); margin-inline-end: 6px;"></i> تعرض البدائل للدواء: <strong id="activeIngredientFilterName">...</strong> (المادة الفعالة <strong id="activeIngredientFilterVal">...</strong>)</span>
+                        <button class="qty-btn" style="width: auto; height: auto; padding: 3px 10px; font-size: 0.74rem; background: var(--danger); color: white; border-color: var(--danger);" onclick="window.clearActiveIngredientFilter()">إلغاء التصفية</button>
+                    </div>
+
+                    <!-- Compact Accent-Stripe Product Grid -->
+                    <div class="product-grid pos-opt3-grid" id="posProductsGrid">
+                        <!-- Injected dynamically by pos.js -->
+                    </div>
+                </div>
+
+                <!-- Right / End Pane: Unified Ticket + Cash Numpad Terminal -->
+                <aside class="pos-cart pos-opt3-ticket">
+                    <!-- Ticket Header -->
+                    <div class="pos-cart-header pos-opt3-ticket-header">
+                        <div style="display: flex; align-items: center; gap: 8px; min-width: 0;">
+                            <strong style="color: var(--text-main); font-size: 0.94rem; white-space: nowrap;">
+                                <i class="fas fa-receipt" style="color: var(--primary); margin-inline-end: 5px;"></i>
+                                التذكرة الحالية
+                            </strong>
+                            <span class="badge-custom info" id="posTicketItemCount" style="font-size: 0.7rem; padding: 2px 8px;">0</span>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 6px;">
+                            <button type="button" class="pos-ticket-action-btn label" id="btnPosCartDosageLabels" onclick="window.openDosageLabelsModal('cart')" title="طباعة ملصقات الجرعة للسلة">
+                                <i class="fas fa-tags"></i>
+                            </button>
+                            <button type="button" class="pos-ticket-action-btn hold" onclick="holdPOSCart()" title="تعليق الفاتورة [F8]">
+                                <i class="fas fa-pause"></i>
+                                <span>تعليق</span>
+                            </button>
+                            <button type="button" class="pos-ticket-action-btn clear" onclick="clearPOSCart()" title="تفريغ">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Suspended / Held Carts Dropdown (shown automatically when held invoices exist) -->
+                    <div id="suspendedCartsWrapper" style="display: none; background: var(--warning-bg); border-bottom: 1px solid var(--warning-border); padding: 7px 12px;">
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-pause-circle" style="color: var(--warning-text); font-size: 0.85rem;"></i>
+                            <select id="suspendedCartsSelect" onchange="resumePOSCart(this.value)" style="flex: 1; background: var(--bg-panel); border: 1px solid var(--panel-border); color: var(--text-main); padding: 4px 8px; border-radius: 6px; outline: none; font-size: 0.78rem; font-family: inherit;">
+                                <option value="">-- اختر فاتورة لاسترجاعها --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Scrollable Ticket Lines + Expandable Insurance/Delivery Details -->
+                    <div class="pos-cart-scrollable-body pos-opt3-ticket-body">
+                        <!-- Drug Safety & Interaction Alerts -->
+                        <div id="posCartAlerts" style="display: none; padding: 8px 10px 0; flex-direction: column; gap: 6px;"></div>
+
+                        <!-- Ticket Items -->
+                        <div class="pos-cart-items pos-opt3-items" id="posCartItems">
+                            <!-- Injected dynamically by pos.js -->
+                        </div>
+
+                        <!-- Expandable Insurance Details Block (only shown when Insurance switch toggled) -->
+                        <div id="insuranceDetailsBlock" style="display: none; margin: 0 10px 8px; background: var(--bg-panel); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--panel-border);">
+                            <label style="font-size: 0.72rem; color: var(--text-muted); font-weight: 700; display: block; margin-bottom: 4px;">شركة التأمين المتعاقدة:</label>
+                            <select id="posInsuranceCompany" onchange="recalculateCart()" style="width: 100%; background: var(--bg-app); border: 1px solid var(--panel-border); color: var(--text-main); padding: 5px 8px; border-radius: 6px; outline: none; font-size: 0.78rem; font-family: inherit;">
+                                <!-- Injected by pos.js -->
+                            </select>
+                        </div>
+
+                        <!-- Expandable Delivery Details Block (only shown when Delivery switch toggled) -->
+                        <div id="posDeliveryDetailsBlock" style="display: none; margin: 0 10px 8px; background: var(--bg-panel); padding: 8px 10px; border-radius: 8px; border: 1px solid var(--panel-border); font-size: 0.78rem; flex-direction: column; gap: 6px;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                                <input type="text" id="posDelPatient" class="form-control" placeholder="اسم المستلم" style="padding: 5px 8px; font-size: 0.76rem;">
+                                <input type="text" id="posDelPhone" class="form-control" placeholder="رقم الهاتف" style="padding: 5px 8px; font-size: 0.76rem;">
+                            </div>
+                            <input type="text" id="posDelAddress" class="form-control" placeholder="عنوان التوصيل بالتفصيل" style="padding: 5px 8px; font-size: 0.76rem;">
+                            <select id="posDelDelegateSelect" class="form-control" style="padding: 5px 8px; font-size: 0.76rem;">
+                                <option value="">-- اختر المندوب (اختياري) --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Unified Bottom Checkout & Cash Numpad Terminal -->
+                    <div class="pos-cart-footer pos-opt3-footer">
+                        <!-- Totals Strip -->
+                        <div class="pos-opt3-totals">
+                            <div class="pos-opt3-total-meta">
+                                <span>الفرعي: <strong id="cartSubtotal" style="color: var(--text-main);">0.00</strong></span>
+                                <label style="display: inline-flex; align-items: center; gap: 4px; cursor: pointer;">
+                                    <span>خصم:</span>
+                                    <input type="number" id="cartDiscountInput" value="0" step="0.5" min="0" onchange="recalculateCart()" onkeyup="recalculateCart()" style="width: 54px; background: var(--bg-app); border: 1px solid var(--panel-border); color: var(--text-main); text-align: center; border-radius: 5px; font-size: 0.75rem; font-weight: 700; padding: 1px 4px;">
+                                </label>
+                                <span id="insurancePaidRow" style="display: none; color: var(--success); font-weight: 700;">التأمين: <span id="cartInsurancePaid">-0.00</span></span>
+                            </div>
+                            <div class="pos-opt3-grand-total">
+                                <span>الإجمالي:</span>
+                                <strong id="cartFinalTotal">0.00 ج.م</strong>
+                            </div>
+                        </div>
+
+                        <!-- Insurance & Delivery Quick Toggle Pills -->
+                        <div class="pos-opt3-switches-row">
+                            <label class="pos-opt3-switch-pill">
+                                <input type="checkbox" id="posInsuranceToggle" onchange="toggleInsurancePOS()">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>تأمين طبي</span>
+                            </label>
+                            <label class="pos-opt3-switch-pill">
+                                <input type="checkbox" id="posDeliveryToggle" onchange="window.toggleDeliveryPOS()">
+                                <i class="fas fa-motorcycle"></i>
+                                <span>توصيل دليفري</span>
+                            </label>
+                        </div>
+
+                        <!-- 4 Payment Method Pills -->
+                        <div class="payment-methods-grid pos-opt3-paygrid">
+                            <div class="pay-method-card active" data-method="cash" onclick="window.selectPOSPaymentMethod('cash')">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <span>نقدي</span>
+                            </div>
+                            <div class="pay-method-card" data-method="card" onclick="window.selectPOSPaymentMethod('card')">
+                                <i class="fas fa-credit-card"></i>
+                                <span>فيزا</span>
+                            </div>
+                            <div class="pay-method-card" data-method="digital" onclick="window.selectPOSPaymentMethod('digital')">
+                                <i class="fas fa-qrcode"></i>
+                                <span>رقمي QR</span>
+                            </div>
+                            <div class="pay-method-card" data-method="credit" onclick="window.selectPOSPaymentMethod('credit')">
+                                <i class="fas fa-book"></i>
+                                <span>آجل</span>
+                            </div>
+                        </div>
+                        <select id="posPaymentMethod" class="form-control" style="display: none;" onchange="window.handlePaymentMethodChange()">
+                            <option value="cash">Cash</option>
+                            <option value="card">Card</option>
+                            <option value="digital">Digital</option>
+                            <option value="credit">Credit</option>
+                        </select>
+
+                        <!-- Patient Selector (shown when Credit selected) -->
+                        <div class="form-group" id="posPatientSelectBlock" style="display: none; margin: 6px 0;">
+                            <select id="posPatientSelect" class="form-control" style="font-size: 0.8rem; padding: 7px 10px; border-radius: 8px;">
+                                <!-- Populated dynamically -->
+                            </select>
+                        </div>
+
+                        <!-- Cash Calculator + Quick Bills + Touchscreen Numpad (Option 3 Signature) -->
+                        <div id="posChangeCalculator" class="pos-opt3-cash-panel">
+                            <div class="pos-opt3-quick-bills">
+                                <button type="button" onclick="window.addCashDenomination(20)">+20</button>
+                                <button type="button" onclick="window.addCashDenomination(50)">+50</button>
+                                <button type="button" onclick="window.addCashDenomination(100)">+100</button>
+                                <button type="button" onclick="window.addCashDenomination(200)">+200</button>
+                                <button type="button" class="exact-btn" onclick="window.setExactPOSCash()">المبلغ تمام</button>
+                            </div>
+
+                            <div class="pos-opt3-cash-readout">
+                                <div class="cash-input-box">
+                                    <span class="cash-lbl">المدفوع:</span>
+                                    <input type="number" id="posCashReceived" placeholder="0.00" step="0.5" oninput="window.calculatePOSChange()">
+                                </div>
+                                <button type="button" id="posNumpadToggleBtn" class="pos-numpad-toggle-btn" onclick="window.togglePOSNumpad()" title="إظهار/إخفاء لوحة الأرقام">
+                                    <i class="fas fa-calculator"></i>
+                                </button>
+                                <div class="cash-change-box">
+                                    <span class="cash-lbl">الباقي:</span>
+                                    <strong id="posCashChange">0.00 ج.م</strong>
+                                </div>
+                            </div>
+
+                            <div class="pos-opt3-numpad" id="posNumpadGrid">
+                                <button type="button" onclick="window.posNumpadPress('1')">1</button>
+                                <button type="button" onclick="window.posNumpadPress('2')">2</button>
+                                <button type="button" onclick="window.posNumpadPress('3')">3</button>
+                                <button type="button" onclick="window.posNumpadPress('4')">4</button>
+                                <button type="button" onclick="window.posNumpadPress('5')">5</button>
+                                <button type="button" onclick="window.posNumpadPress('6')">6</button>
+                                <button type="button" onclick="window.posNumpadPress('7')">7</button>
+                                <button type="button" onclick="window.posNumpadPress('8')">8</button>
+                                <button type="button" onclick="window.posNumpadPress('9')">9</button>
+                                <button type="button" onclick="window.posNumpadPress('.')">.</button>
+                                <button type="button" onclick="window.posNumpadPress('0')">0</button>
+                                <button type="button" class="numpad-back" onclick="window.posNumpadPress('back')" aria-label="Backspace"><i class="fas fa-backspace"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Primary Confirm Sale Button -->
+                        <button type="button" class="btn-primary pos-opt3-checkout-btn" onclick="checkoutPOSCart()">
+                            <i class="fas fa-check-circle"></i>
+                            <span>تأكيد وصرف الفاتورة</span>
+                            <span>•</span>
+                            <span id="cartCheckoutBtnTotal" style="font-family: var(--font-en);">0.00 ج.م</span>
+                        </button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================== MODALS ================== -->
+    <div class="modal" id="receiptModal">
+    <div class="modal-content" style="max-width: 400px;">
+        <button class="modal-close" onclick="closeModal('receiptModal')"><i class="fas fa-times"></i></button>
+        <h3 style="margin-bottom: 1rem; color: var(--primary); text-align: center;"><i class="fas fa-print"></i> فاتورة مبيعات صيدلية RxFlow</h3>
+        <div id="receiptContent" style="background: var(--bg-app); padding: 1.25rem; border: 1px solid var(--panel-border); border-radius: 12px; font-family: monospace; font-size: 0.8rem; line-height: 1.6; color: var(--text-main); max-height: 380px; overflow-y: auto;">
+            <!-- Injected dynamically by JS -->
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 1.25rem;">
+            <button type="button" class="btn-primary" style="width: 100%; margin: 0;" onclick="window.printReceipt();">
+                <i class="fas fa-print"></i> طباعة الفاتورة الفورية
+            </button>
+            <button type="button" class="btn-primary" style="width: 100%; margin: 0; background: var(--accent, #0d9488); border-color: var(--accent, #0d9488);" onclick="window.openDosageLabelsModal('sale');">
+                <i class="fas fa-tags"></i> ملصقات الجرعة
+            </button>
+        </div>
+    </div>
+</div>
+    <div class="modal" id="digitalPaymentModal">
+    <div class="modal-content" style="max-width: 420px; text-align: center;">
+        <button class="modal-close" onclick="closeModal('digitalPaymentModal')"><i class="fas fa-times"></i></button>
+        
+        <div style="background: var(--primary-glow); color: var(--primary); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin: 0 auto 1rem auto;">
+            <i class="fas fa-qrcode"></i>
+        </div>
+        
+        <h3 style="color: var(--text-main); margin-bottom: 0.5rem;">بوابة الدفع والتحصيل الرقمي</h3>
+        <p style="color: var(--text-muted); font-size: 0.82rem; margin-bottom: 1.5rem;">قم بمسح رمز الاستجابة السريع (QR) أو نسخ رابط الدفع للمريض</p>
+        
+        <!-- Amount Display -->
+        <div style="background: var(--bg-app); border: 1px dashed var(--panel-border); padding: 12px; border-radius: 12px; margin-bottom: 1.5rem;">
+            <span style="font-size: 0.78rem; color: var(--text-muted); display: block;">المبلغ المطلوب تحصيله::</span>
+            <strong style="font-size: 1.6rem; color: var(--success); font-family: var(--font-en);" id="digitalPayAmount">0.00 ج.م</strong>
+        </div>
+
+        <!-- QR Code Simulation -->
+        <div style="display: inline-block; background: white; padding: 12px; border-radius: 12px; border: 1px solid var(--panel-border); margin-bottom: 1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+            <img id="digitalPayQR" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="QR Code" style="width: 150px; height: 150px; display: block;">
+        </div>
+        <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 1.5rem;"><i class="fas fa-mobile-alt"></i> امسح للدفع الفوري عبر InstaPay أو فودافون كاش</p>
+
+        <!-- Copy Payment Link -->
+        <div class="form-group" style="text-align: right; margin-bottom: 1.5rem;">
+            <label style="font-size: 0.78rem; font-weight: 600; color: var(--text-main); display: block; margin-bottom: 6px;">رابط التحصيل (للمشاركة عبر واتساب)::</label>
+            <div style="display: flex; gap: 8px;">
+                <input type="text" id="digitalPayLink" class="form-control" style="font-size: 0.75rem; font-family: var(--font-en); flex-grow: 1;" readonly value="https://pay.rxflow.com/pay/TX-1234">
+                <button class="btn-primary" style="width: auto; padding: 6px 12px; font-size: 0.8rem; background: var(--secondary);" onclick="window.copyPaymentLink()">
+                    <i class="fas fa-copy"></i> نسخ
+                </button>
+            </div>
+        </div>
+        
+        <div style="display: flex; gap: 10px;">
+            <button class="btn-primary" style="flex-grow: 1; padding: 10px; font-size: 0.85rem;" onclick="window.confirmDigitalPayment()">
+                <i class="fas fa-check-circle"></i> تأكيد استلام الدفعة
+            </button>
+            <button class="qty-btn" style="width: auto; padding: 10px 15px; font-size: 0.85rem; color: var(--danger);" onclick="closeModal('digitalPaymentModal')">
+                إلغاء
+            </button>
+        </div>
+    </div>
+</div>
+    <div class="modal" id="rxOcrScannerModal">
+    <div class="modal-content pos-ocr-modal-content">
+        <button type="button" class="modal-close" onclick="window.closePosRxScannerModal()" aria-label="Close"><i class="fas fa-times"></i></button>
+
+        <div class="pos-smart-modal-head">
+            <div class="pos-smart-modal-title-wrap">
+                <span class="pos-smart-modal-icon ocr"><i class="fas fa-file-prescription"></i></span>
+                <div>
+                    <h3>قارئ الروشتة الذكي بالكاميرا والـ AI</h3>
+                    <p>استخراج الأدوية والجرعات تلقائياً من صورة الروشتة وإرسالها لسلة الصرف</p>
+                </div>
+            </div>
+            <span class="pos-future-chip">
+                <i class="fas fa-microchip"></i>
+                محاكاة تفاعلية (جاهز لـ Tesseract / AI Vision)
+            </span>
+        </div>
+
+        <div class="pos-ocr-body-grid">
+            <!-- Left / Start Pane: Upload + Sample Prescriptions + Animated Scan Stage -->
+            <div class="pos-ocr-source-pane">
+                <div class="pos-ocr-samples-bar">
+                    <span class="pos-ocr-label">اختر روشتة جاهزة للمعاينة:</span>
+                    <div class="pos-ocr-samples-pills">
+                        <button type="button" class="pos-ocr-sample-btn active" id="rxSampleBtn_internal" onclick="window.runPosRxSampleScan('internal')">
+                            <i class="fas fa-stethoscope"></i> روشتة باطنة
+                        </button>
+                        <button type="button" class="pos-ocr-sample-btn" id="rxSampleBtn_chronic" onclick="window.runPosRxSampleScan('chronic')">
+                            <i class="fas fa-heartbeat"></i> أمراض مزمنة
+                        </button>
+                        <button type="button" class="pos-ocr-sample-btn" id="rxSampleBtn_derma" onclick="window.runPosRxSampleScan('derma')">
+                            <i class="fas fa-pump-medical"></i> جلدية وعناية
+                        </button>
+                    </div>
+                </div>
+
+                <label class="pos-ocr-dropzone" for="posRxOcrFileInput">
+                    <input type="file" id="posRxOcrFileInput" accept="image/*" style="display: none;" onchange="window.handlePosRxFileUpload(this)">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <span>أو اضغط لرفع صورة روشتة من جهازك / الكاميرا</span>
+                </label>
+
+                <div class="pos-ocr-preview-stage" id="posRxPreviewStage">
+                    <div class="pos-ocr-scan-laser" id="posRxScanLaser"></div>
+                    <div class="pos-ocr-scan-badge" id="posRxScanBadge">
+                        <i class="fas fa-sparkles"></i>
+                        <span>جاري قراءة الخط الطبي ومطابقة المخزون...</span>
+                    </div>
+                    <div id="posRxPreviewVisual" class="pos-ocr-preview-visual">
+                        <!-- Dynamic SVG prescription or uploaded image preview -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right / End Pane: Extracted Medications + Confidence + Patient + Send to POS -->
+            <div class="pos-ocr-results-pane">
+                <div class="pos-ocr-patient-row">
+                    <label for="posRxOcrPatientInput">
+                        <i class="fas fa-user-injured"></i> اسم المريض المستخرج:
+                    </label>
+                    <input type="text" id="posRxOcrPatientInput" class="form-control" value="أ. سارة أحمد">
+                </div>
+
+                <div class="pos-ocr-detected-header">
+                    <strong id="posRxDetectedSummary">الأصناف المستخرجة (3)</strong>
+                    <button type="button" class="pos-ocr-recheck-btn" onclick="window.rescanActivePosRx()">
+                        <i class="fas fa-sync-alt"></i> إعادة التحليل
+                    </button>
+                </div>
+
+                <div class="pos-ocr-items-list" id="posRxOcrResultsList">
+                    <!-- Populated dynamically by pos-smart-tools.js -->
+                </div>
+
+                <div class="pos-ocr-footer-bar">
+                    <div class="pos-ocr-footer-meta">
+                        <span>المحدد للإرسال: <strong id="posRxSelectedCount">0</strong></span>
+                        <span class="sep">•</span>
+                        <span>الإجمالي التقديري: <strong id="posRxEstimatedTotal" style="color: var(--primary); font-family: var(--font-en);">0.00</strong></span>
+                    </div>
+                    <button type="button" class="btn-primary pos-ocr-send-btn" onclick="window.sendScannedRxToPOS()">
+                        <i class="fas fa-cart-plus"></i>
+                        <span>إرسال الكل لسلة POS + الجرعات</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <div class="modal" id="camBarcodeScannerModal">
+    <div class="modal-content pos-cam-modal-content">
+        <button type="button" class="modal-close" onclick="window.closePosCamScannerModal()" aria-label="Close"><i class="fas fa-times"></i></button>
+
+        <div class="pos-smart-modal-head">
+            <div class="pos-smart-modal-title-wrap">
+                <span class="pos-smart-modal-icon cam"><i class="fas fa-camera"></i></span>
+                <div>
+                    <h3>ماسح الباركود بالكاميرا (POS Cam)</h3>
+                    <p>مسح فوري لعبوات الأدوية بكاميرا اللابتوب أو الموبايل بديلاً عن السكانر</p>
+                </div>
+            </div>
+            <span class="pos-future-chip">
+                <i class="fas fa-qrcode"></i>
+                BarcodeDetector / html5-qrcode Ready
+            </span>
+        </div>
+
+        <div class="pos-cam-stage-wrap">
+            <video id="posCamVideo" class="pos-cam-video" playsinline muted autoplay style="display: none;"></video>
+            <div id="posCamFallbackBg" class="pos-cam-fallback-bg">
+                <i class="fas fa-barcode"></i>
+                <span id="posCamStatusText">جاري فحص توفر الكاميرا... أو استخدم المسح التجريبي بالأسفل</span>
+            </div>
+
+            <div class="pos-cam-reticle">
+                <span class="corner tl"></span>
+                <span class="corner tr"></span>
+                <span class="corner bl"></span>
+                <span class="corner br"></span>
+                <div class="pos-cam-laser"></div>
+            </div>
+
+            <div class="pos-cam-hud-pill" id="posCamHudBadge">
+                <span class="dot"></span>
+                <span>في انتظار رمز الباركود (EAN-13 / Code-128)</span>
+            </div>
+        </div>
+
+        <div class="pos-cam-controls-bar">
+            <button type="button" class="pos-smart-action-btn primary" id="posCamToggleLiveBtn" onclick="window.togglePosLiveCamera()">
+                <i class="fas fa-video"></i>
+                <span>تشغيل / إعادة محاولة الكاميرا</span>
+            </button>
+            <div class="pos-cam-manual-wrap">
+                <input type="text" id="posCamManualCode" class="form-control" placeholder="أو اكتب باركود واضغط مسح..." onkeydown="if(event.key==='Enter'){ event.preventDefault(); window.processScannedCamBarcode(this.value); }">
+                <button type="button" class="pos-smart-action-btn" onclick="window.processScannedCamBarcode(document.getElementById('posCamManualCode').value)">
+                    <i class="fas fa-crosshairs"></i> التقاط
+                </button>
+            </div>
+        </div>
+
+        <div class="pos-cam-demo-strip">
+            <span class="demo-title"><i class="fas fa-bolt"></i> محاكاة التقاط باركود فوري للعرض:</span>
+            <div class="demo-pills" id="posCamQuickBarcodes">
+                <!-- Populated dynamically by pos-smart-tools.js -->
+            </div>
+        </div>
+    </div>
+</div>
+    <div class="modal" id="dosageLabelsModal">
+    <div class="modal-content pos-labels-modal-content">
+        <button type="button" class="modal-close" onclick="window.closeDosageLabelsModal()" aria-label="Close"><i class="fas fa-times"></i></button>
+
+        <div class="pos-smart-modal-head no-print">
+            <div class="pos-smart-modal-title-wrap">
+                <span class="pos-smart-modal-icon label"><i class="fas fa-tags"></i></span>
+                <div>
+                    <h3>ملصقات الجرعة الحرارية للعلب (60×40mm)</h3>
+                    <p>طباعة استيكر تعليمات الاستخدام والباركود لكل دواء بدل الكتابة اليدوية بالقلم</p>
+                </div>
+            </div>
+            <span class="pos-future-chip">
+                <i class="fas fa-print"></i>
+                طباعة حرارية + باركود محلي Offline
+            </span>
+        </div>
+
+        <div class="pos-labels-toolbar no-print">
+            <div class="pos-labels-patient-field">
+                <label for="dosageLabelPatientInput"><i class="fas fa-user"></i> اسم المريض على الملصقات:</label>
+                <input type="text" id="dosageLabelPatientInput" class="form-control" value="عميل صيدلية RxFlow" oninput="window.updateAllDosageStickerPatient(this.value)">
+            </div>
+            <div class="pos-labels-actions">
+                <button type="button" class="pos-smart-action-btn" onclick="window.toggleAllDosageLabels(true)">
+                    <i class="fas fa-check-double"></i> تحديد الكل
+                </button>
+                <button type="button" class="btn-primary pos-labels-print-btn" onclick="window.printSelectedDosageLabels()">
+                    <i class="fas fa-print"></i> طباعة الاستيكرات المحددة
+                </button>
+            </div>
+        </div>
+
+        <div id="dosagePrintZone" class="pos-labels-grid">
+            <!-- Populated dynamically by pos-smart-tools.js -->
+        </div>
+    </div>
+</div>
+    <div class="modal" id="lostDemandModal">
+    <div class="modal-content pos-demand-modal-content">
+        <button type="button" class="modal-close" onclick="window.closeLostDemandModal()" aria-label="Close"><i class="fas fa-times"></i></button>
+
+        <div class="pos-smart-modal-head">
+            <div class="pos-smart-modal-title-wrap">
+                <span class="pos-smart-modal-icon demand"><i class="fas fa-clipboard-list"></i></span>
+                <div>
+                    <h3>كشكول النواقص الذكي (طلبات العملاء المفقودة)</h3>
+                    <p>سجّل أي دواء سأل عنه العميل ولم يجده لقياس الطلب الحقيقي وطلب البضاعة بأولوية</p>
+                </div>
+            </div>
+            <span class="pos-future-chip">
+                <i class="fas fa-chart-line"></i>
+                بديل كشكول النواقص الورقي
+            </span>
+        </div>
+
+        <form class="pos-demand-add-bar" onsubmit="event.preventDefault(); window.addLostDemandFromForm();">
+            <input type="text" id="lostDemandMedInput" class="form-control" placeholder="اسم الدواء أو المادة المطلوبة (مثال: Ozempic 1mg)..." required>
+            <input type="text" id="lostDemandNoteInput" class="form-control" placeholder="هاتف العميل / ملاحظة (اختياري)...">
+            <button type="submit" class="btn-primary pos-demand-add-btn">
+                <i class="fas fa-plus"></i> تسجيل طلب
+            </button>
+        </form>
+
+        <div class="pos-demand-summary-strip">
+            <span><i class="fas fa-fire" style="color: var(--danger);"></i> إجمالي الأصناف المطلوبة: <strong id="lostDemandUniqueCount">0</strong></span>
+            <span><i class="fas fa-users" style="color: var(--primary);"></i> مرات السؤال المسجلة: <strong id="lostDemandTotalHits">0</strong></span>
+            <button type="button" class="pos-smart-action-btn" onclick="window.sendLostDemandToPurchaseDraft()" style="margin-inline-start: auto;">
+                <i class="fas fa-truck-loading"></i> ترحيل العاجل لطلبية المشتريات
+            </button>
+        </div>
+
+        <div id="lostDemandListContainer" class="pos-demand-list">
+            <!-- Populated dynamically by pos-smart-tools.js -->
+        </div>
+    </div>
+</div>
+</div><!-- /.app-container -->
+
+        <!-- Command Search & Quick Options Modal (Triggered from Top-Nav or Ctrl+K) -->
+    <div class="modal" id="rxCommandSearchModal" aria-hidden="true">
+        <div class="modal-content rx-cmd-modal-content">
+            <div class="rx-cmd-header">
+                <div class="rx-cmd-input-row">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="globalSearchInput" autocomplete="off"
+                        placeholder="ابحث عن دواء، باركود، مريض، أو انتقل لشاشة في المنصة..."
+                        oninput="window.handleCommandModalInput(this.value)"
+                        onkeyup="window.handleGlobalSearch(this.value)">
+                    <button type="button" class="rx-cmd-close-kbd" onclick="window.closeCommandSearchModal()">Esc</button>
+                </div>
+
+                <!-- Ready Search Scope Options -->
+                <div class="rx-cmd-filters" id="rxCmdFilterPills">
+                    <button type="button" class="rx-cmd-filter-pill active" data-scope="all" onclick="window.setCommandSearchScope('all', this)">
+                        <i class="fas fa-border-all"></i> الكل
+                    </button>
+                    <button type="button" class="rx-cmd-filter-pill" data-scope="products" onclick="window.setCommandSearchScope('products', this)">
+                        <i class="fas fa-pills"></i> الأدوية والباركود
+                    </button>
+                    <button type="button" class="rx-cmd-filter-pill" data-scope="pages" onclick="window.setCommandSearchScope('pages', this)">
+                        <i class="fas fa-compass"></i> الشاشات والعمليات
+                    </button>
+                    <button type="button" class="rx-cmd-filter-pill" data-scope="patients" onclick="window.setCommandSearchScope('patients', this)">
+                        <i class="fas fa-users"></i> المرضى والعملاء
+                    </button>
+                </div>
+            </div>
+
+            <div class="rx-cmd-body">
+                <div>
+                    <p class="rx-cmd-section-label"><i class="fas fa-bolt"></i> خيارات البحث والوصول السريع</p>
+                    <div class="rx-cmd-quick-chips">
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.applyCommandPreset('Panadol', 'products')">
+                            <i class="fas fa-pills"></i> Panadol
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.applyCommandPreset('Augmentin', 'products')">
+                            <i class="fas fa-capsules"></i> Augmentin
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.location.href = (window.__rxDemoUrl ? window.__rxDemoUrl("/inventory") : "/rxflow-demo/inventory")">
+                            <i class="fas fa-boxes"></i> دليل المخزون والنواقص
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.location.href = (window.__rxDemoUrl ? window.__rxDemoUrl("/pos") : "/rxflow-demo/pos")">
+                            <i class="fas fa-cash-register"></i> فاتورة بيع POS
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.location.href = (window.__rxDemoUrl ? window.__rxDemoUrl("/prescription") : "/rxflow-demo/prescription")">
+                            <i class="fas fa-file-medical"></i> الروشتات الطبية
+                        </button>
+                        <button type="button" class="rx-cmd-quick-chip" onclick="window.location.href = (window.__rxDemoUrl ? window.__rxDemoUrl("/patients") : "/rxflow-demo/patients")">
+                            <i class="fas fa-file-invoice-dollar"></i> حسابات المرضى
+                        </button>
+                    </div>
+                </div>
+
+                <div id="rxCmdResultsSection">
+                    <p class="rx-cmd-section-label" id="rxCmdResultsLabel"><i class="fas fa-list"></i> النتائج المقترحة</p>
+                    <div class="rx-cmd-results-list" id="rxCmdResultsList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- AI Copilot Chat Trigger -->
+    <div class="ai-trigger" onclick="window.toggleAIChat()">
+        <i class="fas fa-robot"></i>
+        <span class="ping-dot"></span>
+    </div>
+    
+    <!-- AI Copilot Chat Window -->
+    <div class="ai-chat-window" id="aiChatWindow">
+        <div class="ai-chat-header">
+            <div style="display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-robot" style="color: white;"></i>
+                <div>
+                    <h4 style="margin: 0; font-size: 0.85rem; color: white;">المساعد الذكي (RxBot)</h4>
+                    <span style="font-size: 0.65rem; color: #e0f2fe; display: block;">متصل بالبيانات الحية</span>
+                </div>
+            </div>
+            <button class="modal-close" style="position: static; font-size: 1rem; color: white; background: transparent; border: none; cursor: pointer;" onclick="window.toggleAIChat()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="ai-chat-body" id="aiChatBody">
+            <!-- Messages injected dynamically -->
+        </div>
+        <div class="ai-chat-input-area" style="display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--panel-border); background: var(--bg-panel); align-items: center;">
+            <input type="text" id="aiChatInput" class="form-control" placeholder="اسأل RxBot عن النواقص، مبيعات اليوم..." onkeydown="window.handleAIChatKey(event)" style="flex-grow: 1; margin: 0; height: 42px;">
+            <button class="btn-primary" style="padding: 10px; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin: 0; background: var(--primary); border-color: var(--primary);" onclick="window.sendAIChat()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Common Shared Scripts -->
+    <script>
+(function () {
+    "use strict";
+
+    let cmdScope = "all";
+    let searchTimer = null;
+    let remoteProducts = [];
+
+    const isAr = () => (document.documentElement.lang || "ar") === "ar";
+
+    function getPagesCatalog() {
+        const ar = isAr();
+        return [
+            { title: ar ? "الرئيسية واللوحة التحليلية" : "Dashboard", sub: ar ? "نظرة عامة ومؤشرات الأداء" : "KPI overview & analytics", href: "/dashboard", icon: "fas fa-chart-line", keys: "dashboard home رئيسية لوحة تحكم مؤشرات" },
+            { title: ar ? "نقطة البيع (الكاشير POS)" : "Point of Sale (POS)", sub: ar ? "فواتير البيع السريعة والباركود" : "Fast checkout & barcode", href: "/pos", icon: "fas fa-cash-register", keys: "pos sale cashier بيع كاشير فاتورة نقطة" },
+            { title: ar ? "إدارة الروشتات الطبية" : "Prescriptions", sub: ar ? "تسجيل وصرف الروشتات" : "Manage & dispense prescriptions", href: "/prescription", icon: "fas fa-file-medical", keys: "prescription روشتات روشتة صرف طبي" },
+            { title: ar ? "المخزون والأدوية" : "Inventory & Batches", sub: ar ? "دليل الأدوية والنواقص والصلاحيات" : "Directory, shortages & expiry", href: "/inventory", icon: "fas fa-boxes", keys: "inventory stock drugs medicines batches مخزون ادوية نواقص صلاحية" },
+            { title: ar ? "حسابات المرضى والآجل" : "Patients & Credit", sub: ar ? "المديونيات والتحصيل وكشوف الحساب" : "Debt accounts & statements", href: "/patients", icon: "fas fa-file-invoice-dollar", keys: "patients debt credit مرضى عملاء اجل مديونية تحصيل" },
+            { title: ar ? "المشتريات والموردين" : "Purchases & Suppliers", sub: ar ? "فواتير التوريد وحسابات الشركات" : "Purchase invoices & suppliers", href: "/purchases", icon: "fas fa-truck", keys: "purchases suppliers invoices مشتريات موردين توريد" },
+            { title: ar ? "التقارير والتدقيق" : "Reports & Audit", sub: ar ? "المبيعات والأرباح وسجل الحركات" : "Sales, profits & activity trail", href: "/reports", icon: "fas fa-chart-pie", keys: "reports sales profit audit تقارير ارباح مبيعات" },
+            { title: ar ? "الورديات والمصاريف" : "Shifts & Expenses", sub: ar ? "صندوق الدرج والمصروفات اليومية" : "Cash drawer & daily expenses", href: "/shifts", icon: "fas fa-clock", keys: "shifts expenses drawer ورديات مصاريف درج" },
+            { title: ar ? "الفروع والحضور" : "Branches & Attendance", sub: ar ? "إدارة الفروع وسجل الحضور" : "Manage branches & attendance", href: "/branches", icon: "fas fa-store", keys: "branches attendance فروع حضور انصراف" },
+            { title: ar ? "مساعد الذكاء الاصطناعي (RxBot)" : "AI Copilot", sub: ar ? "تحليل فوري لبيانات الصيدلية" : "Live pharmacy AI assistant", href: "/chatbot", icon: "fas fa-robot", keys: "ai chatbot copilot rxbot ذكاء مساعد شات" },
+            { title: ar ? "الرسائل والتنبيهات" : "Messages", sub: ar ? "التواصل والرسائل الصادرة" : "Outbox messages & SMS", href: "/messages", icon: "fas fa-paper-plane", keys: "messages whatsapp sms رسائل واتساب" },
+            { title: ar ? "مركز الإشعارات" : "Notifications", sub: ar ? "تنبيهات النواقص وانتهاء الصلاحية" : "Expiry & low stock alerts", href: "/notifications", icon: "fas fa-bell", keys: "notifications alerts اشعارات تنبيهات" },
+            { title: ar ? "المستخدمين والصلاحيات" : "Users & Roles", sub: ar ? "طاقم العمل وأدوار الوصول" : "Staff & access permissions", href: "/users", icon: "fas fa-users-cog", keys: "users staff roles صلاحيات مستخدمين موظفين" },
+            { title: ar ? "الملف الشخصي" : "My Profile", sub: ar ? "تعديل البيانات وكلمة المرور" : "Account info & security", href: "/profile", icon: "fas fa-user-circle", keys: "profile password حسابي ملف شخصي" },
+            { title: ar ? "إعدادات المنصة" : "Settings", sub: ar ? "الهوية واللغة والإعدادات العامة" : "General preferences & config", href: "/settings", icon: "fas fa-cog", keys: "settings config اعدادات لغة عملة" },
+        ];
+    }
+
+    function escapeHtml(str) {
+        return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    window.selectCommandProduct = function (productId, name) {
+        if (typeof window.addToCart === "function" && window.location.pathname.includes("/pos")) {
+            window.addToCart(productId);
+            window.closeCommandSearchModal();
+            return;
+        }
+        window.location.href = (window.__rxDemoUrl ? window.__rxDemoUrl("/pos") : "/rxflow-demo/pos");
+    };
+
+    function renderCommandResults(query) {
+        const listEl = document.getElementById("rxCmdResultsList");
+        const labelEl = document.getElementById("rxCmdResultsLabel");
+        if (!listEl) return;
+
+        const q = (query || "").trim().toLowerCase();
+        const ar = isAr();
+        const htmlParts = [];
+
+        // 1. Products (remote /pos/search or local window.products)
+        if (cmdScope === "all" || cmdScope === "products") {
+            let matchedProducts = [];
+            if (remoteProducts.length > 0 && q.length >= 2) {
+                matchedProducts = remoteProducts;
+            } else if (Array.isArray(window.products) && window.products.length > 0) {
+                matchedProducts = q
+                    ? window.products.filter((p) =>
+                        (p.tradeName || "").toLowerCase().includes(q) ||
+                        (p.scientificName || "").toLowerCase().includes(q) ||
+                        (p.barcode || "").toLowerCase().includes(q)
+                    )
+                    : window.products.slice(0, 4);
+            }
+
+            matchedProducts.slice(0, 6).forEach((p) => {
+                const price = p.sellingPrice ?? p.prices?.[0]?.val ?? 0;
+                const stock = p.stock ?? p.boxQty ?? 0;
+                const isPos = window.location.pathname.includes("/pos") && typeof window.addToCart === "function";
+                const actionHint = isPos ? (ar ? "إضافة للسلة" : "Add to Cart") : (ar ? "فتح في POS" : "Open POS");
+                htmlParts.push(`
+                    <button type="button" class="rx-cmd-result-item" onclick="window.selectCommandProduct(${Number(p.id)}, '${escapeHtml(p.tradeName)}')">
+                        <div class="rx-cmd-result-main">
+                            <div class="rx-cmd-result-icon"><i class="fas fa-pills"></i></div>
+                            <div style="min-width: 0;">
+                                <div class="rx-cmd-result-title">${escapeHtml(p.tradeName)}</div>
+                                <div class="rx-cmd-result-sub">${escapeHtml(p.scientificName || p.activeIngredient || "")} • ${ar ? "المخزون:" : "Stock:"} ${stock} • ${Number(price).toFixed(2)} ${ar ? "ج.م" : "EGP"}</div>
+                            </div>
+                        </div>
+                        <span class="badge-custom info">${actionHint}</span>
+                    </button>
+                `);
+            });
+        }
+
+        // 2. Patients (from window.patients if available)
+        if ((cmdScope === "all" || cmdScope === "patients") && Array.isArray(window.patients) && window.patients.length > 0) {
+            const matchedPatients = q
+                ? window.patients.filter((pt) =>
+                    (pt.name || "").toLowerCase().includes(q) ||
+                    (pt.phone || "").toLowerCase().includes(q)
+                )
+                : window.patients.slice(0, 3);
+
+            matchedPatients.slice(0, 4).forEach((pt) => {
+                htmlParts.push(`
+                    <a href="/rxflow-demo/patients" class="rx-cmd-result-item" onclick="window.closeCommandSearchModal()">
+                        <div class="rx-cmd-result-main">
+                            <div class="rx-cmd-result-icon" style="background: var(--success-bg); color: var(--success);"><i class="fas fa-user"></i></div>
+                            <div style="min-width: 0;">
+                                <div class="rx-cmd-result-title">${escapeHtml(pt.name)}</div>
+                                <div class="rx-cmd-result-sub">${escapeHtml(pt.phone || "")} • ${ar ? "المديونية:" : "Debt:"} ${Number(pt.debt ?? 0).toFixed(2)} ${ar ? "ج.م" : "EGP"}</div>
+                            </div>
+                        </div>
+                        <span class="badge-custom success">${ar ? "حساب مريض" : "Patient"}</span>
+                    </a>
+                `);
+            });
+        }
+
+        // 3. Pages & Quick Jumps
+        if (cmdScope === "all" || cmdScope === "pages") {
+            const pages = getPagesCatalog().filter((pg) =>
+                !q || pg.title.toLowerCase().includes(q) || pg.sub.toLowerCase().includes(q) || pg.keys.toLowerCase().includes(q)
+            );
+            pages.slice(0, q ? 6 : 5).forEach((pg) => {
+                htmlParts.push(`
+                    <a href="${pg.href}" class="rx-cmd-result-item" onclick="window.closeCommandSearchModal()">
+                        <div class="rx-cmd-result-main">
+                            <div class="rx-cmd-result-icon"><i class="${pg.icon}"></i></div>
+                            <div style="min-width: 0;">
+                                <div class="rx-cmd-result-title">${escapeHtml(pg.title)}</div>
+                                <div class="rx-cmd-result-sub">${escapeHtml(pg.sub)}</div>
+                            </div>
+                        </div>
+                        <i class="fas ${ar ? "fa-arrow-left" : "fa-arrow-right"}" style="color: var(--text-muted); font-size: 0.8rem;"></i>
+                    </a>
+                `);
+            });
+        }
+
+        if (labelEl) {
+            labelEl.innerHTML = `<i class="fas fa-list"></i> ${q ? (ar ? `نتائج البحث عن "${escapeHtml(query.trim())}"` : `Results for "${escapeHtml(query.trim())}"`) : (ar ? "النتائج والوصول السريع" : "Suggestions & Destinations")}`;
+        }
+
+        if (htmlParts.length === 0) {
+            listEl.innerHTML = `<div style="padding: 1.5rem; text-align: center; color: var(--text-muted); font-size: 0.84rem;">${ar ? "لم يتم العثور على نتائج مطابقة — جرّب اختيار تصنيف آخر أو الانتقال لدليل الأدوية." : "No matching results found — try another filter or open Inventory."}</div>`;
+            return;
+        }
+
+        listEl.innerHTML = htmlParts.join("");
+    }
+
+    window.handleCommandModalInput = function (val) {
+        renderCommandResults(val);
+
+        const q = (val || "").trim();
+        if (q.length < 2 || (cmdScope !== "all" && cmdScope !== "products")) {
+            remoteProducts = [];
+            return;
+        }
+
+        clearTimeout(searchTimer);
+        searchTimer = setTimeout(async () => {
+            try {
+                const res = await fetch(`/pos/search?q=${encodeURIComponent(q)}`, {
+                    headers: { Accept: "application/json", "X-Requested-With": "XMLHttpRequest" }
+                });
+                if (!res.ok) return;
+                const data = await res.json();
+                if (data.success && Array.isArray(data.products)) {
+                    remoteProducts = data.products;
+                    const currentInput = document.getElementById("globalSearchInput")?.value || "";
+                    if (currentInput.trim() === q) {
+                        renderCommandResults(currentInput);
+                    }
+                }
+            } catch (e) {}
+        }, 220);
+    };
+
+    window.setCommandSearchScope = function (scope, btnEl) {
+        cmdScope = scope || "all";
+        document.querySelectorAll("#rxCmdFilterPills .rx-cmd-filter-pill").forEach((b) => b.classList.remove("active"));
+        if (btnEl) {
+            btnEl.classList.add("active");
+        } else {
+            document.querySelector(`#rxCmdFilterPills .rx-cmd-filter-pill[data-scope="${cmdScope}"]`)?.classList.add("active");
+        }
+        const input = document.getElementById("globalSearchInput");
+        window.handleCommandModalInput(input?.value || "");
+        input?.focus();
+    };
+
+    window.applyCommandPreset = function (query, scope) {
+        if (scope) window.setCommandSearchScope(scope);
+        const input = document.getElementById("globalSearchInput");
+        if (input) {
+            input.value = query;
+            window.handleCommandModalInput(query);
+            if (typeof window.handleGlobalSearch === "function") {
+                window.handleGlobalSearch(query);
+            }
+            input.focus();
+        }
+    };
+
+    window.openCommandSearchModal = function () {
+        const modal = document.getElementById("rxCommandSearchModal");
+        if (!modal) return;
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+        const input = document.getElementById("globalSearchInput");
+        renderCommandResults(input?.value || "");
+        setTimeout(() => input?.focus(), 40);
+    };
+
+    window.closeCommandSearchModal = function () {
+        const modal = document.getElementById("rxCommandSearchModal");
+        if (!modal) return;
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+    };
+
+    // Ctrl+K / Cmd+K shortcut + Escape
+    document.addEventListener("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+            e.preventDefault();
+            const modal = document.getElementById("rxCommandSearchModal");
+            if (modal?.classList.contains("active")) {
+                window.closeCommandSearchModal();
+            } else {
+                window.openCommandSearchModal();
+            }
+        } else if (e.key === "Escape") {
+            window.closeCommandSearchModal();
+        }
+    });
+})();
+</script>
+            <script src="/rxflow-demo/js/common.js?v=1797532136"></script>
+        
+        <!-- POS AJAX Config -->
+    <script>
+        window.POS_ROUTES = {
+            initData : "/pos/init-data",
+            search   : "/pos/search",
+            checkout : "/pos/checkout",
+        };
+        window.CSRF_TOKEN = "06xihVmCDJe0624he6BU03hZO1sN3PCBGGtEYAMq";
+    </script>
+    <!-- Page Specific Script -->
+    <script src="/rxflow-demo/js/pos.js?v=1797532254"></script>
+    <script src="/rxflow-demo/js/pos-smart-tools.js?v=1797532254"></script>
+</body>
+</html>
