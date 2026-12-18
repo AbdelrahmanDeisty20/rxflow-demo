@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797620036">
-    <meta name="csrf-token" content="ykRbw2ZPyiTatpg4DkLYQ5sXgyHo11Gvdf14HfG7">
+    <meta name="csrf-token" content="1biqoYBOBmc7ZeiunkvTdwdjwAY8CL1RPQHhWuRJ">
     <style>
 /* Chat Bubbles Layout */
 .chat-bubble-container {
@@ -308,7 +308,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                     <span id="activeUserRoleText">مدير النظام</span>
                 </div>
                 <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
-                    <input type="hidden" name="_token" value="ykRbw2ZPyiTatpg4DkLYQ5sXgyHo11Gvdf14HfG7" autocomplete="off">                    <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                    <input type="hidden" name="_token" value="1biqoYBOBmc7ZeiunkvTdwdjwAY8CL1RPQHhWuRJ" autocomplete="off">                    <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                         <i class="fas fa-sign-out-alt"></i>
                     </button>
                 </form>
@@ -775,7 +775,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "ykRbw2ZPyiTatpg4DkLYQ5sXgyHo11Gvdf14HfG7",
+                    "X-CSRF-TOKEN": "1biqoYBOBmc7ZeiunkvTdwdjwAY8CL1RPQHhWuRJ",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -788,7 +788,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "ykRbw2ZPyiTatpg4DkLYQ5sXgyHo11Gvdf14HfG7",
+                    "X-CSRF-TOKEN": "1biqoYBOBmc7ZeiunkvTdwdjwAY8CL1RPQHhWuRJ",
                 },
                 body: JSON.stringify({ message: message }),
             });
