@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797613476">
-    <meta name="csrf-token" content="5bGBD4QSCKIrBR6wdUdGzoAYePy5jOrdLuU2aW00">
+    <meta name="csrf-token" content="RCf8cJd9dKSG2RTIs1cZmmQdNVtEh62be55Jkdf8">
     </head>
 <body>
     <div class="app-container">
@@ -184,7 +184,7 @@
                     <span id="activeUserRoleText">مدير النظام</span>
                 </div>
                 <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
-                    <input type="hidden" name="_token" value="5bGBD4QSCKIrBR6wdUdGzoAYePy5jOrdLuU2aW00" autocomplete="off">                    <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                    <input type="hidden" name="_token" value="RCf8cJd9dKSG2RTIs1cZmmQdNVtEh62be55Jkdf8" autocomplete="off">                    <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                         <i class="fas fa-sign-out-alt"></i>
                     </button>
                 </form>
@@ -711,7 +711,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "5bGBD4QSCKIrBR6wdUdGzoAYePy5jOrdLuU2aW00",
+                    "X-CSRF-TOKEN": "RCf8cJd9dKSG2RTIs1cZmmQdNVtEh62be55Jkdf8",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -724,7 +724,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "5bGBD4QSCKIrBR6wdUdGzoAYePy5jOrdLuU2aW00",
+                    "X-CSRF-TOKEN": "RCf8cJd9dKSG2RTIs1cZmmQdNVtEh62be55Jkdf8",
                 },
                 body: JSON.stringify({ message: message }),
             });

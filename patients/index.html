@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797613476">
-    <meta name="csrf-token" content="2apSp95iKmAS9Prd5WHeX7tykBypLpGW8d6FMtQW">
+    <meta name="csrf-token" content="JFRK7bAXWvgrbQ6iBwDTKJKzF4VDZWgxNAoBWVeJ">
     </head>
 <body>
     <div class="app-container">
@@ -184,7 +184,7 @@
                     <span id="activeUserRoleText">مدير النظام</span>
                 </div>
                 <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
-                    <input type="hidden" name="_token" value="2apSp95iKmAS9Prd5WHeX7tykBypLpGW8d6FMtQW" autocomplete="off">                    <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                    <input type="hidden" name="_token" value="JFRK7bAXWvgrbQ6iBwDTKJKzF4VDZWgxNAoBWVeJ" autocomplete="off">                    <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                         <i class="fas fa-sign-out-alt"></i>
                     </button>
                 </form>
@@ -735,7 +735,7 @@
         <h3 style="margin-bottom: 1.25rem; color: var(--primary);"><i class="fas fa-user-plus"></i>
             فتح حساب ائتماني لمريض جديد</h3>
         <form id="addPatientForm">
-            <input type="hidden" name="_token" value="2apSp95iKmAS9Prd5WHeX7tykBypLpGW8d6FMtQW" autocomplete="off">            <div class="form-group">
+            <input type="hidden" name="_token" value="JFRK7bAXWvgrbQ6iBwDTKJKzF4VDZWgxNAoBWVeJ" autocomplete="off">            <div class="form-group">
                 <label for="patNameAr">الاسم بالكامل (عربي)</label>
                 <input type="text" id="patNameAr" name="patient_name_ar" class="form-control"
                     placeholder="أحمد محمد علي">
@@ -803,7 +803,7 @@
         <h3 style="margin-bottom: 1.25rem; color: var(--success);"><i class="fas fa-hand-holding-usd"></i>
             تحصيل سداد مديونية</h3>
         <form id="collectPaymentForm">
-            <input type="hidden" name="_token" value="2apSp95iKmAS9Prd5WHeX7tykBypLpGW8d6FMtQW" autocomplete="off">            <input type="hidden" id="collectPatientId" name="patient_id">
+            <input type="hidden" name="_token" value="JFRK7bAXWvgrbQ6iBwDTKJKzF4VDZWgxNAoBWVeJ" autocomplete="off">            <input type="hidden" id="collectPatientId" name="patient_id">
             <input type="hidden" id="collectPatientDebt" name="patients[debt]">
             <div
                 style="background: var(--bg-app); padding: 12px; border-radius: 8px; border: 1px solid var(--panel-border); margin-bottom: 15px;">
@@ -1194,7 +1194,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "2apSp95iKmAS9Prd5WHeX7tykBypLpGW8d6FMtQW",
+                    "X-CSRF-TOKEN": "JFRK7bAXWvgrbQ6iBwDTKJKzF4VDZWgxNAoBWVeJ",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -1207,7 +1207,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "2apSp95iKmAS9Prd5WHeX7tykBypLpGW8d6FMtQW",
+                    "X-CSRF-TOKEN": "JFRK7bAXWvgrbQ6iBwDTKJKzF4VDZWgxNAoBWVeJ",
                 },
                 body: JSON.stringify({ message: message }),
             });
