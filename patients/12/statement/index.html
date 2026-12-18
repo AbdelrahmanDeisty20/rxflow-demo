@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797620036">
-    <meta name="csrf-token" content="lBUQPzimU2LiGOMgFncwO5KN2xL3o0aIpbBjfwWJ">
+    <meta name="csrf-token" content="tp3m8D6DHBznjh3vP9eJMWbSY05PEO10ibmne8pa">
     </head>
 <body>
     <div class="app-container">
@@ -192,7 +192,7 @@
                     <span id="activeUserRoleText">مدير النظام</span>
                 </div>
                 <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
-                    <input type="hidden" name="_token" value="lBUQPzimU2LiGOMgFncwO5KN2xL3o0aIpbBjfwWJ" autocomplete="off">                    <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                    <input type="hidden" name="_token" value="tp3m8D6DHBznjh3vP9eJMWbSY05PEO10ibmne8pa" autocomplete="off">                    <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                         <i class="fas fa-sign-out-alt"></i>
                     </button>
                 </form>
@@ -395,7 +395,7 @@
         <button class="modal-close" onclick="closeModal('collectPaymentModal')"><i class="fas fa-times"></i></button>
         <h3 style="margin-bottom: 1.25rem; color: var(--success);"><i class="fas fa-hand-holding-usd"></i> تحصيل سداد مديونية</h3>
         <form id="collectPaymentForm" method="POST">
-            <input type="hidden" name="_token" value="lBUQPzimU2LiGOMgFncwO5KN2xL3o0aIpbBjfwWJ" autocomplete="off">            <input type="hidden" name="patient_id" value="12">
+            <input type="hidden" name="_token" value="tp3m8D6DHBznjh3vP9eJMWbSY05PEO10ibmne8pa" autocomplete="off">            <input type="hidden" name="patient_id" value="12">
             <input type="hidden" name="patients[debt]" value="0.00">
             <div style="background: var(--bg-app); padding: 12px; border-radius: 8px; border: 1px solid var(--panel-border); margin-bottom: 15px;">
                 <span style="font-size: 0.78rem; color: var(--text-muted); display: block; margin-bottom: 3px;">المريض:</span>
@@ -781,7 +781,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "lBUQPzimU2LiGOMgFncwO5KN2xL3o0aIpbBjfwWJ",
+                    "X-CSRF-TOKEN": "tp3m8D6DHBznjh3vP9eJMWbSY05PEO10ibmne8pa",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -794,7 +794,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "lBUQPzimU2LiGOMgFncwO5KN2xL3o0aIpbBjfwWJ",
+                    "X-CSRF-TOKEN": "tp3m8D6DHBznjh3vP9eJMWbSY05PEO10ibmne8pa",
                 },
                 body: JSON.stringify({ message: message }),
             });
