@@ -1512,7 +1512,8 @@ window.showToast = function(message) {
 
 window.formatCurrency = function(val) {
     if (val === undefined || val === null) val = 0;
-    return val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " ج.م";
+    const isAr = (document.documentElement.lang || window.currentSystemLang || "ar") === "ar";
+    return Number(val).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + (isAr ? " ج.م" : " EGP");
 };
 
 window.logActivity = function(type, detail) {

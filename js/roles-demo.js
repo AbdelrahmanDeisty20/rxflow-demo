@@ -207,7 +207,7 @@
 
     window.resolveRxModuleFromHref = function (rawHref) {
         const href = String(rawHref || "").split("?")[0].split("#")[0];
-        if (!href || href === "/" || /\/(rxflow-demo\/)?(en\/?)?$/i.test(href)) return null; // Landing Page always open
+        if (!href || href === "/" || /^\/(?:rxflow-demo\/?)?(?:en\/?)?$/i.test(href)) return null; // Landing Page always open
         const m = href.match(/\/(?:rxflow-demo\/)?(?:en\/)?(dashboard|pos|prescription|inventory|patients|purchases|reports|shifts|branches|chatbot|messages|notifications|users|profile|settings|admin)(?:\/|$)/i);
         return m ? m[1].toLowerCase() : null;
     };
@@ -310,20 +310,46 @@
     function applyFinancialAndReadOnlyGuards(role) {
         const ar = isAr();
 
+        // When unmasking financial figures, recompute live figures from dashboard.js if available
+        if (!role.hideFinancials) {
+            if (typeof window.renderMockupDashboard === "function") {
+                try { window.renderMockupDashboard(); } catch (e) {}
+            }
+            if (typeof window.renderOperationalSummary === "function") {
+                try { window.renderOperationalSummary(); } catch (e) {}
+            }
+            if (typeof window.initDynamicGreetings === "function") {
+                try { window.initDynamicGreetings(); } catch (e) {}
+            }
+        }
+
         // Mask sensitive revenue/expenses figures for Cashier / Storekeeper / HR / Salesman / Tech
         const sensitiveIds = ["dashboardDailySalesVal", "kpiTodayExpenses"];
         sensitiveIds.forEach(id => {
             const el = document.getElementById(id);
             if (!el) return;
-            if (!el.dataset.rxOrigText && !/🔒|••••/.test(el.textContent)) {
-                el.dataset.rxOrigText = el.textContent;
+            const rawTxt = (el.textContent || "").trim();
+            if (!/🔒|••••/.test(rawTxt) && /[1-9]/.test(rawTxt)) {
+                el.dataset.rxOrigText = rawTxt;
             }
             if (role.hideFinancials) {
                 el.innerHTML = `<span class="rx-kpi-masked" title="${ar ? "محجوب حسب صلاحيات الدور" : "Hidden by role permissions"}"><i class="fas fa-lock"></i> ••••• (${ar ? "مقيد" : "Restricted"})</span>`;
-            } else if (el.dataset.rxOrigText && /🔒|••••/.test(el.textContent)) {
+            } else if (/🔒|••••/.test(rawTxt) && el.dataset.rxOrigText) {
                 el.textContent = el.dataset.rxOrigText;
             }
         });
+
+        // Mask RxBot financial summary sentence when role.hideFinancials is active
+        const greetEl = document.getElementById("dynamicGreetingText");
+        if (greetEl) {
+            if (role.hideFinancials) {
+                greetEl.innerHTML = ar
+                    ? `أهلاً <strong>${escapeHtml(role.userAr)}</strong> (${escapeHtml(role.nameAr)}) — <span style="color:var(--warning-text);font-weight:700;"><i class="fas fa-lock"></i> المبيعات الإجمالية والمصاريف محجوبة حسب صلاحياتك</span>`
+                    : `Welcome <strong>${escapeHtml(role.userEn)}</strong> (${escapeHtml(role.nameEn)}) — <span style="color:var(--warning-text);font-weight:700;"><i class="fas fa-lock"></i> Total revenue & expenses restricted by your role</span>`;
+            } else if (typeof window.initDynamicGreetings === "function") {
+                try { window.initDynamicGreetings(); } catch (e) {}
+            }
+        }
 
         // Read-only banner for Reviewer/Auditor role (and toggle write-action hints)
         const existingReadBanner = document.getElementById("rxReadOnlyBanner");
@@ -518,9 +544,8 @@
             </button>
         `).join("");
 
-        const main = document.querySelector("main.main-content");
-        if (!main) return;
-        main.style.position = "relative";
+        const host = document.body || document.querySelector("main.main-content");
+        if (!host) return;
 
         const guard = existingGuard || document.createElement("div");
         guard.id = "rxPageRoleGuardOverlay";
@@ -541,7 +566,7 @@
                 </div>
             </div>
         `;
-        if (!existingGuard) main.appendChild(guard);
+        if (!existingGuard) host.appendChild(guard);
     }
 
     window.applyRxRolePermissionsToUI = function () {

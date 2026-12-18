@@ -7365,14 +7365,32 @@ html[dir="ltr"] .rx-role-popover {
 
 .mobile-drawer-roles-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
     padding: 0.45rem 1rem 0.9rem;
 }
 
-@media (max-width: 375px) {
-    .mobile-drawer-roles-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+.mobile-drawer-role-pill:last-child:nth-child(odd) {
+    grid-column: span 2;
+}
+
+@media (max-width: 1360px) {
+    .rx-topnav-link {
+        padding: 0 5.5px !important;
+        font-size: 0.74rem !important;
+        gap: 4px !important;
+    }
+    .rx-topnav-right {
+        gap: 4px !important;
+    }
+    .rx-topnav-branch-select {
+        max-width: 96px !important;
+    }
+    .rx-user-meta #activeUserNameText,
+    .rx-user-meta #activeUserRoleText {
+        max-width: 92px;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 }
 

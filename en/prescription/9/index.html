@@ -13,8 +13,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797623016">
-    <meta name="csrf-token" content="mdwUvHyNRJUkWlTzPOTAuOTaMfDrsuFU5cGh7PGo">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797624208">
+    <meta name="csrf-token" content="n8Ch3r1OLNbwncF5M9FdtlFzwdTY10FIaZHvKhiZ">
     </head>
 <body>
     <div class="app-container">
@@ -194,7 +194,7 @@
                     </div>
                     <i class="fas fa-chevron-down rx-role-chevron"></i>
                     <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
-                        <input type="hidden" name="_token" value="mdwUvHyNRJUkWlTzPOTAuOTaMfDrsuFU5cGh7PGo" autocomplete="off">                        <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <input type="hidden" name="_token" value="n8Ch3r1OLNbwncF5M9FdtlFzwdTY10FIaZHvKhiZ" autocomplete="off">                        <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                             <i class="fas fa-sign-out-alt"></i>
                         </button>
                     </form>
@@ -320,7 +320,7 @@
 
                                             <div style="margin-top: 2rem; border-top: 1px solid var(--panel-border); padding-top: 1.5rem;">
                             <form action="/rxflow-demo/prescription/9" method="POST">
-                                <input type="hidden" name="_token" value="mdwUvHyNRJUkWlTzPOTAuOTaMfDrsuFU5cGh7PGo" autocomplete="off">                                <input type="hidden" name="_method" value="PUT">                                <button type="submit" class="btn-primary" style="background: var(--success); border-color: var(--success); width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: bold; padding: 12px;">
+                                <input type="hidden" name="_token" value="n8Ch3r1OLNbwncF5M9FdtlFzwdTY10FIaZHvKhiZ" autocomplete="off">                                <input type="hidden" name="_method" value="PUT">                                <button type="submit" class="btn-primary" style="background: var(--success); border-color: var(--success); width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: bold; padding: 12px;">
                                     <i class="fas fa-check-double"></i> Dispense Prescription Now
                                 </button>
                             </form>
@@ -725,7 +725,7 @@
     });
 })();
 </script>
-    <script src="/rxflow-demo/js/roles-demo.js?v=1797623027"></script>
+    <script src="/rxflow-demo/js/roles-demo.js?v=1797624208"></script>
             <script>
     window.CoreAjax = {
         fetchHeaderNotifications: async function () {
@@ -745,7 +745,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "mdwUvHyNRJUkWlTzPOTAuOTaMfDrsuFU5cGh7PGo",
+                    "X-CSRF-TOKEN": "n8Ch3r1OLNbwncF5M9FdtlFzwdTY10FIaZHvKhiZ",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -758,7 +758,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "mdwUvHyNRJUkWlTzPOTAuOTaMfDrsuFU5cGh7PGo",
+                    "X-CSRF-TOKEN": "n8Ch3r1OLNbwncF5M9FdtlFzwdTY10FIaZHvKhiZ",
                 },
                 body: JSON.stringify({ message: message }),
             });

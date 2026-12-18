@@ -13,8 +13,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797623016">
-    <meta name="csrf-token" content="asgPm4XeghdCJbOGQs9A7T4jGaCP5kKqkqyHj21C">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797624208">
+    <meta name="csrf-token" content="QNQDpPNJ8cA95DVHQ7XqcWFqYGUHVNNB9oSY8G7B">
     <style>
 /* Chat Bubbles Layout */
 .chat-bubble-container {
@@ -310,7 +310,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                     </div>
                     <i class="fas fa-chevron-down rx-role-chevron"></i>
                     <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
-                        <input type="hidden" name="_token" value="asgPm4XeghdCJbOGQs9A7T4jGaCP5kKqkqyHj21C" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <input type="hidden" name="_token" value="QNQDpPNJ8cA95DVHQ7XqcWFqYGUHVNNB9oSY8G7B" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                             <i class="fas fa-sign-out-alt"></i>
                         </button>
                     </form>
@@ -766,7 +766,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
     });
 })();
 </script>
-    <script src="/rxflow-demo/js/roles-demo.js?v=1797623027"></script>
+    <script src="/rxflow-demo/js/roles-demo.js?v=1797624208"></script>
             <script>
     window.CoreAjax = {
         fetchHeaderNotifications: async function () {
@@ -786,7 +786,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "asgPm4XeghdCJbOGQs9A7T4jGaCP5kKqkqyHj21C",
+                    "X-CSRF-TOKEN": "QNQDpPNJ8cA95DVHQ7XqcWFqYGUHVNNB9oSY8G7B",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -799,7 +799,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "asgPm4XeghdCJbOGQs9A7T4jGaCP5kKqkqyHj21C",
+                    "X-CSRF-TOKEN": "QNQDpPNJ8cA95DVHQ7XqcWFqYGUHVNNB9oSY8G7B",
                 },
                 body: JSON.stringify({ message: message }),
             });
