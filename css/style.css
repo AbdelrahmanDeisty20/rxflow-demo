@@ -7261,6 +7261,37 @@ html.rx-splash-done #rxPharmacySplashOverlay {
     }
 }
 
+/* ==========================================================================
+   Navigation Polish, Quick Actions 12-Tile Grid & Small-Screen Topbar Guard
+   ========================================================================== */
+.dash-quick-grid {
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)) !important;
+}
+
+@media (max-width: 768px) {
+    .top-header-actions {
+        width: 100%;
+    }
+    .top-header-actions > a,
+    .top-header-actions > button {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 640px) {
+    .dash-quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 520px) {
+    .rx-topnav-welcome-btn {
+        display: none !important;
+    }
+}
+
+
 
 
 

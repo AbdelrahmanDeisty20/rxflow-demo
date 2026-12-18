@@ -8,12 +8,12 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="csrf-token" content="uWl1JL0tqxVk6qpIwa1DP9x8sRejbS8uRtk4O027">
+    <meta name="csrf-token" content="TZr5ZTk0LjEheWTnNPCHGoxK4cRTmfDKnIcaLgam">
     <title>RxFlow PHARMACY - Platform Administration</title>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS (UI #5 Top-Nav Azure System) -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797620036">
     <style>
         :root {
             --super-admin-primary: #0284c7;
@@ -116,6 +116,52 @@
                 display: flex;
             }
         }
+        @media (max-width: 768px) {
+            .plan-cards-grid {
+                grid-template-columns: 1fr;
+            }
+            #companiesSection .header-search,
+            #paymentsSection .header-search,
+            #auditSection .header-search {
+                min-width: 100% !important;
+                max-width: 100% !important;
+                flex: 1 1 100% !important;
+            }
+            #companiesSection select.form-control {
+                width: 100% !important;
+                flex: 1 1 140px;
+            }
+            #settingsSection .form-grid-2,
+            #settingsSection .form-grid-3,
+            #settingsSection .form-grid-4 {
+                grid-template-columns: 1fr !important;
+            }
+            .top-header .header-actions {
+                width: 100%;
+                flex-wrap: wrap;
+                justify-content: flex-start;
+            }
+            .top-header .header-actions > button,
+            .top-header .header-actions > a {
+                flex: 1 1 auto;
+                justify-content: center;
+            }
+        }
+        @media (max-width: 640px) {
+            .admin-topnav-btn-label {
+                display: none;
+            }
+            .admin-topnav-portal-btn {
+                width: 34px !important;
+                padding: 0 !important;
+                justify-content: center !important;
+            }
+        }
+        @media (max-width: 440px) {
+            #adminTopnav .rx-topnav-role-badge {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body>
@@ -177,9 +223,14 @@
                 </div>
 
                 <div class="rx-topnav-right">
-                    <a href="/rxflow-demo/en/dashboard" class="btn-secondary" style="background: var(--topnav-surface); border-color: #334155; color: #e2e8f0; padding: 6px 11px; font-size: 0.76rem; height: 34px;">
+                    <a href="/rxflow-demo/en/" class="btn-secondary admin-topnav-portal-btn" style="background: var(--topnav-surface); border-color: #334155; color: #e2e8f0; padding: 6px 11px; font-size: 0.76rem; height: 34px; text-decoration: none;" title="Welcome Home (/)">
+                        <i class="fas fa-home" style="color: #38bdf8;"></i>
+                        <span class="admin-topnav-btn-label">Welcome</span>
+                    </a>
+
+                    <a href="/rxflow-demo/en/dashboard" class="btn-secondary admin-topnav-portal-btn" style="background: var(--topnav-surface); border-color: #334155; color: #e2e8f0; padding: 6px 11px; font-size: 0.76rem; height: 34px; text-decoration: none;" title="Pharmacy Portal">
                         <i class="fas fa-arrow-left" style="color: #38bdf8;"></i>
-                        <span>Pharmacy Portal</span>
+                        <span class="admin-topnav-btn-label">Pharmacy Portal</span>
                     </a>
 
                     <a data-rx-lang-switch="1" href="/rxflow-demo/admin" class="rx-topnav-icon-btn" title="Language / اللغة" id="headerLangToggleBtn">
@@ -199,7 +250,7 @@
                             <span id="activeUserRoleText">Super Admin</span>
                         </div>
                         <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
-                            <input type="hidden" name="_token" value="uWl1JL0tqxVk6qpIwa1DP9x8sRejbS8uRtk4O027" autocomplete="off">                            <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem;">
+                            <input type="hidden" name="_token" value="TZr5ZTk0LjEheWTnNPCHGoxK4cRTmfDKnIcaLgam" autocomplete="off">                            <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem;">
                                 <i class="fas fa-sign-out-alt"></i>
                             </button>
                         </form>
@@ -216,6 +267,8 @@
             <a href="#" data-section="adminsSection" onclick="showSection('adminsSection', this); return false;"><i class="fas fa-users-cog"></i> Admins</a>
             <a href="#" data-section="settingsSection" onclick="showSection('settingsSection', this); return false;"><i class="fas fa-sliders-h"></i> Settings</a>
             <a href="#" data-section="auditSection" onclick="showSection('auditSection', this); return false;"><i class="fas fa-clipboard-list"></i> Audit</a>
+            <a href="/rxflow-demo/en/dashboard"><i class="fas fa-chart-line"></i> Portal</a>
+            <a href="/rxflow-demo/en/"><i class="fas fa-home"></i> Site Home</a>
         </div>
 
         <!-- Full-Width Workspace -->
@@ -937,8 +990,8 @@
     <div id="toastContainer" class="toast-container"></div>
 
     <!-- Shared Common Scripts -->
-    <script src="/rxflow-demo/js/common.js"></script>
+    <script src="/rxflow-demo/js/common.js?v=1797620011"></script>
     <!-- Super Admin Specific Logic -->
-    <script src="/rxflow-demo/admin-assets/dashboard.js"></script>
+    <script src="/rxflow-demo/admin-assets/dashboard.js?v=1797082241"></script>
 </body>
 </html>

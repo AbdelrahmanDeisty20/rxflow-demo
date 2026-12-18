@@ -140,6 +140,8 @@
             ["/users", "fas fa-users-cog", isAr ? "المستخدمين" : "Users"],
             ["/profile", "fas fa-user-circle", isAr ? "الملف الشخصي" : "Profile"],
             ["/settings", "fas fa-cog", isAr ? "الإعدادات" : "Settings"],
+            ["/admin", "fas fa-server", isAr ? "الإدارة العامة للمؤسسة" : "Owner Admin"],
+            ["/", "fas fa-home", isAr ? "الواجهة الترحيبية" : "Landing Page"],
         ];
         return items.map(([href, icon, label]) =>
             `<a href="${href}" class="mobile-drawer-nav-link ${curPath.startsWith(href) ? "active" : ""}" onclick="window.closeMobileDrawer()"><i class="${icon}"></i><span>${label}</span></a>`
@@ -215,6 +217,12 @@
             <div class="mobile-drawer-divider"></div>
             <p class="mobile-drawer-section-label"><i class="fas fa-bolt"></i> ${isAr ? "تفضيلات سريعة" : "Quick Preferences"}</p>
             <div class="mobile-drawer-actions">
+                <a class="mobile-drawer-action-btn" href="/" style="text-decoration:none;" onclick="window.closeMobileDrawer()">
+                    <i class="fas fa-home" style="color:#0ea5e9;"></i> <span>${isAr ? "الواجهة الترحيبية للموقع" : "Back to Site Home"}</span>
+                </a>
+                <a class="mobile-drawer-action-btn" href="/admin" style="text-decoration:none;" onclick="window.closeMobileDrawer()">
+                    <i class="fas fa-server" style="color:var(--primary);"></i> <span>${isAr ? "الإدارة العامة للمؤسسة" : "Platform Owner Admin"}</span>
+                </a>
                 <button class="mobile-drawer-action-btn" onclick="window.closeMobileDrawer(); window.openCommandSearchModal?.();">
                     <i class="fas fa-search"></i> <span>${isAr ? "بحث سريع في المنصة" : "Quick Search"}</span>
                     <span class="mobile-drawer-badge">Ctrl K</span>

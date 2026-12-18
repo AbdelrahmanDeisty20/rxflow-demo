@@ -14,8 +14,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797613476">
-    <meta name="csrf-token" content="UYRARw5N5D6Z9COEFt3PrWUxj1JG2gAwRUu9fkV6">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797620036">
+    <meta name="csrf-token" content="7bsBwnijiQAShZXP8D3Xd8qoxuLC9g5NDAzTXncd">
     <style>
     .main-content {
         padding: 0.65rem 1.25rem 0.75rem !important;
@@ -119,11 +119,14 @@
                         <a href="/rxflow-demo/en/settings" class="">
                             <i class="fas fa-cog"></i><span>Settings</span>
                         </a>
-                                                    <div class="rx-topnav-dropdown-divider"></div>
-                            <a href="/rxflow-demo/en/admin" class="" style="color: var(--primary);">
-                                <i class="fas fa-server" style="color: var(--primary);"></i><span>Super Admin Console</span>
-                            </a>
-                                            </div>
+                                                <div class="rx-topnav-dropdown-divider"></div>
+                        <a href="/rxflow-demo/en/admin" class="" style="color: var(--primary);">
+                            <i class="fas fa-server" style="color: var(--primary);"></i><span>Institution Owner Admin</span>
+                        </a>
+                        <a href="/rxflow-demo/en/">
+                            <i class="fas fa-home" style="color: #0ea5e9;"></i><span>Landing Page</span>
+                        </a>
+                    </div>
                 </li>
             </ul>
         </div>
@@ -152,6 +155,11 @@
                             Main Branch (Cairo)
                         </option>
                                                 </select>
+
+            <!-- Landing Page Return Button -->
+            <a href="/rxflow-demo/en/" class="rx-topnav-icon-btn rx-topnav-welcome-btn" title="Landing Page (/)">
+                <i class="fas fa-home"></i>
+            </a>
 
             <!-- Language Toggle -->
             <a data-rx-lang-switch="1" href="/rxflow-demo/pos" class="rx-topnav-icon-btn rx-topnav-lang-link" title="Language / اللغة" id="headerLangToggleBtn">
@@ -195,7 +203,7 @@
                     <span id="activeUserRoleText">مدير النظام</span>
                 </div>
                 <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
-                    <input type="hidden" name="_token" value="UYRARw5N5D6Z9COEFt3PrWUxj1JG2gAwRUu9fkV6" autocomplete="off">                    <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                    <input type="hidden" name="_token" value="7bsBwnijiQAShZXP8D3Xd8qoxuLC9g5NDAzTXncd" autocomplete="off">                    <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                         <i class="fas fa-sign-out-alt"></i>
                     </button>
                 </form>
@@ -1122,7 +1130,7 @@
     });
 })();
 </script>
-            <script src="/rxflow-demo/js/common.js?v=1797532136"></script>
+            <script src="/rxflow-demo/js/common.js?v=1797620011"></script>
         
         <!-- POS AJAX Config -->
     <script>
@@ -1131,7 +1139,7 @@
             search   : "/pos/search",
             checkout : "/pos/checkout",
         };
-        window.CSRF_TOKEN = "UYRARw5N5D6Z9COEFt3PrWUxj1JG2gAwRUu9fkV6";
+        window.CSRF_TOKEN = "7bsBwnijiQAShZXP8D3Xd8qoxuLC9g5NDAzTXncd";
     </script>
     <!-- Page Specific Script -->
     <script src="/rxflow-demo/js/pos.js?v=1797532254"></script>

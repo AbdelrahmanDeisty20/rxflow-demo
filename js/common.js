@@ -1283,6 +1283,8 @@ function _injectMobileDrawer(activePage) {
             <a href="/messages" class="mobile-drawer-nav-link" onclick="window.closeMobileDrawer()"><i class="fas fa-paper-plane"></i><span>${isAr ? 'الرسائل' : 'Messages'}</span></a>
             <a href="/users" class="mobile-drawer-nav-link" onclick="window.closeMobileDrawer()"><i class="fas fa-users-cog"></i><span>${isAr ? 'المستخدمين' : 'Users'}</span></a>
             <a href="/settings" class="mobile-drawer-nav-link" onclick="window.closeMobileDrawer()"><i class="fas fa-cog"></i><span>${isAr ? 'الإعدادات' : 'Settings'}</span></a>
+            <a href="/admin" class="mobile-drawer-nav-link" onclick="window.closeMobileDrawer()"><i class="fas fa-server"></i><span>${isAr ? 'الإدارة العامة للمؤسسة' : 'Owner Admin'}</span></a>
+            <a href="/" class="mobile-drawer-nav-link" onclick="window.closeMobileDrawer()"><i class="fas fa-home"></i><span>${isAr ? 'الواجهة الترحيبية للموقع' : 'Landing Page'}</span></a>
         `;
 
     const branchOptionsHtml = headerSelect
@@ -1341,6 +1343,12 @@ function _injectMobileDrawer(activePage) {
         <!-- Quick preferences -->
         <p class="mobile-drawer-section-label"><i class="fas fa-bolt"></i> ${isAr ? 'إجراءات سريعة' : 'Quick Actions'}</p>
         <div class="mobile-drawer-actions">
+            <a class="mobile-drawer-action-btn" href="/" style="text-decoration:none;" onclick="window.closeMobileDrawer()">
+                <i class="fas fa-home" style="color:#0ea5e9;"></i> <span>${isAr ? 'الواجهة الترحيبية للموقع' : 'Back to Site Home'}</span>
+            </a>
+            <a class="mobile-drawer-action-btn" href="/admin" style="text-decoration:none;" onclick="window.closeMobileDrawer()">
+                <i class="fas fa-server" style="color:var(--primary);"></i> <span>${isAr ? 'الإدارة العامة للمؤسسة' : 'Platform Owner Admin'}</span>
+            </a>
             <button class="mobile-drawer-action-btn" onclick="window.closeMobileDrawer(); window.openCommandSearchModal?.();">
                 <i class="fas fa-search"></i> <span>${isAr ? 'بحث سريع في المنصة' : 'Quick Search'}</span>
                 <span class="mobile-drawer-badge">Ctrl K</span>

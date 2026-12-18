@@ -14,8 +14,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797613476">
-    <meta name="csrf-token" content="EPQBAoN3OCUO2gh0cyQtpg6XxZsBghSgXmelxN2L">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797620036">
+    <meta name="csrf-token" content="XEqUKPZ0AxgUkV0YnV8v3LT1iGBLTwfScOXVLXVu">
     </head>
 <body>
     <div class="app-container">
@@ -109,11 +109,14 @@
                         <a href="/rxflow-demo/settings" class="">
                             <i class="fas fa-cog"></i><span>الإعدادات</span>
                         </a>
-                                                    <div class="rx-topnav-dropdown-divider"></div>
-                            <a href="/rxflow-demo/admin" class="" style="color: var(--primary);">
-                                <i class="fas fa-server" style="color: var(--primary);"></i><span>الإدارة العامة للمنصة</span>
-                            </a>
-                                            </div>
+                                                <div class="rx-topnav-dropdown-divider"></div>
+                        <a href="/rxflow-demo/admin" class="" style="color: var(--primary);">
+                            <i class="fas fa-server" style="color: var(--primary);"></i><span>الإدارة العامة للمؤسسة</span>
+                        </a>
+                        <a href="/rxflow-demo/">
+                            <i class="fas fa-home" style="color: #0ea5e9;"></i><span>الواجهة الترحيبية للمنصة</span>
+                        </a>
+                    </div>
                 </li>
             </ul>
         </div>
@@ -142,6 +145,11 @@
                             الفرع الرئيسي (القاهرة)
                         </option>
                                                 </select>
+
+            <!-- Landing Page Return Button -->
+            <a href="/rxflow-demo/" class="rx-topnav-icon-btn rx-topnav-welcome-btn" title="الواجهة الترحيبية للموقع">
+                <i class="fas fa-home"></i>
+            </a>
 
             <!-- Language Toggle -->
             <a data-rx-lang-switch="1" href="/rxflow-demo/en/reports" class="rx-topnav-icon-btn rx-topnav-lang-link" title="Language / اللغة" id="headerLangToggleBtn">
@@ -185,7 +193,7 @@
                     <span id="activeUserRoleText">مدير النظام</span>
                 </div>
                 <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
-                    <input type="hidden" name="_token" value="EPQBAoN3OCUO2gh0cyQtpg6XxZsBghSgXmelxN2L" autocomplete="off">                    <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                    <input type="hidden" name="_token" value="XEqUKPZ0AxgUkV0YnV8v3LT1iGBLTwfScOXVLXVu" autocomplete="off">                    <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                         <i class="fas fa-sign-out-alt"></i>
                     </button>
                 </form>
@@ -200,7 +208,7 @@
 </nav>
     <main class="main-content">
         <header class="top-header">
-        <div class="page-title" style="display: flex; flex-direction: column; gap: 2px;">
+    <div class="page-title" style="display: flex; flex-direction: column; gap: 2px;">
         <h1 id="pageTitleText" style="display: flex; align-items: center; margin: 0;">
             <i class="fas fa-location-dot page-indicator-icon"></i>
             <span>مركز التقارير والتدقيق</span>
@@ -208,8 +216,16 @@
         <p id="pageSubtitleText" style="margin: 0;">المنصة الصيدلانية الذكية</p>
     </div>
 
-    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-        <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.openCommandSearchModal()">
+    <div class="top-header-actions" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <a href="/rxflow-demo/dashboard" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem; text-decoration: none;">
+                <i class="fas fa-chart-line" style="color: var(--primary);"></i>
+                <span>الرئيسية</span>
+            </a>
+            <a href="/rxflow-demo/" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem; text-decoration: none;">
+                <i class="fas fa-home" style="color: #0ea5e9;"></i>
+                <span>واجهة الموقع</span>
+            </a>
+                <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.openCommandSearchModal()">
             <i class="fas fa-search" style="color: var(--primary);"></i>
             <span>بحث سريع</span>
         </button>
@@ -832,7 +848,7 @@
     });
 })();
 </script>
-            <script src="/rxflow-demo/js/common.js?v=1797532136"></script>
+            <script src="/rxflow-demo/js/common.js?v=1797620011"></script>
         
         <script>
         window.reportsI18n = {

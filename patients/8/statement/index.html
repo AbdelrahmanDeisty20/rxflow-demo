@@ -13,8 +13,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797613476">
-    <meta name="csrf-token" content="leoDBLHpjj3DqyUf3kA5BcWzEIR5upuPKdMDXZme">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797620036">
+    <meta name="csrf-token" content="sUQ8G4Xmn3fptHAeHWIHq3vZILKcA3gB0ermXYbX">
     </head>
 <body>
     <div class="app-container">
@@ -108,11 +108,14 @@
                         <a href="/rxflow-demo/settings" class="">
                             <i class="fas fa-cog"></i><span>الإعدادات</span>
                         </a>
-                                                    <div class="rx-topnav-dropdown-divider"></div>
-                            <a href="/rxflow-demo/admin" class="" style="color: var(--primary);">
-                                <i class="fas fa-server" style="color: var(--primary);"></i><span>الإدارة العامة للمنصة</span>
-                            </a>
-                                            </div>
+                                                <div class="rx-topnav-dropdown-divider"></div>
+                        <a href="/rxflow-demo/admin" class="" style="color: var(--primary);">
+                            <i class="fas fa-server" style="color: var(--primary);"></i><span>الإدارة العامة للمؤسسة</span>
+                        </a>
+                        <a href="/rxflow-demo/">
+                            <i class="fas fa-home" style="color: #0ea5e9;"></i><span>الواجهة الترحيبية للمنصة</span>
+                        </a>
+                    </div>
                 </li>
             </ul>
         </div>
@@ -141,6 +144,11 @@
                             الفرع الرئيسي (القاهرة)
                         </option>
                                                 </select>
+
+            <!-- Landing Page Return Button -->
+            <a href="/rxflow-demo/" class="rx-topnav-icon-btn rx-topnav-welcome-btn" title="الواجهة الترحيبية للموقع">
+                <i class="fas fa-home"></i>
+            </a>
 
             <!-- Language Toggle -->
             <a data-rx-lang-switch="1" href="/rxflow-demo/en/patients/8/statement" class="rx-topnav-icon-btn rx-topnav-lang-link" title="Language / اللغة" id="headerLangToggleBtn">
@@ -184,7 +192,7 @@
                     <span id="activeUserRoleText">مدير النظام</span>
                 </div>
                 <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
-                    <input type="hidden" name="_token" value="leoDBLHpjj3DqyUf3kA5BcWzEIR5upuPKdMDXZme" autocomplete="off">                    <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                    <input type="hidden" name="_token" value="sUQ8G4Xmn3fptHAeHWIHq3vZILKcA3gB0ermXYbX" autocomplete="off">                    <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                         <i class="fas fa-sign-out-alt"></i>
                     </button>
                 </form>
@@ -199,7 +207,7 @@
 </nav>
     <main class="main-content">
         <header class="top-header">
-        <div class="page-title" style="display: flex; flex-direction: column; gap: 2px;">
+    <div class="page-title" style="display: flex; flex-direction: column; gap: 2px;">
         <h1 id="pageTitleText" style="display: flex; align-items: center; margin: 0;">
             <i class="fas fa-location-dot page-indicator-icon"></i>
             <span>كشف حساب العميل</span>
@@ -207,8 +215,16 @@
         <p id="pageSubtitleText" style="margin: 0;">المنصة الصيدلانية الذكية</p>
     </div>
 
-    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-        <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.openCommandSearchModal()">
+    <div class="top-header-actions" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <a href="/rxflow-demo/dashboard" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem; text-decoration: none;">
+                <i class="fas fa-chart-line" style="color: var(--primary);"></i>
+                <span>الرئيسية</span>
+            </a>
+            <a href="/rxflow-demo/" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem; text-decoration: none;">
+                <i class="fas fa-home" style="color: #0ea5e9;"></i>
+                <span>واجهة الموقع</span>
+            </a>
+                <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.openCommandSearchModal()">
             <i class="fas fa-search" style="color: var(--primary);"></i>
             <span>بحث سريع</span>
         </button>
@@ -382,7 +398,7 @@
         <button class="modal-close" onclick="closeModal('collectPaymentModal')"><i class="fas fa-times"></i></button>
         <h3 style="margin-bottom: 1.25rem; color: var(--success);"><i class="fas fa-hand-holding-usd"></i> تحصيل سداد مديونية</h3>
         <form id="collectPaymentForm" method="POST">
-            <input type="hidden" name="_token" value="leoDBLHpjj3DqyUf3kA5BcWzEIR5upuPKdMDXZme" autocomplete="off">            <input type="hidden" name="patient_id" value="8">
+            <input type="hidden" name="_token" value="sUQ8G4Xmn3fptHAeHWIHq3vZILKcA3gB0ermXYbX" autocomplete="off">            <input type="hidden" name="patient_id" value="8">
             <input type="hidden" name="patients[debt]" value="3200.00">
             <div style="background: var(--bg-app); padding: 12px; border-radius: 8px; border: 1px solid var(--panel-border); margin-bottom: 15px;">
                 <span style="font-size: 0.78rem; color: var(--text-muted); display: block; margin-bottom: 3px;">المريض:</span>
@@ -768,7 +784,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "leoDBLHpjj3DqyUf3kA5BcWzEIR5upuPKdMDXZme",
+                    "X-CSRF-TOKEN": "sUQ8G4Xmn3fptHAeHWIHq3vZILKcA3gB0ermXYbX",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -781,7 +797,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "leoDBLHpjj3DqyUf3kA5BcWzEIR5upuPKdMDXZme",
+                    "X-CSRF-TOKEN": "sUQ8G4Xmn3fptHAeHWIHq3vZILKcA3gB0ermXYbX",
                 },
                 body: JSON.stringify({ message: message }),
             });
@@ -790,7 +806,7 @@
         },
     };
 </script>
-        <script src="/rxflow-demo/js/core.js?v=1797082240"></script>
+        <script src="/rxflow-demo/js/core.js?v=1797620011"></script>
         
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>

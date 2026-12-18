@@ -13,8 +13,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797613476">
-    <meta name="csrf-token" content="ZVemCqQPm9Xc58JWlth0UJ9Oog65VPLhkUIR5HNP">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797620036">
+    <meta name="csrf-token" content="hhin9GJfkshsT3YomqK51Z4BZLaQjzMAct5HjA7p">
         <style>
         .notifications-filter-container {
             display: flex;
@@ -331,11 +331,14 @@
                         <a href="/rxflow-demo/en/settings" class="">
                             <i class="fas fa-cog"></i><span>Settings</span>
                         </a>
-                                                    <div class="rx-topnav-dropdown-divider"></div>
-                            <a href="/rxflow-demo/en/admin" class="" style="color: var(--primary);">
-                                <i class="fas fa-server" style="color: var(--primary);"></i><span>Super Admin Console</span>
-                            </a>
-                                            </div>
+                                                <div class="rx-topnav-dropdown-divider"></div>
+                        <a href="/rxflow-demo/en/admin" class="" style="color: var(--primary);">
+                            <i class="fas fa-server" style="color: var(--primary);"></i><span>Institution Owner Admin</span>
+                        </a>
+                        <a href="/rxflow-demo/en/">
+                            <i class="fas fa-home" style="color: #0ea5e9;"></i><span>Landing Page</span>
+                        </a>
+                    </div>
                 </li>
             </ul>
         </div>
@@ -364,6 +367,11 @@
                             Main Branch (Cairo)
                         </option>
                                                 </select>
+
+            <!-- Landing Page Return Button -->
+            <a href="/rxflow-demo/en/" class="rx-topnav-icon-btn rx-topnav-welcome-btn" title="Landing Page (/)">
+                <i class="fas fa-home"></i>
+            </a>
 
             <!-- Language Toggle -->
             <a data-rx-lang-switch="1" href="/rxflow-demo/notifications" class="rx-topnav-icon-btn rx-topnav-lang-link" title="Language / اللغة" id="headerLangToggleBtn">
@@ -407,7 +415,7 @@
                     <span id="activeUserRoleText">مدير النظام</span>
                 </div>
                 <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
-                    <input type="hidden" name="_token" value="ZVemCqQPm9Xc58JWlth0UJ9Oog65VPLhkUIR5HNP" autocomplete="off">                    <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                    <input type="hidden" name="_token" value="hhin9GJfkshsT3YomqK51Z4BZLaQjzMAct5HjA7p" autocomplete="off">                    <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                         <i class="fas fa-sign-out-alt"></i>
                     </button>
                 </form>
@@ -422,7 +430,7 @@
 </nav>
     <main class="main-content">
         <header class="top-header">
-        <div class="page-title" style="display: flex; flex-direction: column; gap: 2px;">
+    <div class="page-title" style="display: flex; flex-direction: column; gap: 2px;">
         <h1 id="pageTitleText" style="display: flex; align-items: center; margin: 0;">
             <i class="fas fa-location-dot page-indicator-icon"></i>
             <span>Notifications &amp; Alerts Center</span>
@@ -430,8 +438,16 @@
         <p id="pageSubtitleText" style="margin: 0;">Smart Pharmacy Platform</p>
     </div>
 
-    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-        <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.openCommandSearchModal()">
+    <div class="top-header-actions" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <a href="/rxflow-demo/en/dashboard" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem; text-decoration: none;">
+                <i class="fas fa-chart-line" style="color: var(--primary);"></i>
+                <span>Home</span>
+            </a>
+            <a href="/rxflow-demo/en/" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem; text-decoration: none;">
+                <i class="fas fa-home" style="color: #0ea5e9;"></i>
+                <span>Site Home</span>
+            </a>
+                <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.openCommandSearchModal()">
             <i class="fas fa-search" style="color: var(--primary);"></i>
             <span>Quick Search</span>
         </button>
@@ -516,7 +532,7 @@
                                         <div class="notif-row-title">تنبيه صلاحية قريبة</div>
                                         <div class="notif-row-time">
                                             <i class="far fa-clock"></i>
-                                            <span>55 minutes ago</span>
+                                            <span>2 hours ago</span>
                                         </div>
                                     </div>
                                     <div class="notif-row-text">الصنف panadol extraثثثثث (شحنة addd21) ينتهي في تاريخ 2026-07-30</div>
@@ -541,7 +557,7 @@
                                         <div class="notif-row-title">تنبيه صلاحية قريبة</div>
                                         <div class="notif-row-time">
                                             <i class="far fa-clock"></i>
-                                            <span>55 minutes ago</span>
+                                            <span>2 hours ago</span>
                                         </div>
                                     </div>
                                     <div class="notif-row-text">الصنف panadol extraqqw (شحنة ads5028سيسؤس) ينتهي في تاريخ 2026-12-02</div>
@@ -566,7 +582,7 @@
                                         <div class="notif-row-title">تنبيه صلاحية قريبة</div>
                                         <div class="notif-row-time">
                                             <i class="far fa-clock"></i>
-                                            <span>55 minutes ago</span>
+                                            <span>2 hours ago</span>
                                         </div>
                                     </div>
                                     <div class="notif-row-text">الصنف panadol extraqqw (شحنة fcsvefev) ينتهي في تاريخ 2026-07-19</div>
@@ -1015,7 +1031,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "ZVemCqQPm9Xc58JWlth0UJ9Oog65VPLhkUIR5HNP",
+                    "X-CSRF-TOKEN": "hhin9GJfkshsT3YomqK51Z4BZLaQjzMAct5HjA7p",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -1028,7 +1044,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "ZVemCqQPm9Xc58JWlth0UJ9Oog65VPLhkUIR5HNP",
+                    "X-CSRF-TOKEN": "hhin9GJfkshsT3YomqK51Z4BZLaQjzMAct5HjA7p",
                 },
                 body: JSON.stringify({ message: message }),
             });
@@ -1037,7 +1053,7 @@
         },
     };
 </script>
-        <script src="/rxflow-demo/js/core.js?v=1797082240"></script>
+        <script src="/rxflow-demo/js/core.js?v=1797620011"></script>
         
         <script>
         window.NotificationsAjax = {
@@ -1058,7 +1074,7 @@
                     headers: {
                         "Content-Type": "application/json",
                         "Accept": "application/json",
-                        "X-CSRF-TOKEN": "ZVemCqQPm9Xc58JWlth0UJ9Oog65VPLhkUIR5HNP",
+                        "X-CSRF-TOKEN": "hhin9GJfkshsT3YomqK51Z4BZLaQjzMAct5HjA7p",
                     },
                 });
                 if (!response.ok) throw new Error("Failed to mark all notifications as read");
@@ -1071,7 +1087,7 @@
                     headers: {
                         "Content-Type": "application/json",
                         "Accept": "application/json",
-                        "X-CSRF-TOKEN": "ZVemCqQPm9Xc58JWlth0UJ9Oog65VPLhkUIR5HNP",
+                        "X-CSRF-TOKEN": "hhin9GJfkshsT3YomqK51Z4BZLaQjzMAct5HjA7p",
                     },
                 });
                 if (!response.ok) throw new Error("Failed to clear notifications");
@@ -1085,7 +1101,7 @@
                     headers: {
                         "Content-Type": "application/json",
                         "Accept": "application/json",
-                        "X-CSRF-TOKEN": "ZVemCqQPm9Xc58JWlth0UJ9Oog65VPLhkUIR5HNP",
+                        "X-CSRF-TOKEN": "hhin9GJfkshsT3YomqK51Z4BZLaQjzMAct5HjA7p",
                     },
                 });
                 if (!response.ok) throw new Error("Failed to update notification status");
@@ -1099,7 +1115,7 @@
                     headers: {
                         "Content-Type": "application/json",
                         "Accept": "application/json",
-                        "X-CSRF-TOKEN": "ZVemCqQPm9Xc58JWlth0UJ9Oog65VPLhkUIR5HNP",
+                        "X-CSRF-TOKEN": "hhin9GJfkshsT3YomqK51Z4BZLaQjzMAct5HjA7p",
                     },
                 });
                 if (!response.ok) throw new Error("Failed to delete notification");

@@ -14,8 +14,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797613476">
-    <meta name="csrf-token" content="ZaxH6BtXsa1cvrC8ziprdX3ETsXbyLVk1XAf8LC7">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797620036">
+    <meta name="csrf-token" content="aWhVzTK1dqvMEUjKBwKfP1mx96kBnddNfrblYtn1">
         <style>
         .switch-toggle input:checked + .slider-round {
             background-color: var(--primary) !important;
@@ -142,11 +142,14 @@
                         <a href="/rxflow-demo/en/settings" class="active">
                             <i class="fas fa-cog"></i><span>Settings</span>
                         </a>
-                                                    <div class="rx-topnav-dropdown-divider"></div>
-                            <a href="/rxflow-demo/en/admin" class="" style="color: var(--primary);">
-                                <i class="fas fa-server" style="color: var(--primary);"></i><span>Super Admin Console</span>
-                            </a>
-                                            </div>
+                                                <div class="rx-topnav-dropdown-divider"></div>
+                        <a href="/rxflow-demo/en/admin" class="" style="color: var(--primary);">
+                            <i class="fas fa-server" style="color: var(--primary);"></i><span>Institution Owner Admin</span>
+                        </a>
+                        <a href="/rxflow-demo/en/">
+                            <i class="fas fa-home" style="color: #0ea5e9;"></i><span>Landing Page</span>
+                        </a>
+                    </div>
                 </li>
             </ul>
         </div>
@@ -175,6 +178,11 @@
                             Main Branch (Cairo)
                         </option>
                                                 </select>
+
+            <!-- Landing Page Return Button -->
+            <a href="/rxflow-demo/en/" class="rx-topnav-icon-btn rx-topnav-welcome-btn" title="Landing Page (/)">
+                <i class="fas fa-home"></i>
+            </a>
 
             <!-- Language Toggle -->
             <a data-rx-lang-switch="1" href="/rxflow-demo/settings" class="rx-topnav-icon-btn rx-topnav-lang-link" title="Language / اللغة" id="headerLangToggleBtn">
@@ -218,7 +226,7 @@
                     <span id="activeUserRoleText">مدير النظام</span>
                 </div>
                 <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
-                    <input type="hidden" name="_token" value="ZaxH6BtXsa1cvrC8ziprdX3ETsXbyLVk1XAf8LC7" autocomplete="off">                    <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                    <input type="hidden" name="_token" value="aWhVzTK1dqvMEUjKBwKfP1mx96kBnddNfrblYtn1" autocomplete="off">                    <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                         <i class="fas fa-sign-out-alt"></i>
                     </button>
                 </form>
@@ -233,7 +241,7 @@
 </nav>
     <main class="main-content">
         <header class="top-header">
-        <div class="page-title" style="display: flex; flex-direction: column; gap: 2px;">
+    <div class="page-title" style="display: flex; flex-direction: column; gap: 2px;">
         <h1 id="pageTitleText" style="display: flex; align-items: center; margin: 0;">
             <i class="fas fa-location-dot page-indicator-icon"></i>
             <span>Settings</span>
@@ -241,8 +249,16 @@
         <p id="pageSubtitleText" style="margin: 0;">Smart Pharmacy Platform</p>
     </div>
 
-    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-        <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.openCommandSearchModal()">
+    <div class="top-header-actions" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <a href="/rxflow-demo/en/dashboard" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem; text-decoration: none;">
+                <i class="fas fa-chart-line" style="color: var(--primary);"></i>
+                <span>Home</span>
+            </a>
+            <a href="/rxflow-demo/en/" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem; text-decoration: none;">
+                <i class="fas fa-home" style="color: #0ea5e9;"></i>
+                <span>Site Home</span>
+            </a>
+                <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.openCommandSearchModal()">
             <i class="fas fa-search" style="color: var(--primary);"></i>
             <span>Quick Search</span>
         </button>
@@ -760,7 +776,7 @@
     });
 })();
 </script>
-            <script src="/rxflow-demo/js/common.js?v=1797532136"></script>
+            <script src="/rxflow-demo/js/common.js?v=1797620011"></script>
         
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
