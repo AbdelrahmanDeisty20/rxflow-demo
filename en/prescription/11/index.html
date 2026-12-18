@@ -13,8 +13,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797611055">
-    <meta name="csrf-token" content="C0qMYIWFj2M46PoVKpKz3xRuPSQPVEn3USdiKjZN">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797613476">
+    <meta name="csrf-token" content="1RO4bfCqTJLQmnawzqN9zeAPoJAz1ajUKaC6Wybj">
     </head>
 <body>
     <div class="app-container">
@@ -143,7 +143,7 @@
                                                 </select>
 
             <!-- Language Toggle -->
-            <a href="/rxflow-demo/prescription/11" class="rx-topnav-icon-btn rx-topnav-lang-link" title="Language / اللغة" id="headerLangToggleBtn">
+            <a data-rx-lang-switch="1" href="/rxflow-demo/prescription/11" class="rx-topnav-icon-btn rx-topnav-lang-link" title="Language / اللغة" id="headerLangToggleBtn">
                 <span class="rx-topnav-lang-tag">AR</span>
             </a>
 
@@ -184,7 +184,7 @@
                     <span id="activeUserRoleText">مدير النظام</span>
                 </div>
                 <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
-                    <input type="hidden" name="_token" value="C0qMYIWFj2M46PoVKpKz3xRuPSQPVEn3USdiKjZN" autocomplete="off">                    <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                    <input type="hidden" name="_token" value="1RO4bfCqTJLQmnawzqN9zeAPoJAz1ajUKaC6Wybj" autocomplete="off">                    <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                         <i class="fas fa-sign-out-alt"></i>
                     </button>
                 </form>
@@ -294,7 +294,7 @@
 
                                             <div style="margin-top: 2rem; border-top: 1px solid var(--panel-border); padding-top: 1.5rem;">
                             <form action="/rxflow-demo/prescription/11" method="POST">
-                                <input type="hidden" name="_token" value="C0qMYIWFj2M46PoVKpKz3xRuPSQPVEn3USdiKjZN" autocomplete="off">                                <input type="hidden" name="_method" value="PUT">                                <button type="submit" class="btn-primary" style="background: var(--success); border-color: var(--success); width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: bold; padding: 12px;">
+                                <input type="hidden" name="_token" value="1RO4bfCqTJLQmnawzqN9zeAPoJAz1ajUKaC6Wybj" autocomplete="off">                                <input type="hidden" name="_method" value="PUT">                                <button type="submit" class="btn-primary" style="background: var(--success); border-color: var(--success); width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: bold; padding: 12px;">
                                     <i class="fas fa-check-double"></i> Dispense Prescription Now
                                 </button>
                             </form>
@@ -718,7 +718,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "C0qMYIWFj2M46PoVKpKz3xRuPSQPVEn3USdiKjZN",
+                    "X-CSRF-TOKEN": "1RO4bfCqTJLQmnawzqN9zeAPoJAz1ajUKaC6Wybj",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -731,7 +731,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "C0qMYIWFj2M46PoVKpKz3xRuPSQPVEn3USdiKjZN",
+                    "X-CSRF-TOKEN": "1RO4bfCqTJLQmnawzqN9zeAPoJAz1ajUKaC6Wybj",
                 },
                 body: JSON.stringify({ message: message }),
             });

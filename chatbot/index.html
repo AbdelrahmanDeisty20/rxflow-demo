@@ -13,8 +13,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797611055">
-    <meta name="csrf-token" content="mT0XTmlKxwMpmCyLwMkUnWQFB0mZGX8TN05SRtWy">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797613476">
+    <meta name="csrf-token" content="2FEU0iAXznEtnAAnvz2kqGbDVcmw8leGx3xp5hQE">
     <style>
 /* Chat Bubbles Layout */
 .chat-bubble-container {
@@ -259,7 +259,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                                                 </select>
 
             <!-- Language Toggle -->
-            <a href="/rxflow-demo/en/chatbot" class="rx-topnav-icon-btn rx-topnav-lang-link" title="Language / اللغة" id="headerLangToggleBtn">
+            <a data-rx-lang-switch="1" href="/rxflow-demo/en/chatbot" class="rx-topnav-icon-btn rx-topnav-lang-link" title="Language / اللغة" id="headerLangToggleBtn">
                 <span class="rx-topnav-lang-tag">EN</span>
             </a>
 
@@ -300,7 +300,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                     <span id="activeUserRoleText">مدير النظام</span>
                 </div>
                 <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
-                    <input type="hidden" name="_token" value="mT0XTmlKxwMpmCyLwMkUnWQFB0mZGX8TN05SRtWy" autocomplete="off">                    <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                    <input type="hidden" name="_token" value="2FEU0iAXznEtnAAnvz2kqGbDVcmw8leGx3xp5hQE" autocomplete="off">                    <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                         <i class="fas fa-sign-out-alt"></i>
                     </button>
                 </form>
@@ -759,7 +759,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "mT0XTmlKxwMpmCyLwMkUnWQFB0mZGX8TN05SRtWy",
+                    "X-CSRF-TOKEN": "2FEU0iAXznEtnAAnvz2kqGbDVcmw8leGx3xp5hQE",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -772,7 +772,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "mT0XTmlKxwMpmCyLwMkUnWQFB0mZGX8TN05SRtWy",
+                    "X-CSRF-TOKEN": "2FEU0iAXznEtnAAnvz2kqGbDVcmw8leGx3xp5hQE",
                 },
                 body: JSON.stringify({ message: message }),
             });

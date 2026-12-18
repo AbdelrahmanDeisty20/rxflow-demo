@@ -14,8 +14,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797611055">
-    <meta name="csrf-token" content="Rf8PCFWfbv9TWXvjHm8RgY6BUppGNTiIKZaaik6A">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797613476">
+    <meta name="csrf-token" content="lbe4DdtnvvI4Yz9SeqYP8oWmgKne5J2YmWH3MNvL">
         <style>
         span.error {
             color: var(--danger) !important;
@@ -156,7 +156,7 @@
                                                 </select>
 
             <!-- Language Toggle -->
-            <a href="/rxflow-demo/en/shifts" class="rx-topnav-icon-btn rx-topnav-lang-link" title="Language / اللغة" id="headerLangToggleBtn">
+            <a data-rx-lang-switch="1" href="/rxflow-demo/en/shifts" class="rx-topnav-icon-btn rx-topnav-lang-link" title="Language / اللغة" id="headerLangToggleBtn">
                 <span class="rx-topnav-lang-tag">EN</span>
             </a>
 
@@ -197,7 +197,7 @@
                     <span id="activeUserRoleText">مدير النظام</span>
                 </div>
                 <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
-                    <input type="hidden" name="_token" value="Rf8PCFWfbv9TWXvjHm8RgY6BUppGNTiIKZaaik6A" autocomplete="off">                    <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                    <input type="hidden" name="_token" value="lbe4DdtnvvI4Yz9SeqYP8oWmgKne5J2YmWH3MNvL" autocomplete="off">                    <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                         <i class="fas fa-sign-out-alt"></i>
                     </button>
                 </form>
@@ -905,7 +905,7 @@
             endShift   : "/shifts/end",
             addExpense : "/shifts/expense",
         };
-        window.CSRF_TOKEN = window.CSRF_TOKEN || "Rf8PCFWfbv9TWXvjHm8RgY6BUppGNTiIKZaaik6A";
+        window.CSRF_TOKEN = window.CSRF_TOKEN || "lbe4DdtnvvI4Yz9SeqYP8oWmgKne5J2YmWH3MNvL";
     </script>
     <!-- Page Specific Script -->
     <script src="/rxflow-demo/js/shifts.js"></script>

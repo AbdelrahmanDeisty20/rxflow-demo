@@ -81,6 +81,7 @@
     document.addEventListener("click", function (e) {
         var anchor = e.target && e.target.closest ? e.target.closest("a[href]") : null;
         if (!anchor) return;
+        if (anchor.hasAttribute("data-rx-lang-switch")) return;
         var href = anchor.getAttribute("href");
         var rewritten = toLocalizedUrl(href);
         if (rewritten && rewritten !== href && rewritten.charAt(0) === "/") {

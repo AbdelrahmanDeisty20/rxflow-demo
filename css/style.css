@@ -5215,6 +5215,7 @@ html[dir="rtl"] .inv-opt2-table tbody tr.inv-row-selected td:first-child {
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    min-width: 0;
 }
 
 .dash-chart-legend {
@@ -5318,16 +5319,58 @@ html[dir="rtl"] .inv-opt2-table tbody tr.inv-row-selected td:first-child {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .dash-bento-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 
 @media (max-width: 640px) {
+    .dash-copilot-left {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+    .dash-copilot-actions {
+        flex-shrink: 1;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+    .dash-copilot-actions a,
+    .dash-copilot-actions button {
+        width: 100%;
+        justify-content: center;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        padding: 7px 8px !important;
+        font-size: 0.74rem !important;
+    }
     .dash-kpi-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
     .dash-quick-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .dash-quick-tile {
+        min-width: 0;
+        padding: 8px 9px;
+    }
+    .dash-quick-tile span {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    #dashboard .table-responsive {
+        width: 100%;
+        max-width: 100%;
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    .main-content {
+        padding-bottom: 5.25rem !important;
     }
 }
 

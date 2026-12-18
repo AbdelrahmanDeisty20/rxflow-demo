@@ -13,8 +13,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797611055">
-    <meta name="csrf-token" content="Sg1rGb7QnNCrCiDMB0y7v0SA3pZEEgKQYRNBMfr3">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797613476">
+    <meta name="csrf-token" content="OPGtQi7EGuXlPH20jTyBu3mruniyIWuu7jWs3igf">
     </head>
 <body>
     <div class="app-container">
@@ -143,7 +143,7 @@
                                                 </select>
 
             <!-- Language Toggle -->
-            <a href="/rxflow-demo/patients/12/statement" class="rx-topnav-icon-btn rx-topnav-lang-link" title="Language / اللغة" id="headerLangToggleBtn">
+            <a data-rx-lang-switch="1" href="/rxflow-demo/patients/12/statement" class="rx-topnav-icon-btn rx-topnav-lang-link" title="Language / اللغة" id="headerLangToggleBtn">
                 <span class="rx-topnav-lang-tag">AR</span>
             </a>
 
@@ -184,7 +184,7 @@
                     <span id="activeUserRoleText">مدير النظام</span>
                 </div>
                 <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
-                    <input type="hidden" name="_token" value="Sg1rGb7QnNCrCiDMB0y7v0SA3pZEEgKQYRNBMfr3" autocomplete="off">                    <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                    <input type="hidden" name="_token" value="OPGtQi7EGuXlPH20jTyBu3mruniyIWuu7jWs3igf" autocomplete="off">                    <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                         <i class="fas fa-sign-out-alt"></i>
                     </button>
                 </form>
@@ -379,7 +379,7 @@
         <button class="modal-close" onclick="closeModal('collectPaymentModal')"><i class="fas fa-times"></i></button>
         <h3 style="margin-bottom: 1.25rem; color: var(--success);"><i class="fas fa-hand-holding-usd"></i> Collect Debt Payment</h3>
         <form id="collectPaymentForm" method="POST">
-            <input type="hidden" name="_token" value="Sg1rGb7QnNCrCiDMB0y7v0SA3pZEEgKQYRNBMfr3" autocomplete="off">            <input type="hidden" name="patient_id" value="12">
+            <input type="hidden" name="_token" value="OPGtQi7EGuXlPH20jTyBu3mruniyIWuu7jWs3igf" autocomplete="off">            <input type="hidden" name="patient_id" value="12">
             <input type="hidden" name="patients[debt]" value="0.00">
             <div style="background: var(--bg-app); padding: 12px; border-radius: 8px; border: 1px solid var(--panel-border); margin-bottom: 15px;">
                 <span style="font-size: 0.78rem; color: var(--text-muted); display: block; margin-bottom: 3px;">Patient:</span>
@@ -765,7 +765,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "Sg1rGb7QnNCrCiDMB0y7v0SA3pZEEgKQYRNBMfr3",
+                    "X-CSRF-TOKEN": "OPGtQi7EGuXlPH20jTyBu3mruniyIWuu7jWs3igf",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -778,7 +778,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "Sg1rGb7QnNCrCiDMB0y7v0SA3pZEEgKQYRNBMfr3",
+                    "X-CSRF-TOKEN": "OPGtQi7EGuXlPH20jTyBu3mruniyIWuu7jWs3igf",
                 },
                 body: JSON.stringify({ message: message }),
             });

@@ -13,8 +13,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797611055">
-    <meta name="csrf-token" content="x9xOuK9noC3FGHggt0YrtnBXSXlOx1NDLX00OTHi">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797613476">
+    <meta name="csrf-token" content="iFwPStkWoobJx7SC4oATi8HnVog6TTIgdwajhrmG">
         <style>
         .notifications-filter-container {
             display: flex;
@@ -366,7 +366,7 @@
                                                 </select>
 
             <!-- Language Toggle -->
-            <a href="/rxflow-demo/en/notifications" class="rx-topnav-icon-btn rx-topnav-lang-link" title="Language / اللغة" id="headerLangToggleBtn">
+            <a data-rx-lang-switch="1" href="/rxflow-demo/en/notifications" class="rx-topnav-icon-btn rx-topnav-lang-link" title="Language / اللغة" id="headerLangToggleBtn">
                 <span class="rx-topnav-lang-tag">EN</span>
             </a>
 
@@ -407,7 +407,7 @@
                     <span id="activeUserRoleText">مدير النظام</span>
                 </div>
                 <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
-                    <input type="hidden" name="_token" value="x9xOuK9noC3FGHggt0YrtnBXSXlOx1NDLX00OTHi" autocomplete="off">                    <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                    <input type="hidden" name="_token" value="iFwPStkWoobJx7SC4oATi8HnVog6TTIgdwajhrmG" autocomplete="off">                    <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                         <i class="fas fa-sign-out-alt"></i>
                     </button>
                 </form>
@@ -516,7 +516,7 @@
                                         <div class="notif-row-title">تنبيه صلاحية قريبة</div>
                                         <div class="notif-row-time">
                                             <i class="far fa-clock"></i>
-                                            <span>منذ 30 دقيقة</span>
+                                            <span>منذ 46 دقيقة</span>
                                         </div>
                                     </div>
                                     <div class="notif-row-text">الصنف panadol extraثثثثث (شحنة addd21) ينتهي في تاريخ 2026-07-30</div>
@@ -541,7 +541,7 @@
                                         <div class="notif-row-title">تنبيه صلاحية قريبة</div>
                                         <div class="notif-row-time">
                                             <i class="far fa-clock"></i>
-                                            <span>منذ 30 دقيقة</span>
+                                            <span>منذ 46 دقيقة</span>
                                         </div>
                                     </div>
                                     <div class="notif-row-text">الصنف panadol extraqqw (شحنة ads5028سيسؤس) ينتهي في تاريخ 2026-12-02</div>
@@ -566,7 +566,7 @@
                                         <div class="notif-row-title">تنبيه صلاحية قريبة</div>
                                         <div class="notif-row-time">
                                             <i class="far fa-clock"></i>
-                                            <span>منذ 30 دقيقة</span>
+                                            <span>منذ 46 دقيقة</span>
                                         </div>
                                     </div>
                                     <div class="notif-row-text">الصنف panadol extraqqw (شحنة fcsvefev) ينتهي في تاريخ 2026-07-19</div>
@@ -1015,7 +1015,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "x9xOuK9noC3FGHggt0YrtnBXSXlOx1NDLX00OTHi",
+                    "X-CSRF-TOKEN": "iFwPStkWoobJx7SC4oATi8HnVog6TTIgdwajhrmG",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -1028,7 +1028,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "x9xOuK9noC3FGHggt0YrtnBXSXlOx1NDLX00OTHi",
+                    "X-CSRF-TOKEN": "iFwPStkWoobJx7SC4oATi8HnVog6TTIgdwajhrmG",
                 },
                 body: JSON.stringify({ message: message }),
             });
@@ -1058,7 +1058,7 @@
                     headers: {
                         "Content-Type": "application/json",
                         "Accept": "application/json",
-                        "X-CSRF-TOKEN": "x9xOuK9noC3FGHggt0YrtnBXSXlOx1NDLX00OTHi",
+                        "X-CSRF-TOKEN": "iFwPStkWoobJx7SC4oATi8HnVog6TTIgdwajhrmG",
                     },
                 });
                 if (!response.ok) throw new Error("Failed to mark all notifications as read");
@@ -1071,7 +1071,7 @@
                     headers: {
                         "Content-Type": "application/json",
                         "Accept": "application/json",
-                        "X-CSRF-TOKEN": "x9xOuK9noC3FGHggt0YrtnBXSXlOx1NDLX00OTHi",
+                        "X-CSRF-TOKEN": "iFwPStkWoobJx7SC4oATi8HnVog6TTIgdwajhrmG",
                     },
                 });
                 if (!response.ok) throw new Error("Failed to clear notifications");
@@ -1085,7 +1085,7 @@
                     headers: {
                         "Content-Type": "application/json",
                         "Accept": "application/json",
-                        "X-CSRF-TOKEN": "x9xOuK9noC3FGHggt0YrtnBXSXlOx1NDLX00OTHi",
+                        "X-CSRF-TOKEN": "iFwPStkWoobJx7SC4oATi8HnVog6TTIgdwajhrmG",
                     },
                 });
                 if (!response.ok) throw new Error("Failed to update notification status");
@@ -1099,7 +1099,7 @@
                     headers: {
                         "Content-Type": "application/json",
                         "Accept": "application/json",
-                        "X-CSRF-TOKEN": "x9xOuK9noC3FGHggt0YrtnBXSXlOx1NDLX00OTHi",
+                        "X-CSRF-TOKEN": "iFwPStkWoobJx7SC4oATi8HnVog6TTIgdwajhrmG",
                     },
                 });
                 if (!response.ok) throw new Error("Failed to delete notification");

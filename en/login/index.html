@@ -12,7 +12,7 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797611055">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797613476">
     <style>
         span.error {
             color: var(--danger, #ef4444) !important;
@@ -39,7 +39,7 @@
         <button type="button" onclick="toggleLoginTheme()" title="Toggle Theme" style="background: var(--bg-panel); border: 1px solid var(--panel-border); border-radius: 8px; width: 34px; height: 34px; cursor: pointer; color: var(--text-main); display: inline-flex; align-items: center; justify-content: center;">
             <i class="theme-toggle-icon fas fa-moon"></i>
         </button>
-        <a href="/rxflow-demo/login" style="background: var(--bg-panel); border: 1px solid var(--panel-border); border-radius: 8px; padding: 6px 12px; cursor: pointer; color: var(--primary); font-size: 0.8rem; font-weight: bold; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: var(--transition);">
+        <a data-rx-lang-switch="1" href="/rxflow-demo/login" style="background: var(--bg-panel); border: 1px solid var(--panel-border); border-radius: 8px; padding: 6px 12px; cursor: pointer; color: var(--primary); font-size: 0.8rem; font-weight: bold; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: var(--transition);">
             <i class="fas fa-globe"></i> <span id="lblLoginLangBtn">العربية</span>
         </a>
     </div>
@@ -64,7 +64,7 @@
         <!-- Left Sidebar (Desktop Only) -->
         <div class="login-sidebar">
             <div class="login-sidebar-content">
-                <div class="login-logo-large">
+                <div class="login-logo-large" dir="ltr" style="justify-content: flex-start;">
                     <i class="fas fa-capsules"></i> Rx<span>Flow</span>
                 </div>
                 <h2>The Intelligent Pharmacy Platform</h2>
@@ -93,7 +93,7 @@
         <div class="login-form-container">
             <div class="login-form-card">
                 <!-- Mobile Logo (Hidden on desktop) -->
-                <div class="mobile-logo">
+                <div class="mobile-logo" dir="ltr">
                     <div class="logo-box">
                         <i class="fas fa-capsules"></i>
                     </div>
@@ -110,7 +110,7 @@
 
                 <!-- Login Form -->
                 <form id="loginForm">
-                    <input type="hidden" name="_token" value="h4birlb1A5q0hCYjAzChWmc0wvidth9YiOXXD9qh" autocomplete="off">                    <div class="form-group" style="text-align: left;">
+                    <input type="hidden" name="_token" value="Jz692p1fjewtGSHjqnrg4WLaLiB8FPwtbK8uMjYu" autocomplete="off">                    <div class="form-group" style="text-align: left;">
                         <label for="loginUser" style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-main);">Username</label>
                         <div style="position: relative;">
                             <input type="text" id="loginUser" name="username" class="form-control" placeholder="Enter username..." style="padding-left: 38px; padding-right: 14px; text-align: left;">
