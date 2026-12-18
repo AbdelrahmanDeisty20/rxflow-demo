@@ -14,8 +14,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797620036">
-    <meta name="csrf-token" content="kamrGwhcrpxMCROXOPp1zu4tqt6G0NaCoBoRKzTo">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797623016">
+    <meta name="csrf-token" content="pxaW4dow4d3qu31zTVnsvnO1WIPWlHESqNxI1PJ0">
         <style>
         span.error {
             color: #e63946 !important;
@@ -104,13 +104,13 @@
                         <a href="/rxflow-demo/branches" class="">
                             <i class="fas fa-store"></i><span>إدارة الفروع</span>
                         </a>
-                        <a href="/rxflow-demo/chatbot" class="">
+                        <a href="/rxflow-demo/chatbot" class="" data-short-label="المساعد الذكي">
                             <i class="fas fa-robot"></i><span>مساعد الذكاء الاصطناعي</span>
                         </a>
                         <a href="/rxflow-demo/messages" class="">
                             <i class="fas fa-paper-plane"></i><span>الرسائل</span>
                         </a>
-                        <a href="/rxflow-demo/notifications" class="">
+                        <a href="/rxflow-demo/notifications" class="" data-short-label="الإشعارات">
                             <i class="fas fa-bell"></i><span>التنبيهات والإشعارات</span>
                         </a>
                         <a href="/rxflow-demo/users" class="active">
@@ -123,10 +123,10 @@
                             <i class="fas fa-cog"></i><span>الإعدادات</span>
                         </a>
                                                 <div class="rx-topnav-dropdown-divider"></div>
-                        <a href="/rxflow-demo/admin" class="" style="color: var(--primary);">
+                        <a href="/rxflow-demo/admin" class="" style="color: var(--primary);" data-short-label="الإدارة العامة">
                             <i class="fas fa-server" style="color: var(--primary);"></i><span>الإدارة العامة للمؤسسة</span>
                         </a>
-                        <a href="/rxflow-demo/">
+                        <a href="/rxflow-demo/" data-short-label="واجهة الموقع">
                             <i class="fas fa-home" style="color: #0ea5e9;"></i><span>الواجهة الترحيبية للمنصة</span>
                         </a>
                     </div>
@@ -196,20 +196,30 @@
                 </div>
             </div>
 
-            <!-- User Pill + Logout -->
-            <div class="rx-user-pill">
-                <div class="rx-user-avatar">
-                    <i class="fas fa-user-md"></i>
+            <!-- User Pill + Interactive Role Switcher + Logout -->
+            <div style="position: relative; display: inline-flex;">
+                <div class="rx-user-pill rx-user-pill-clickable" id="rxUserPillTrigger" onclick="window.toggleRxRolePopover && window.toggleRxRolePopover(event)" title="اضغط لتبديل الدور ومعاينة الصلاحيات">
+                    <div class="rx-user-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="rx-user-meta">
+                        <span id="activeUserNameText">admin</span>
+                        <span id="activeUserRoleText">مدير النظام</span>
+                    </div>
+                    <i class="fas fa-chevron-down rx-role-chevron"></i>
+                    <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
+                        <input type="hidden" name="_token" value="pxaW4dow4d3qu31zTVnsvnO1WIPWlHESqNxI1PJ0" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </form>
                 </div>
-                <div class="rx-user-meta">
-                    <span id="activeUserNameText">admin</span>
-                    <span id="activeUserRoleText">مدير النظام</span>
+
+                <div class="rx-role-popover" id="rxRoleSwitcherPopover">
+                    <div class="rx-role-popover-head">
+                        <span><i class="fas fa-user-shield" style="color: var(--primary);"></i> تبديل الدور ومعاينة الصلاحيات</span>
+                    </div>
+                    <div class="rx-popover-roles-grid" id="rxPopoverRolesGrid"></div>
                 </div>
-                <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
-                    <input type="hidden" name="_token" value="kamrGwhcrpxMCROXOPp1zu4tqt6G0NaCoBoRKzTo" autocomplete="off">                    <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
-                        <i class="fas fa-sign-out-alt"></i>
-                    </button>
-                </form>
             </div>
 
             <!-- Mobile Hamburger Drawer Trigger -->
@@ -1140,7 +1150,8 @@
     });
 })();
 </script>
-            <script src="/rxflow-demo/js/common.js?v=1797620011"></script>
+    <script src="/rxflow-demo/js/roles-demo.js?v=1797623027"></script>
+            <script src="/rxflow-demo/js/common.js?v=1797623015"></script>
         
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>

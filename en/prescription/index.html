@@ -13,8 +13,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797620036">
-    <meta name="csrf-token" content="F2p3RS397PAJphwheYayNcqgMfP9hPw1GKedTqUg">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797623016">
+    <meta name="csrf-token" content="luK7DMUBBXn39oq2RyvDjjeW3T0pej4dksPU1Mfx">
     </head>
 <body>
     <div class="app-container">
@@ -90,13 +90,13 @@
                         <a href="/rxflow-demo/en/branches" class="">
                             <i class="fas fa-store"></i><span>Branches</span>
                         </a>
-                        <a href="/rxflow-demo/en/chatbot" class="">
+                        <a href="/rxflow-demo/en/chatbot" class="" data-short-label="AI Copilot">
                             <i class="fas fa-robot"></i><span>AI Assistant</span>
                         </a>
                         <a href="/rxflow-demo/en/messages" class="">
                             <i class="fas fa-paper-plane"></i><span>Messages</span>
                         </a>
-                        <a href="/rxflow-demo/en/notifications" class="">
+                        <a href="/rxflow-demo/en/notifications" class="" data-short-label="Alerts">
                             <i class="fas fa-bell"></i><span>Alerts &amp; Notifications</span>
                         </a>
                         <a href="/rxflow-demo/en/users" class="">
@@ -109,10 +109,10 @@
                             <i class="fas fa-cog"></i><span>Settings</span>
                         </a>
                                                 <div class="rx-topnav-dropdown-divider"></div>
-                        <a href="/rxflow-demo/en/admin" class="" style="color: var(--primary);">
+                        <a href="/rxflow-demo/en/admin" class="" style="color: var(--primary);" data-short-label="Owner Admin">
                             <i class="fas fa-server" style="color: var(--primary);"></i><span>Institution Owner Admin</span>
                         </a>
-                        <a href="/rxflow-demo/en/">
+                        <a href="/rxflow-demo/en/" data-short-label="Site Home">
                             <i class="fas fa-home" style="color: #0ea5e9;"></i><span>Landing Page</span>
                         </a>
                     </div>
@@ -182,20 +182,30 @@
                 </div>
             </div>
 
-            <!-- User Pill + Logout -->
-            <div class="rx-user-pill">
-                <div class="rx-user-avatar">
-                    <i class="fas fa-user-md"></i>
+            <!-- User Pill + Interactive Role Switcher + Logout -->
+            <div style="position: relative; display: inline-flex;">
+                <div class="rx-user-pill rx-user-pill-clickable" id="rxUserPillTrigger" onclick="window.toggleRxRolePopover && window.toggleRxRolePopover(event)" title="Switch Role &amp; Permissions Preview">
+                    <div class="rx-user-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="rx-user-meta">
+                        <span id="activeUserNameText">admin</span>
+                        <span id="activeUserRoleText">مدير النظام</span>
+                    </div>
+                    <i class="fas fa-chevron-down rx-role-chevron"></i>
+                    <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
+                        <input type="hidden" name="_token" value="luK7DMUBBXn39oq2RyvDjjeW3T0pej4dksPU1Mfx" autocomplete="off">                        <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </form>
                 </div>
-                <div class="rx-user-meta">
-                    <span id="activeUserNameText">admin</span>
-                    <span id="activeUserRoleText">مدير النظام</span>
+
+                <div class="rx-role-popover" id="rxRoleSwitcherPopover">
+                    <div class="rx-role-popover-head">
+                        <span><i class="fas fa-user-shield" style="color: var(--primary);"></i> Switch Role (RBAC Preview)</span>
+                    </div>
+                    <div class="rx-popover-roles-grid" id="rxPopoverRolesGrid"></div>
                 </div>
-                <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
-                    <input type="hidden" name="_token" value="F2p3RS397PAJphwheYayNcqgMfP9hPw1GKedTqUg" autocomplete="off">                    <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
-                        <i class="fas fa-sign-out-alt"></i>
-                    </button>
-                </form>
             </div>
 
             <!-- Mobile Hamburger Drawer Trigger -->
@@ -306,7 +316,7 @@
                                             </button>
                                             <form action="/rxflow-demo/prescription/1" method="POST"
                                                 style="margin: 0; display: inline-block;">
-                                                <input type="hidden" name="_token" value="F2p3RS397PAJphwheYayNcqgMfP9hPw1GKedTqUg" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
+                                                <input type="hidden" name="_token" value="luK7DMUBBXn39oq2RyvDjjeW3T0pej4dksPU1Mfx" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
                                                     onclick="return confirm('confirm_delete')"
                                                     style="background: rgba(239, 68, 68, 0.1); border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer;">
                                                     <i class="fas fa-trash-alt"
@@ -349,7 +359,7 @@
                                             </button>
                                             <form action="/rxflow-demo/prescription/2" method="POST"
                                                 style="margin: 0; display: inline-block;">
-                                                <input type="hidden" name="_token" value="F2p3RS397PAJphwheYayNcqgMfP9hPw1GKedTqUg" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
+                                                <input type="hidden" name="_token" value="luK7DMUBBXn39oq2RyvDjjeW3T0pej4dksPU1Mfx" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
                                                     onclick="return confirm('confirm_delete')"
                                                     style="background: rgba(239, 68, 68, 0.1); border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer;">
                                                     <i class="fas fa-trash-alt"
@@ -403,7 +413,7 @@
                                             </button>
                                             <form action="/rxflow-demo/prescription/3" method="POST"
                                                 style="margin: 0; display: inline-block;">
-                                                <input type="hidden" name="_token" value="F2p3RS397PAJphwheYayNcqgMfP9hPw1GKedTqUg" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
+                                                <input type="hidden" name="_token" value="luK7DMUBBXn39oq2RyvDjjeW3T0pej4dksPU1Mfx" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
                                                     onclick="return confirm('confirm_delete')"
                                                     style="background: rgba(239, 68, 68, 0.1); border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer;">
                                                     <i class="fas fa-trash-alt"
@@ -451,7 +461,7 @@
                                             </button>
                                             <form action="/rxflow-demo/prescription/4" method="POST"
                                                 style="margin: 0; display: inline-block;">
-                                                <input type="hidden" name="_token" value="F2p3RS397PAJphwheYayNcqgMfP9hPw1GKedTqUg" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
+                                                <input type="hidden" name="_token" value="luK7DMUBBXn39oq2RyvDjjeW3T0pej4dksPU1Mfx" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
                                                     onclick="return confirm('confirm_delete')"
                                                     style="background: rgba(239, 68, 68, 0.1); border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer;">
                                                     <i class="fas fa-trash-alt"
@@ -499,7 +509,7 @@
                                             </button>
                                             <form action="/rxflow-demo/prescription/5" method="POST"
                                                 style="margin: 0; display: inline-block;">
-                                                <input type="hidden" name="_token" value="F2p3RS397PAJphwheYayNcqgMfP9hPw1GKedTqUg" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
+                                                <input type="hidden" name="_token" value="luK7DMUBBXn39oq2RyvDjjeW3T0pej4dksPU1Mfx" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
                                                     onclick="return confirm('confirm_delete')"
                                                     style="background: rgba(239, 68, 68, 0.1); border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer;">
                                                     <i class="fas fa-trash-alt"
@@ -547,7 +557,7 @@
                                             </button>
                                             <form action="/rxflow-demo/prescription/6" method="POST"
                                                 style="margin: 0; display: inline-block;">
-                                                <input type="hidden" name="_token" value="F2p3RS397PAJphwheYayNcqgMfP9hPw1GKedTqUg" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
+                                                <input type="hidden" name="_token" value="luK7DMUBBXn39oq2RyvDjjeW3T0pej4dksPU1Mfx" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
                                                     onclick="return confirm('confirm_delete')"
                                                     style="background: rgba(239, 68, 68, 0.1); border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer;">
                                                     <i class="fas fa-trash-alt"
@@ -590,7 +600,7 @@
                                             </button>
                                             <form action="/rxflow-demo/prescription/7" method="POST"
                                                 style="margin: 0; display: inline-block;">
-                                                <input type="hidden" name="_token" value="F2p3RS397PAJphwheYayNcqgMfP9hPw1GKedTqUg" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
+                                                <input type="hidden" name="_token" value="luK7DMUBBXn39oq2RyvDjjeW3T0pej4dksPU1Mfx" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
                                                     onclick="return confirm('confirm_delete')"
                                                     style="background: rgba(239, 68, 68, 0.1); border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer;">
                                                     <i class="fas fa-trash-alt"
@@ -644,7 +654,7 @@
                                             </button>
                                             <form action="/rxflow-demo/prescription/8" method="POST"
                                                 style="margin: 0; display: inline-block;">
-                                                <input type="hidden" name="_token" value="F2p3RS397PAJphwheYayNcqgMfP9hPw1GKedTqUg" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
+                                                <input type="hidden" name="_token" value="luK7DMUBBXn39oq2RyvDjjeW3T0pej4dksPU1Mfx" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
                                                     onclick="return confirm('confirm_delete')"
                                                     style="background: rgba(239, 68, 68, 0.1); border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer;">
                                                     <i class="fas fa-trash-alt"
@@ -692,7 +702,7 @@
                                             </button>
                                             <form action="/rxflow-demo/prescription/9" method="POST"
                                                 style="margin: 0; display: inline-block;">
-                                                <input type="hidden" name="_token" value="F2p3RS397PAJphwheYayNcqgMfP9hPw1GKedTqUg" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
+                                                <input type="hidden" name="_token" value="luK7DMUBBXn39oq2RyvDjjeW3T0pej4dksPU1Mfx" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
                                                     onclick="return confirm('confirm_delete')"
                                                     style="background: rgba(239, 68, 68, 0.1); border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer;">
                                                     <i class="fas fa-trash-alt"
@@ -740,7 +750,7 @@
                                             </button>
                                             <form action="/rxflow-demo/prescription/10" method="POST"
                                                 style="margin: 0; display: inline-block;">
-                                                <input type="hidden" name="_token" value="F2p3RS397PAJphwheYayNcqgMfP9hPw1GKedTqUg" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
+                                                <input type="hidden" name="_token" value="luK7DMUBBXn39oq2RyvDjjeW3T0pej4dksPU1Mfx" autocomplete="off">                                                <input type="hidden" name="_method" value="DELETE">                                                <button class="qty-btn" type="submit"
                                                     onclick="return confirm('confirm_delete')"
                                                     style="background: rgba(239, 68, 68, 0.1); border: none; padding: 6px 10px; border-radius: 6px; cursor: pointer;">
                                                     <i class="fas fa-trash-alt"
@@ -1300,6 +1310,7 @@
     });
 })();
 </script>
+    <script src="/rxflow-demo/js/roles-demo.js?v=1797623027"></script>
             <script>
     window.CoreAjax = {
         fetchHeaderNotifications: async function () {
@@ -1319,7 +1330,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "F2p3RS397PAJphwheYayNcqgMfP9hPw1GKedTqUg",
+                    "X-CSRF-TOKEN": "luK7DMUBBXn39oq2RyvDjjeW3T0pej4dksPU1Mfx",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -1332,7 +1343,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "F2p3RS397PAJphwheYayNcqgMfP9hPw1GKedTqUg",
+                    "X-CSRF-TOKEN": "luK7DMUBBXn39oq2RyvDjjeW3T0pej4dksPU1Mfx",
                 },
                 body: JSON.stringify({ message: message }),
             });
@@ -1341,7 +1352,7 @@
         },
     };
 </script>
-        <script src="/rxflow-demo/js/core.js?v=1797620011"></script>
+        <script src="/rxflow-demo/js/core.js?v=1797623016"></script>
         
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>

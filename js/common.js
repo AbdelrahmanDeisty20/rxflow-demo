@@ -1266,9 +1266,9 @@ function _injectMobileDrawer(activePage) {
         ? topNavLinks.map(a => {
             const href = a.getAttribute("href") || "#";
             const iconClass = a.querySelector("i")?.className || "fas fa-circle";
-            const label = a.querySelector("span")?.textContent?.trim() || a.textContent.trim();
+            const label = a.getAttribute("data-short-label") || a.querySelector("span")?.textContent?.trim() || a.textContent.trim();
             const isActive = a.classList.contains("active") || a.closest("li")?.classList.contains("active");
-            return `<a href="${href}" class="mobile-drawer-nav-link ${isActive ? 'active' : ''}" onclick="window.closeMobileDrawer()"><i class="${iconClass}"></i><span>${label}</span></a>`;
+            return `<a href="${href}" class="mobile-drawer-nav-link ${isActive ? 'active' : ''}" onclick="if(!this.getAttribute('data-rx-locked-mod')) window.closeMobileDrawer()"><i class="${iconClass}"></i><span>${label}</span></a>`;
         }).join("")
         : `
             <a href="/dashboard" class="mobile-drawer-nav-link" onclick="window.closeMobileDrawer()"><i class="fas fa-chart-line"></i><span>${isAr ? 'الرئيسية' : 'Dashboard'}</span></a>
@@ -1316,14 +1316,20 @@ function _injectMobileDrawer(activePage) {
 
         <!-- User info -->
         <div class="mobile-drawer-user">
-            <div style="width:38px;height:38px;border-radius:9px;background:var(--primary-glow);color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:800;">
+            <div class="mobile-drawer-user-avatar" style="width:38px;height:38px;border-radius:9px;background:var(--primary-glow);color:var(--primary);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;">
                 <i class="fas fa-user-md"></i>
             </div>
-            <div>
-                <div style="font-weight:700;font-size:0.88rem;color:var(--text-main);">${userName}</div>
-                <div style="font-size:0.72rem;color:var(--text-muted);">${userRole}</div>
+            <div style="min-width:0;flex:1;">
+                <div id="drawerUserNameText" style="font-weight:700;font-size:0.88rem;color:var(--text-main);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${userName}</div>
+                <div id="drawerUserRoleText" style="font-size:0.72rem;color:var(--primary);font-weight:700;">${userRole}</div>
             </div>
         </div>
+
+        <div class="mobile-drawer-divider"></div>
+
+        <!-- 9-Role Live RBAC Switcher (Client Permission Preview) -->
+        <p class="mobile-drawer-section-label"><i class="fas fa-user-shield"></i> ${isAr ? 'تبديل الدور (معاينة الصلاحيات)' : 'Switch Role (Live RBAC)'}</p>
+        <div class="mobile-drawer-roles-grid" id="mobileDrawerRoleGrid">${window.buildRxRoleGridHtml ? window.buildRxRoleGridHtml('drawer') : ''}</div>
 
         <div class="mobile-drawer-divider"></div>
 
@@ -1375,6 +1381,10 @@ function _injectMobileDrawer(activePage) {
 
     const drawerSelect = document.getElementById("mobileDrawerBranchSelect");
     if (drawerSelect) drawerSelect.value = currentBranch;
+
+    if (typeof window.applyRxRolePermissionsToUI === "function") {
+        window.applyRxRolePermissionsToUI();
+    }
 
     _refreshDrawerNotifs();
 }

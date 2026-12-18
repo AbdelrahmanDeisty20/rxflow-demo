@@ -13,8 +13,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797620036">
-    <meta name="csrf-token" content="IN0RRZjNtRWO9pxYNfyuyK7Fq0XADpvrV2p095h1">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797623016">
+    <meta name="csrf-token" content="asgPm4XeghdCJbOGQs9A7T4jGaCP5kKqkqyHj21C">
     <style>
 /* Chat Bubbles Layout */
 .chat-bubble-container {
@@ -206,13 +206,13 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                         <a href="/rxflow-demo/branches" class="">
                             <i class="fas fa-store"></i><span>إدارة الفروع</span>
                         </a>
-                        <a href="/rxflow-demo/chatbot" class="active">
+                        <a href="/rxflow-demo/chatbot" class="active" data-short-label="المساعد الذكي">
                             <i class="fas fa-robot"></i><span>مساعد الذكاء الاصطناعي</span>
                         </a>
                         <a href="/rxflow-demo/messages" class="">
                             <i class="fas fa-paper-plane"></i><span>الرسائل</span>
                         </a>
-                        <a href="/rxflow-demo/notifications" class="">
+                        <a href="/rxflow-demo/notifications" class="" data-short-label="الإشعارات">
                             <i class="fas fa-bell"></i><span>التنبيهات والإشعارات</span>
                         </a>
                         <a href="/rxflow-demo/users" class="">
@@ -225,10 +225,10 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                             <i class="fas fa-cog"></i><span>الإعدادات</span>
                         </a>
                                                 <div class="rx-topnav-dropdown-divider"></div>
-                        <a href="/rxflow-demo/admin" class="" style="color: var(--primary);">
+                        <a href="/rxflow-demo/admin" class="" style="color: var(--primary);" data-short-label="الإدارة العامة">
                             <i class="fas fa-server" style="color: var(--primary);"></i><span>الإدارة العامة للمؤسسة</span>
                         </a>
-                        <a href="/rxflow-demo/">
+                        <a href="/rxflow-demo/" data-short-label="واجهة الموقع">
                             <i class="fas fa-home" style="color: #0ea5e9;"></i><span>الواجهة الترحيبية للمنصة</span>
                         </a>
                     </div>
@@ -298,20 +298,30 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                 </div>
             </div>
 
-            <!-- User Pill + Logout -->
-            <div class="rx-user-pill">
-                <div class="rx-user-avatar">
-                    <i class="fas fa-user-md"></i>
+            <!-- User Pill + Interactive Role Switcher + Logout -->
+            <div style="position: relative; display: inline-flex;">
+                <div class="rx-user-pill rx-user-pill-clickable" id="rxUserPillTrigger" onclick="window.toggleRxRolePopover && window.toggleRxRolePopover(event)" title="اضغط لتبديل الدور ومعاينة الصلاحيات">
+                    <div class="rx-user-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="rx-user-meta">
+                        <span id="activeUserNameText">admin</span>
+                        <span id="activeUserRoleText">مدير النظام</span>
+                    </div>
+                    <i class="fas fa-chevron-down rx-role-chevron"></i>
+                    <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
+                        <input type="hidden" name="_token" value="asgPm4XeghdCJbOGQs9A7T4jGaCP5kKqkqyHj21C" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </form>
                 </div>
-                <div class="rx-user-meta">
-                    <span id="activeUserNameText">admin</span>
-                    <span id="activeUserRoleText">مدير النظام</span>
+
+                <div class="rx-role-popover" id="rxRoleSwitcherPopover">
+                    <div class="rx-role-popover-head">
+                        <span><i class="fas fa-user-shield" style="color: var(--primary);"></i> تبديل الدور ومعاينة الصلاحيات</span>
+                    </div>
+                    <div class="rx-popover-roles-grid" id="rxPopoverRolesGrid"></div>
                 </div>
-                <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;">
-                    <input type="hidden" name="_token" value="IN0RRZjNtRWO9pxYNfyuyK7Fq0XADpvrV2p095h1" autocomplete="off">                    <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
-                        <i class="fas fa-sign-out-alt"></i>
-                    </button>
-                </form>
             </div>
 
             <!-- Mobile Hamburger Drawer Trigger -->
@@ -756,6 +766,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
     });
 })();
 </script>
+    <script src="/rxflow-demo/js/roles-demo.js?v=1797623027"></script>
             <script>
     window.CoreAjax = {
         fetchHeaderNotifications: async function () {
@@ -775,7 +786,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "IN0RRZjNtRWO9pxYNfyuyK7Fq0XADpvrV2p095h1",
+                    "X-CSRF-TOKEN": "asgPm4XeghdCJbOGQs9A7T4jGaCP5kKqkqyHj21C",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -788,7 +799,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "IN0RRZjNtRWO9pxYNfyuyK7Fq0XADpvrV2p095h1",
+                    "X-CSRF-TOKEN": "asgPm4XeghdCJbOGQs9A7T4jGaCP5kKqkqyHj21C",
                 },
                 body: JSON.stringify({ message: message }),
             });
@@ -797,7 +808,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
         },
     };
 </script>
-        <script src="/rxflow-demo/js/core.js?v=1797620011"></script>
+        <script src="/rxflow-demo/js/core.js?v=1797623016"></script>
         
     <script>
 document.addEventListener("DOMContentLoaded", function() {

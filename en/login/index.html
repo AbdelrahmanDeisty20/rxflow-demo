@@ -12,7 +12,7 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797620036">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797623016">
     <style>
         span.error {
             color: var(--danger, #ef4444) !important;
@@ -34,8 +34,12 @@
         })();
     </script>
 
-    <!-- Top Floating Controls (Lang + Theme + Home) -->
-    <div style="position: absolute; top: 20px; right: 20px; display: flex; align-items: center; gap: 8px; z-index: 100;">
+    <!-- Top Floating Controls (Home + Theme + Lang) -->
+    <div class="login-floating-controls" style="position: absolute; top: 18px; right: 20px; display: flex; align-items: center; gap: 8px; z-index: 100; flex-wrap: wrap;">
+        <a href="/rxflow-demo/en/" style="background: var(--bg-panel); border: 1px solid var(--panel-border); border-radius: 8px; padding: 6px 12px; cursor: pointer; color: var(--text-main); font-size: 0.8rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; transition: var(--transition);" title="Back to Home Site">
+            <i class="fas fa-home" style="color: var(--primary);"></i>
+            <span>Home</span>
+        </a>
         <button type="button" onclick="toggleLoginTheme()" title="Toggle Theme" style="background: var(--bg-panel); border: 1px solid var(--panel-border); border-radius: 8px; width: 34px; height: 34px; cursor: pointer; color: var(--text-main); display: inline-flex; align-items: center; justify-content: center;">
             <i class="theme-toggle-icon fas fa-moon"></i>
         </button>
@@ -110,7 +114,7 @@
 
                 <!-- Login Form -->
                 <form id="loginForm">
-                    <input type="hidden" name="_token" value="shlqaEtJiABTKt3a79eIYO8FZg9f3YqHMx68HgOA" autocomplete="off">                    <div class="form-group" style="text-align: left;">
+                    <input type="hidden" name="_token" value="2aR4iqnEMeRGCTIareVW5WOm4uxjFp138JgPyBNs" autocomplete="off">                    <div class="form-group" style="text-align: left;">
                         <label for="loginUser" style="display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--text-main);">Username</label>
                         <div style="position: relative;">
                             <input type="text" id="loginUser" name="username" class="form-control" placeholder="Enter username..." style="padding-left: 38px; padding-right: 14px; text-align: left;">
@@ -136,39 +140,39 @@
                 <div class="login-quick-demo">
                     <h4>Quick demo with different roles:</h4>
                     <div class="demo-roles-grid">
-                        <button type="button" class="demo-role-btn" data-username="admin" data-password="11223344a">
+                        <button type="button" class="demo-role-btn" data-role="admin" data-username="admin" data-password="11223344a">
                             <span class="role-name">General Manager</span>
                             <span class="role-user">admin@rxflow.com</span>
                         </button>
-                        <button type="button" class="demo-role-btn" data-username="admin" data-password="11223344a">
+                        <button type="button" class="demo-role-btn" data-role="manager" data-username="admin" data-password="11223344a">
                             <span class="role-name">System Admin</span>
                             <span class="role-user">manager@rxflow.com</span>
                         </button>
-                        <button type="button" class="demo-role-btn" data-username="admin" data-password="11223344a">
+                        <button type="button" class="demo-role-btn" data-role="accountant" data-username="admin" data-password="11223344a">
                             <span class="role-name">Financial Accountant</span>
                             <span class="role-user">accountant@rxflow.com</span>
                         </button>
-                        <button type="button" class="demo-role-btn" data-username="admin" data-password="11223344a">
+                        <button type="button" class="demo-role-btn" data-role="cashier" data-username="admin" data-password="11223344a">
                             <span class="role-name">POS Cashier</span>
                             <span class="role-user">cashier@rxflow.com</span>
                         </button>
-                        <button type="button" class="demo-role-btn" data-username="admin" data-password="11223344a">
+                        <button type="button" class="demo-role-btn" data-role="storekeeper" data-username="admin" data-password="11223344a">
                             <span class="role-name">Storekeeper</span>
                             <span class="role-user">storekeeper@rxflow.com</span>
                         </button>
-                        <button type="button" class="demo-role-btn" data-username="admin" data-password="11223344a">
+                        <button type="button" class="demo-role-btn" data-role="hr" data-username="admin" data-password="11223344a">
                             <span class="role-name">Human Resources</span>
                             <span class="role-user">hr@rxflow.com</span>
                         </button>
-                        <button type="button" class="demo-role-btn" data-username="admin" data-password="11223344a">
+                        <button type="button" class="demo-role-btn" data-role="salesman" data-username="admin" data-password="11223344a">
                             <span class="role-name">Sales Representative</span>
                             <span class="role-user">salesman@rxflow.com</span>
                         </button>
-                        <button type="button" class="demo-role-btn" data-username="admin" data-password="11223344a">
+                        <button type="button" class="demo-role-btn" data-role="techassistant" data-username="admin" data-password="11223344a">
                             <span class="role-name">Maintenance Tech</span>
                             <span class="role-user">tech@rxflow.com</span>
                         </button>
-                        <button type="button" class="demo-role-btn" data-username="admin" data-password="11223344a">
+                        <button type="button" class="demo-role-btn" data-role="reviewer" data-username="admin" data-password="11223344a">
                             <span class="role-name">Auditor/Reviewer</span>
                             <span class="role-user">reviewer@rxflow.com</span>
                         </button>
@@ -183,10 +187,14 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>
 <script>
     $(document).ready(function() {
+        let clickedDemoRole = null;
+
         // Click handler for Quick Demo Roles
         $(document).on('click', '.demo-role-btn', function() {
             const username = $(this).attr('data-username');
             const password = $(this).attr('data-password');
+            clickedDemoRole = $(this).attr('data-role') || 'admin';
+            try { localStorage.setItem('rxActiveDemoRole', clickedDemoRole); } catch (e) {}
             $('#loginUser').val(username);
             $('#loginPass').val(password);
             $('#loginForm').submit();
@@ -207,7 +215,14 @@
                 element.next("span.error").remove();
                 element.after(error);
             },
-            submitHandler: function(form) {
+        submitHandler: function(form) {
+                if (!clickedDemoRole) {
+                    const typed = String($('#loginUser').val() || '').trim().toLowerCase();
+                    const known = ['admin', 'manager', 'accountant', 'cashier', 'storekeeper', 'hr', 'salesman', 'techassistant', 'reviewer'];
+                    const guessed = known.find(k => typed.includes(k)) || 'admin';
+                    try { localStorage.setItem('rxActiveDemoRole', guessed); } catch (e) {}
+                }
+                clickedDemoRole = null;
                 let submitBtn = $(form).find('button[type="submit"]');
                 let originalBtnHtml = submitBtn.html();
                 let processingText = "Processing...";
