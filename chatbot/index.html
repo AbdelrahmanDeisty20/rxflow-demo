@@ -13,8 +13,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798108989">
-    <meta name="csrf-token" content="U0FbeJIahVrwayThSPIklw7W87i6cvyzP2vzaKCy">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798109347">
+    <meta name="csrf-token" content="toSqyRp7EnexRoVNQ0A0yFVPNzwepco7my9qFlEu">
     <style>
 /* Chat Bubbles Layout */
 .chat-bubble-container {
@@ -318,7 +318,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                     </div>
                     <i class="fas fa-chevron-down rx-role-chevron"></i>
                     <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
-                        <input type="hidden" name="_token" value="U0FbeJIahVrwayThSPIklw7W87i6cvyzP2vzaKCy" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <input type="hidden" name="_token" value="toSqyRp7EnexRoVNQ0A0yFVPNzwepco7my9qFlEu" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                             <i class="fas fa-sign-out-alt"></i>
                         </button>
                     </form>
@@ -336,12 +336,12 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
 <main class="main-content">
     <header class="top-header">
     <div class="page-title" style="display: flex; flex-direction: column; gap: 2px;">
-        <h1 id="pageTitleText" style="display: flex; align-items: center; margin: 0;">
-            <i class="fas fa-location-dot page-indicator-icon"></i>
-            <span>مساعد الذكاء الاصطناعي</span>
-        </h1>
-        <p id="pageSubtitleText" style="margin: 0;">المنصة الصيدلانية الذكية</p>
-    </div>
+                    <h1 id="pageTitleText" style="display: flex; align-items: center; margin: 0;">
+                <i class="fas fa-location-dot page-indicator-icon"></i>
+                <span>مساعد الذكاء الاصطناعي</span>
+            </h1>
+            <p id="pageSubtitleText" style="margin: 0;">المنصة الصيدلانية الذكية</p>
+            </div>
 
     <div class="top-header-actions" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                     <a href="/rxflow-demo/dashboard" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem; text-decoration: none;">
@@ -349,22 +349,22 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                 <span>الرئيسية</span>
             </a>
             <a href="/rxflow-demo/" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem; text-decoration: none;">
-                <i class="fas fa-home" style="color: #0ea5e9;"></i>
+                <i class="fas fa-home" style="color: var(--primary);"></i>
                 <span>واجهة الموقع</span>
             </a>
-                <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.openCommandSearchModal()">
-            <i class="fas fa-search" style="color: var(--primary);"></i>
-            <span>بحث سريع</span>
-        </button>
-                    <a href="/rxflow-demo/pos" class="btn-primary" style="padding: 7px 13px; font-size: 0.78rem; text-decoration: none;">
-                <i class="fas fa-cash-register"></i>
-                <span>نقطة البيع POS</span>
-            </a>
-                            <a href="/rxflow-demo/reports" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;">
-                <i class="fas fa-chart-pie" style="color: var(--primary);"></i>
-                <span>التقارير</span>
-            </a>
-            </div>
+            <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.openCommandSearchModal()">
+                <i class="fas fa-search" style="color: var(--primary);"></i>
+                <span>بحث سريع</span>
+            </button>
+                            <a href="/rxflow-demo/pos" class="btn-primary" style="padding: 7px 13px; font-size: 0.78rem; text-decoration: none;">
+                    <i class="fas fa-cash-register"></i>
+                    <span>نقطة البيع POS</span>
+                </a>
+                                        <a href="/rxflow-demo/reports" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;">
+                    <i class="fas fa-chart-pie" style="color: var(--primary);"></i>
+                    <span>التقارير</span>
+                </a>
+                        </div>
 </header>
 
     <section class="tab-content active" id="chatbot-section" style="display: flex; flex-direction: column; height: calc(100vh - 100px); max-height: 800px; gap: 1rem;">
@@ -769,7 +769,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
     });
 })();
 </script>
-    <script src="/rxflow-demo/js/roles-demo.js?v=1798108109"></script>
+    <script src="/rxflow-demo/js/roles-demo.js?v=1798109347"></script>
             <script>
     window.CoreAjax = {
         fetchHeaderNotifications: async function () {
@@ -789,7 +789,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "U0FbeJIahVrwayThSPIklw7W87i6cvyzP2vzaKCy",
+                    "X-CSRF-TOKEN": "toSqyRp7EnexRoVNQ0A0yFVPNzwepco7my9qFlEu",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -802,7 +802,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "U0FbeJIahVrwayThSPIklw7W87i6cvyzP2vzaKCy",
+                    "X-CSRF-TOKEN": "toSqyRp7EnexRoVNQ0A0yFVPNzwepco7my9qFlEu",
                 },
                 body: JSON.stringify({ message: message }),
             });

@@ -7950,6 +7950,65 @@ body.dark .rx-sidebar {
     }
 }
 
+/* Featherlight Dashboard Calm Rhythm Polish */
+.card-header .card-subtitle {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.dash-copilot-bar {
+    padding: 0.68rem 1rem !important;
+    margin-bottom: 1rem !important;
+}
+
+.dash-kpi-grid {
+    gap: 1rem !important;
+    margin-bottom: 1.05rem !important;
+}
+
+.figma-gradient-cta {
+    padding: 0.85rem 0.85rem !important;
+    box-shadow: 0 5px 14px rgba(0, 121, 107, 0.14) !important;
+}
+
+.rx-dash-expand-btn {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px dashed var(--panel-border);
+    background: var(--bg-panel);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: var(--transition);
+}
+
+.rx-dash-expand-btn:hover {
+    border-color: var(--primary);
+    background: var(--primary-glow);
+    color: var(--primary);
+}
+
+.dash-extended-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+@media (max-width: 768px) {
+    .dash-extended-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
 .rx-topbar .rx-topnav-search-btn i,
 .rx-topbar .rx-topnav-icon-btn i {
     color: var(--primary);

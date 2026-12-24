@@ -306,6 +306,11 @@
         if (sNameEl) sNameEl.textContent = userName;
         if (sRoleEl) sRoleEl.textContent = roleLabel;
 
+        const pillLbl = document.getElementById("dashActiveRolePillLabel");
+        if (pillLbl) {
+            pillLbl.textContent = ar ? `الدور: ${roleLabel}` : `Role: ${roleLabel}`;
+        }
+
         const topIcon = document.querySelector("#rxUserPillTrigger .rx-user-avatar i");
         if (topIcon) topIcon.className = role.icon;
         const dIcon = document.querySelector("#mobileDrawer .mobile-drawer-user-avatar i");
@@ -492,17 +497,31 @@
         const lockedCount = Math.max(0, TOTAL_CORE_MODULES - unlockedCount);
 
         let bar = document.getElementById("rxDashboardRoleShowcase");
+        const isFirstCreate = !bar;
         if (!bar) {
             bar = document.createElement("div");
             bar.id = "rxDashboardRoleShowcase";
             bar.className = "rx-role-showcase-bar";
+            if (role.key === "admin" && !window._rxRoleShowcaseManuallyToggled) {
+                bar.style.display = "none";
+            }
             const kpiGrid = document.getElementById("operationalSummaryBar");
             if (kpiGrid && kpiGrid.parentNode === dashSection) {
                 dashSection.insertBefore(bar, kpiGrid);
             } else {
                 dashSection.prepend(bar);
             }
+        } else if (role.key !== "admin") {
+            bar.style.display = "flex";
         }
+
+        window.toggleDashboardRoleShowcase = function () {
+            const box = document.getElementById("rxDashboardRoleShowcase");
+            if (!box) return;
+            window._rxRoleShowcaseManuallyToggled = true;
+            const willShow = box.style.display === "none";
+            box.style.display = willShow ? "flex" : "none";
+        };
 
         const quickRoles = ["admin", "manager", "accountant", "cashier", "storekeeper", "hr", "salesman", "techassistant", "reviewer"];
         const pillsHtml = quickRoles.map(k => {

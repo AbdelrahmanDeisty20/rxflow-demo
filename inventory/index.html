@@ -13,8 +13,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798108989">
-    <meta name="csrf-token" content="PCd2FEjnjbQGv6YPWLN8Xfht0FbfVaqjQf9jqX3M">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798109347">
+    <meta name="csrf-token" content="2ccwg3utXpnbrZabj6cxgNBClBoqmHUFjgU7gT8v">
     </head>
 <body>
     <div class="app-container">
@@ -202,7 +202,7 @@
                     </div>
                     <i class="fas fa-chevron-down rx-role-chevron"></i>
                     <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
-                        <input type="hidden" name="_token" value="PCd2FEjnjbQGv6YPWLN8Xfht0FbfVaqjQf9jqX3M" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <input type="hidden" name="_token" value="2ccwg3utXpnbrZabj6cxgNBClBoqmHUFjgU7gT8v" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                             <i class="fas fa-sign-out-alt"></i>
                         </button>
                     </form>
@@ -220,12 +220,12 @@
     <main class="main-content">
         <header class="top-header">
     <div class="page-title" style="display: flex; flex-direction: column; gap: 2px;">
-        <h1 id="pageTitleText" style="display: flex; align-items: center; margin: 0;">
-            <i class="fas fa-location-dot page-indicator-icon"></i>
-            <span>المخزون</span>
-        </h1>
-        <p id="pageSubtitleText" style="margin: 0;">المنصة الصيدلانية الذكية</p>
-    </div>
+                    <h1 id="pageTitleText" style="display: flex; align-items: center; margin: 0;">
+                <i class="fas fa-location-dot page-indicator-icon"></i>
+                <span>المخزون</span>
+            </h1>
+            <p id="pageSubtitleText" style="margin: 0;">المنصة الصيدلانية الذكية</p>
+            </div>
 
     <div class="top-header-actions" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                     <a href="/rxflow-demo/dashboard" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem; text-decoration: none;">
@@ -233,22 +233,22 @@
                 <span>الرئيسية</span>
             </a>
             <a href="/rxflow-demo/" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem; text-decoration: none;">
-                <i class="fas fa-home" style="color: #0ea5e9;"></i>
+                <i class="fas fa-home" style="color: var(--primary);"></i>
                 <span>واجهة الموقع</span>
             </a>
-                <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.openCommandSearchModal()">
-            <i class="fas fa-search" style="color: var(--primary);"></i>
-            <span>بحث سريع</span>
-        </button>
-                    <a href="/rxflow-demo/pos" class="btn-primary" style="padding: 7px 13px; font-size: 0.78rem; text-decoration: none;">
-                <i class="fas fa-cash-register"></i>
-                <span>نقطة البيع POS</span>
-            </a>
-                            <a href="/rxflow-demo/reports" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;">
-                <i class="fas fa-chart-pie" style="color: var(--primary);"></i>
-                <span>التقارير</span>
-            </a>
-            </div>
+            <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.openCommandSearchModal()">
+                <i class="fas fa-search" style="color: var(--primary);"></i>
+                <span>بحث سريع</span>
+            </button>
+                            <a href="/rxflow-demo/pos" class="btn-primary" style="padding: 7px 13px; font-size: 0.78rem; text-decoration: none;">
+                    <i class="fas fa-cash-register"></i>
+                    <span>نقطة البيع POS</span>
+                </a>
+                                        <a href="/rxflow-demo/reports" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;">
+                    <i class="fas fa-chart-pie" style="color: var(--primary);"></i>
+                    <span>التقارير</span>
+                </a>
+                        </div>
 </header>
 
         <style>
@@ -854,7 +854,7 @@
         <h3 style="margin-bottom: 1rem; color: var(--primary); font-size: 1.25rem;"><i class="fas fa-capsules"></i>
             إضافة دواء جديد لدليل المخزون</h3>
         <form id="addProductForm">
-            <input type="hidden" name="_token" value="PCd2FEjnjbQGv6YPWLN8Xfht0FbfVaqjQf9jqX3M" autocomplete="off">            <div class="form-group" style="margin-bottom: 0.75rem;">
+            <input type="hidden" name="_token" value="2ccwg3utXpnbrZabj6cxgNBClBoqmHUFjgU7gT8v" autocomplete="off">            <div class="form-group" style="margin-bottom: 0.75rem;">
                 <label for="prodTradeName" style="font-size: 0.85rem; margin-bottom: 4px; display: block;">الاسم التجاري للدواء</label>
                 <input type="text" id="prodTradeName" name="tradeName" class="form-control" style="padding: 8px 12px; font-size: 0.9rem;" placeholder="مثال: بنادول إكسترا أقراص" required>
             </div>
@@ -931,7 +931,7 @@
         <h3 style="margin-bottom: 1rem; color: var(--primary); font-size: 1.25rem;"><i class="fas fa-edit"></i>
             تعديل بيانات الدواء</h3>
         <form id="editProductForm">
-            <input type="hidden" name="_token" value="PCd2FEjnjbQGv6YPWLN8Xfht0FbfVaqjQf9jqX3M" autocomplete="off">            <input type="hidden" id="editProdId">
+            <input type="hidden" name="_token" value="2ccwg3utXpnbrZabj6cxgNBClBoqmHUFjgU7gT8v" autocomplete="off">            <input type="hidden" id="editProdId">
             <div class="form-group" style="margin-bottom: 0.75rem;">
                 <label for="editProdTradeName" style="font-size: 0.85rem; margin-bottom: 4px; display: block;">الاسم التجاري للدواء</label>
                 <input type="text" id="editProdTradeName" name="tradeName" class="form-control" style="padding: 8px 12px; font-size: 0.9rem;" required>
@@ -998,7 +998,7 @@
         <h3 style="margin-bottom: 1rem; color: var(--primary);" id="batchModalTitle"><i class="fas fa-history"></i>
             إضافة شحنة جديدة</h3>
         <form id="addBatchForm">
-            <input type="hidden" name="_token" value="PCd2FEjnjbQGv6YPWLN8Xfht0FbfVaqjQf9jqX3M" autocomplete="off">            <input type="hidden" id="batchModalProductId" name="product_id">
+            <input type="hidden" name="_token" value="2ccwg3utXpnbrZabj6cxgNBClBoqmHUFjgU7gT8v" autocomplete="off">            <input type="hidden" id="batchModalProductId" name="product_id">
             <input type="hidden" id="batchRemainingQty" name="remaining_quantity">
             <div class="form-group">
                 <label for="batchQty">الكمية المستلمة (بالعلب)</label>
@@ -1429,7 +1429,7 @@
     });
 })();
 </script>
-    <script src="/rxflow-demo/js/roles-demo.js?v=1798108109"></script>
+    <script src="/rxflow-demo/js/roles-demo.js?v=1798109347"></script>
             <script>
     window.CoreAjax = {
         fetchHeaderNotifications: async function () {
@@ -1449,7 +1449,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "PCd2FEjnjbQGv6YPWLN8Xfht0FbfVaqjQf9jqX3M",
+                    "X-CSRF-TOKEN": "2ccwg3utXpnbrZabj6cxgNBClBoqmHUFjgU7gT8v",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -1462,7 +1462,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "PCd2FEjnjbQGv6YPWLN8Xfht0FbfVaqjQf9jqX3M",
+                    "X-CSRF-TOKEN": "2ccwg3utXpnbrZabj6cxgNBClBoqmHUFjgU7gT8v",
                 },
                 body: JSON.stringify({ message: message }),
             });
@@ -1813,7 +1813,7 @@
                             type: "POST",
                             data: {
                                 _method: "DELETE",
-                                _token: "PCd2FEjnjbQGv6YPWLN8Xfht0FbfVaqjQf9jqX3M",
+                                _token: "2ccwg3utXpnbrZabj6cxgNBClBoqmHUFjgU7gT8v",
                             },
                             success: function (response) {
                                 if (response.success) {

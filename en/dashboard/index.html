@@ -14,8 +14,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798108989">
-    <meta name="csrf-token" content="P7mDKq4cjm9CtTrzarI2cWUqE3Yx54J7NaezAHDY">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798109347">
+    <meta name="csrf-token" content="xE72U1imCLWA88jyOd5DJazXcjdwLUDnYAKE7QKm">
     </head>
 <body>
     <div class="app-container">
@@ -203,7 +203,7 @@
                     </div>
                     <i class="fas fa-chevron-down rx-role-chevron"></i>
                     <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
-                        <input type="hidden" name="_token" value="P7mDKq4cjm9CtTrzarI2cWUqE3Yx54J7NaezAHDY" autocomplete="off">                        <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <input type="hidden" name="_token" value="xE72U1imCLWA88jyOd5DJazXcjdwLUDnYAKE7QKm" autocomplete="off">                        <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                             <i class="fas fa-sign-out-alt"></i>
                         </button>
                     </form>
@@ -405,33 +405,22 @@
 </script><main class="main-content">
 <header class="top-header">
     <div class="page-title" style="display: flex; flex-direction: column; gap: 2px;">
-        <h1 id="pageTitleText" style="display: flex; align-items: center; margin: 0;">
-            <i class="fas fa-location-dot page-indicator-icon"></i>
-            <span>Home</span>
-        </h1>
-        <p id="pageSubtitleText" style="margin: 0;">Smart Pharmacy Platform</p>
-    </div>
+                    <h1 id="pageTitleText" style="display: flex; align-items: center; margin: 0;">
+                <i class="fas fa-hand-holding-medical page-indicator-icon"></i>
+                <span>Welcome to Dashboard</span>
+            </h1>
+            <p id="pageSubtitleText" style="margin: 0;">A clear overview of pharmacy operations today</p>
+            </div>
 
     <div class="top-header-actions" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                    <a href="/rxflow-demo/en/" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem; text-decoration: none;">
+                    <button type="button" id="dashRoleToggleBtn" class="btn-secondary" style="padding: 7px 13px; font-size: 0.78rem;" onclick="window.toggleDashboardRoleShowcase()">
+                <i class="fas fa-user-shield" style="color: var(--primary);"></i>
+                <span id="dashActiveRolePillLabel">Role Preview (9 Roles)</span>
+                <i class="fas fa-chevron-down" style="font-size: 0.65rem; opacity: 0.75;"></i>
+            </button>
+            <a href="/rxflow-demo/en/" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem; text-decoration: none;" title="Welcome Site">
                 <i class="fas fa-home" style="color: var(--primary);"></i>
-                <span>Back to Welcome Site</span>
-            </a>
-            <a href="/rxflow-demo/en/admin" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem; text-decoration: none;">
-                <i class="fas fa-server" style="color: var(--primary);"></i>
-                <span>Owner Admin</span>
-            </a>
-                <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.openCommandSearchModal()">
-            <i class="fas fa-search" style="color: var(--primary);"></i>
-            <span>Quick Search</span>
-        </button>
-                    <a href="/rxflow-demo/en/pos" class="btn-primary" style="padding: 7px 13px; font-size: 0.78rem; text-decoration: none;">
-                <i class="fas fa-cash-register"></i>
-                <span>Open POS</span>
-            </a>
-                            <a href="/rxflow-demo/en/reports" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;">
-                <i class="fas fa-chart-pie" style="color: var(--primary);"></i>
-                <span>Reports</span>
+                <span>Welcome Site</span>
             </a>
             </div>
 </header>
@@ -457,18 +446,9 @@
         </div>
 
         <div class="dash-copilot-actions">
-            <a href="/rxflow-demo/en/pos" class="btn-primary" style="padding: 7px 13px; font-size: 0.78rem; text-decoration: none;">
-                <i class="fas fa-cash-register"></i> New POS Sale
-            </a>
-            <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.showAddPrescriptionModal()">
-                <i class="fas fa-file-medical" style="color: var(--primary);"></i> New Prescription
+            <button type="button" class="btn-primary" style="padding: 7px 14px; font-size: 0.78rem;" onclick="window.toggleAIChat()">
+                <i class="fas fa-robot"></i> Ask RxBot AI
             </button>
-            <a href="/rxflow-demo/en/inventory" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem; text-decoration: none;">
-                <i class="fas fa-boxes" style="color: var(--primary);"></i> Inventory &amp; Stock
-            </a>
-            <a href="/rxflow-demo/en/reports" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem; text-decoration: none;">
-                <i class="fas fa-chart-bar" style="color: var(--primary);"></i> Shift Reports
-            </a>
         </div>
     </div>
 
@@ -530,9 +510,13 @@
                 <span class="card-title"><i class="fas fa-bolt" style="color: var(--primary); margin-inline-end: 6px;"></i> Quick Actions Hub</span>
                 <span class="card-subtitle">Instant access to core tasks and functions</span>
             </div>
+            <button type="button" class="btn-secondary" id="dashQuickMoreBtn" style="padding: 5px 11px; font-size: 0.74rem;" onclick="window.toggleDashMoreQuick()">
+                <span>All Shortcuts (12)</span>
+                <i class="fas fa-chevron-down" style="font-size: 0.65rem;"></i>
+            </button>
         </div>
 
-        <div class="figma-quick-cta-grid">
+        <div class="figma-quick-cta-grid" style="margin-bottom: 0;">
             <a href="/rxflow-demo/en/inventory" class="figma-gradient-cta">
                 <i class="fas fa-pills"></i>
                 <span>Manage Inventory Stock</span>
@@ -547,7 +531,7 @@
             </button>
         </div>
 
-        <div class="dash-quick-grid">
+        <div class="dash-quick-grid" id="dashMoreQuickShortcutsPanel" style="display: none; margin-top: 0.9rem; padding-top: 0.9rem; border-top: 1px dashed var(--panel-border);">
             <a href="/rxflow-demo/en/pos" class="dash-quick-tile">
                 <i class="fas fa-cash-register" style="color: var(--primary);"></i>
                 <span>New POS Sale</span>
@@ -627,35 +611,11 @@
         </div>
     </div>
 
-    <!-- Row 3: Balanced 12-Col Bento Grid -->
+    <!-- Row 3: Calm 2-Column Summary (Prescription Activity + Stock Radar) -->
     <div class="dash-bento-grid">
 
-        <!-- Main Column (8 Cols equivalent) -->
+        <!-- Main Column: Prescription Activity Table -->
         <div class="dash-bento-main">
-            <!-- Weekly Analytics Chart Card (Clean External Legend - Zero SVG Overlap) -->
-            <div class="widget-card">
-                <div class="card-header" style="flex-wrap: wrap; gap: 10px;">
-                    <div>
-                        <span class="card-title"><i class="fas fa-chart-line" style="color: var(--primary); margin-inline-end: 6px;"></i> Financial Performance &amp; Visits Analytics (Sales Overview)</span>
-                        <span class="card-subtitle">Daily chart of sales, expenses and net cash drawer</span>
-                    </div>
-                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
-                        <div class="dash-chart-legend">
-                            <span class="dash-legend-item"><span class="dash-legend-dot" style="background: var(--primary);"></span> Sales</span>
-                            <span class="dash-legend-item"><span class="dash-legend-dot" style="background: var(--danger);"></span> Expenses</span>
-                            <span class="dash-legend-item"><span class="dash-legend-dot" style="background: var(--secondary);"></span> Cash Drawer</span>
-                        </div>
-                        <span class="category-chip active" style="font-size: 0.72rem; padding: 4px 10px;">Weekly Sales</span>
-                    </div>
-                </div>
-
-                <div class="chart-svg-wrapper" style="height: 205px; width: 100%; border: 1px solid var(--panel-border); border-radius: 12px; padding: 12px; background: var(--bg-app);" id="analyticsChartContainer">
-                    <svg viewBox="0 0 500 150" style="width: 100%; height: 100%; overflow: visible;" id="analyticsSvgChart">
-                        <!-- Rendered dynamically by dashboard.js -->
-                    </svg>
-                </div>
-            </div>
-
             <!-- Prescription Activity Table -->
             <div class="widget-card">
                 <div class="card-header" style="flex-wrap: wrap; gap: 10px;">
@@ -686,9 +646,8 @@
             </div>
         </div>
 
-        <!-- Side Column (4 Cols equivalent, balanced compact Bento cards) -->
+        <!-- Side Column: Stock Radar Card -->
         <div class="dash-bento-side">
-
             <!-- Tabbed Stock Radar Card (Combines Low Stock + Expiry Alerts neatly!) -->
             <div class="widget-card">
                 <div class="card-header" style="flex-wrap: wrap; gap: 8px;">
@@ -719,6 +678,40 @@
                     <div style="display: flex; flex-direction: column; gap: 8px;" id="dashboardExpiryAlerts">
                         <!-- Injected by dashboard.js -->
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calm Expandable Deep-Dive Drawer (Keeps ALL Financial Curves, Deliveries, Today's Rx & Debts 100% Preserved!) -->
+    <div style="margin-top: 1rem;">
+        <button type="button" id="dashExtendedToggleBtn" class="rx-dash-expand-btn" onclick="window.toggleDashExtendedInsights()">
+            <span><i class="fas fa-chart-area" style="color: var(--primary);"></i> Show Detailed Financial Analytics, Deliveries &amp; Debts</span>
+            <i class="fas fa-chevron-down" id="dashExtendedChevron"></i>
+        </button>
+
+        <div class="dash-extended-grid" id="dashExtendedInsightsRow" style="display: none; margin-top: 0.9rem;">
+            <!-- Weekly Analytics Chart Card (Clean External Legend - Zero SVG Overlap) -->
+            <div class="widget-card" style="grid-column: 1 / -1;">
+                <div class="card-header" style="flex-wrap: wrap; gap: 10px;">
+                    <div>
+                        <span class="card-title"><i class="fas fa-chart-line" style="color: var(--primary); margin-inline-end: 6px;"></i> Financial Performance &amp; Visits Analytics (Sales Overview)</span>
+                        <span class="card-subtitle">Daily chart of sales, expenses and net cash drawer</span>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+                        <div class="dash-chart-legend">
+                            <span class="dash-legend-item"><span class="dash-legend-dot" style="background: var(--primary);"></span> Sales</span>
+                            <span class="dash-legend-item"><span class="dash-legend-dot" style="background: var(--danger);"></span> Expenses</span>
+                            <span class="dash-legend-item"><span class="dash-legend-dot" style="background: var(--secondary);"></span> Cash Drawer</span>
+                        </div>
+                        <span class="category-chip active" style="font-size: 0.72rem; padding: 4px 10px;">Weekly Sales</span>
+                    </div>
+                </div>
+
+                <div class="chart-svg-wrapper" style="height: 205px; width: 100%; border: 1px solid var(--panel-border); border-radius: 12px; padding: 12px; background: var(--bg-app);" id="analyticsChartContainer">
+                    <svg viewBox="0 0 500 150" style="width: 100%; height: 100%; overflow: visible;" id="analyticsSvgChart">
+                        <!-- Rendered dynamically by dashboard.js -->
+                    </svg>
                 </div>
             </div>
 
@@ -755,7 +748,7 @@
             </div>
 
             <!-- Customer Debt Ledger + Patients Snapshot Card -->
-            <div class="widget-card">
+            <div class="widget-card" style="grid-column: 1 / -1;">
                 <div class="card-header" style="margin-bottom: 0.5rem;">
                     <span class="card-title"><i class="fas fa-wallet" style="color: var(--danger); margin-inline-end: 6px;"></i> Customer Debt &amp; Credit Ledger</span>
                     <a href="/rxflow-demo/en/patients" style="font-size: 0.72rem; color: var(--primary); text-decoration: none; font-weight: 700;">Details <i class="fas fa-chevron-right"></i></a>
@@ -1145,14 +1138,28 @@
     });
 })();
 </script>
-    <script src="/rxflow-demo/js/roles-demo.js?v=1798108109"></script>
+    <script src="/rxflow-demo/js/roles-demo.js?v=1798109347"></script>
             <script src="/rxflow-demo/js/common.js?v=1798108788"></script>
         
     <script>
     window.DASHBOARD_ROUTES = {
         getData: "/dashboard/data",
     };
-    window.CSRF_TOKEN = window.CSRF_TOKEN || "P7mDKq4cjm9CtTrzarI2cWUqE3Yx54J7NaezAHDY";
+    window.CSRF_TOKEN = window.CSRF_TOKEN || "xE72U1imCLWA88jyOd5DJazXcjdwLUDnYAKE7QKm";
+    window.toggleDashMoreQuick = function () {
+        const panel = document.getElementById('dashMoreQuickShortcutsPanel');
+        if (!panel) return;
+        const open = panel.style.display === 'none' || panel.style.display === '';
+        panel.style.display = open ? 'grid' : 'none';
+    };
+    window.toggleDashExtendedInsights = function () {
+        const panel = document.getElementById('dashExtendedInsightsRow');
+        const chev = document.getElementById('dashExtendedChevron');
+        if (!panel) return;
+        const open = panel.style.display === 'none' || panel.style.display === '';
+        panel.style.display = open ? 'grid' : 'none';
+        if (chev) chev.style.transform = open ? 'rotate(180deg)' : '';
+    };
 </script>
 <script src="/rxflow-demo/js/dashboard.js?v=1798108138"></script>
 </body>

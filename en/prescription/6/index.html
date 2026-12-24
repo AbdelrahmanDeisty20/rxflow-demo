@@ -13,8 +13,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798108989">
-    <meta name="csrf-token" content="Slm7tbK3pc1NjBu8OT5YJF3xUmGabB47oxakGEkr">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798109347">
+    <meta name="csrf-token" content="6JrrOlmZEIkOmXKlAhcvbGur1ZwMXhqtkaY7hT9L">
     </head>
 <body>
     <div class="app-container">
@@ -202,7 +202,7 @@
                     </div>
                     <i class="fas fa-chevron-down rx-role-chevron"></i>
                     <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
-                        <input type="hidden" name="_token" value="Slm7tbK3pc1NjBu8OT5YJF3xUmGabB47oxakGEkr" autocomplete="off">                        <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <input type="hidden" name="_token" value="6JrrOlmZEIkOmXKlAhcvbGur1ZwMXhqtkaY7hT9L" autocomplete="off">                        <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                             <i class="fas fa-sign-out-alt"></i>
                         </button>
                     </form>
@@ -220,12 +220,12 @@
     <main class="main-content">
         <header class="top-header">
     <div class="page-title" style="display: flex; flex-direction: column; gap: 2px;">
-        <h1 id="pageTitleText" style="display: flex; align-items: center; margin: 0;">
-            <i class="fas fa-location-dot page-indicator-icon"></i>
-            <span>Prescription Details</span>
-        </h1>
-        <p id="pageSubtitleText" style="margin: 0;">Smart Pharmacy Platform</p>
-    </div>
+                    <h1 id="pageTitleText" style="display: flex; align-items: center; margin: 0;">
+                <i class="fas fa-location-dot page-indicator-icon"></i>
+                <span>Prescription Details</span>
+            </h1>
+            <p id="pageSubtitleText" style="margin: 0;">Smart Pharmacy Platform</p>
+            </div>
 
     <div class="top-header-actions" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
                     <a href="/rxflow-demo/en/dashboard" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem; text-decoration: none;">
@@ -233,22 +233,22 @@
                 <span>Home</span>
             </a>
             <a href="/rxflow-demo/en/" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem; text-decoration: none;">
-                <i class="fas fa-home" style="color: #0ea5e9;"></i>
+                <i class="fas fa-home" style="color: var(--primary);"></i>
                 <span>Site Home</span>
             </a>
-                <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.openCommandSearchModal()">
-            <i class="fas fa-search" style="color: var(--primary);"></i>
-            <span>Quick Search</span>
-        </button>
-                    <a href="/rxflow-demo/en/pos" class="btn-primary" style="padding: 7px 13px; font-size: 0.78rem; text-decoration: none;">
-                <i class="fas fa-cash-register"></i>
-                <span>Open POS</span>
-            </a>
-                            <a href="/rxflow-demo/en/reports" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;">
-                <i class="fas fa-chart-pie" style="color: var(--primary);"></i>
-                <span>Reports</span>
-            </a>
-            </div>
+            <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.openCommandSearchModal()">
+                <i class="fas fa-search" style="color: var(--primary);"></i>
+                <span>Quick Search</span>
+            </button>
+                            <a href="/rxflow-demo/en/pos" class="btn-primary" style="padding: 7px 13px; font-size: 0.78rem; text-decoration: none;">
+                    <i class="fas fa-cash-register"></i>
+                    <span>Open POS</span>
+                </a>
+                                        <a href="/rxflow-demo/en/reports" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;">
+                    <i class="fas fa-chart-pie" style="color: var(--primary);"></i>
+                    <span>Reports</span>
+                </a>
+                        </div>
 </header>
 
         <div style="padding: 1.5rem; max-width: 1200px; margin: 0 auto;">
@@ -721,7 +721,7 @@
     });
 })();
 </script>
-    <script src="/rxflow-demo/js/roles-demo.js?v=1798108109"></script>
+    <script src="/rxflow-demo/js/roles-demo.js?v=1798109347"></script>
             <script>
     window.CoreAjax = {
         fetchHeaderNotifications: async function () {
@@ -741,7 +741,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "Slm7tbK3pc1NjBu8OT5YJF3xUmGabB47oxakGEkr",
+                    "X-CSRF-TOKEN": "6JrrOlmZEIkOmXKlAhcvbGur1ZwMXhqtkaY7hT9L",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -754,7 +754,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "Slm7tbK3pc1NjBu8OT5YJF3xUmGabB47oxakGEkr",
+                    "X-CSRF-TOKEN": "6JrrOlmZEIkOmXKlAhcvbGur1ZwMXhqtkaY7hT9L",
                 },
                 body: JSON.stringify({ message: message }),
             });
