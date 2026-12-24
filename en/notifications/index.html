@@ -13,8 +13,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798114291">
-    <meta name="csrf-token" content="zeH9XhqCePBiyLkCvg5iyU1gmK7TivQX7miyjOQT">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798114779">
+    <meta name="csrf-token" content="6WFgpr1NAUGzm6hJs6La9PqVxmCQPukmhvr13YGr">
         <style>
         .notifications-filter-container {
             display: flex;
@@ -425,7 +425,7 @@
                     </div>
                     <i class="fas fa-chevron-down rx-role-chevron"></i>
                     <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
-                        <input type="hidden" name="_token" value="zeH9XhqCePBiyLkCvg5iyU1gmK7TivQX7miyjOQT" autocomplete="off">                        <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <input type="hidden" name="_token" value="6WFgpr1NAUGzm6hJs6La9PqVxmCQPukmhvr13YGr" autocomplete="off">                        <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                             <i class="fas fa-sign-out-alt"></i>
                         </button>
                     </form>
@@ -1120,7 +1120,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "zeH9XhqCePBiyLkCvg5iyU1gmK7TivQX7miyjOQT",
+                    "X-CSRF-TOKEN": "6WFgpr1NAUGzm6hJs6La9PqVxmCQPukmhvr13YGr",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -1133,7 +1133,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "zeH9XhqCePBiyLkCvg5iyU1gmK7TivQX7miyjOQT",
+                    "X-CSRF-TOKEN": "6WFgpr1NAUGzm6hJs6La9PqVxmCQPukmhvr13YGr",
                 },
                 body: JSON.stringify({ message: message }),
             });
@@ -1163,7 +1163,7 @@
                     headers: {
                         "Content-Type": "application/json",
                         "Accept": "application/json",
-                        "X-CSRF-TOKEN": "zeH9XhqCePBiyLkCvg5iyU1gmK7TivQX7miyjOQT",
+                        "X-CSRF-TOKEN": "6WFgpr1NAUGzm6hJs6La9PqVxmCQPukmhvr13YGr",
                     },
                 });
                 if (!response.ok) throw new Error("Failed to mark all notifications as read");
@@ -1176,7 +1176,7 @@
                     headers: {
                         "Content-Type": "application/json",
                         "Accept": "application/json",
-                        "X-CSRF-TOKEN": "zeH9XhqCePBiyLkCvg5iyU1gmK7TivQX7miyjOQT",
+                        "X-CSRF-TOKEN": "6WFgpr1NAUGzm6hJs6La9PqVxmCQPukmhvr13YGr",
                     },
                 });
                 if (!response.ok) throw new Error("Failed to clear notifications");
@@ -1190,7 +1190,7 @@
                     headers: {
                         "Content-Type": "application/json",
                         "Accept": "application/json",
-                        "X-CSRF-TOKEN": "zeH9XhqCePBiyLkCvg5iyU1gmK7TivQX7miyjOQT",
+                        "X-CSRF-TOKEN": "6WFgpr1NAUGzm6hJs6La9PqVxmCQPukmhvr13YGr",
                     },
                 });
                 if (!response.ok) throw new Error("Failed to update notification status");
@@ -1204,7 +1204,7 @@
                     headers: {
                         "Content-Type": "application/json",
                         "Accept": "application/json",
-                        "X-CSRF-TOKEN": "zeH9XhqCePBiyLkCvg5iyU1gmK7TivQX7miyjOQT",
+                        "X-CSRF-TOKEN": "6WFgpr1NAUGzm6hJs6La9PqVxmCQPukmhvr13YGr",
                     },
                 });
                 if (!response.ok) throw new Error("Failed to delete notification");

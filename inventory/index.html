@@ -13,8 +13,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798114291">
-    <meta name="csrf-token" content="vKfhDzXQcBAXC4i6jgmW3FCJUvaNPbhli4R1Elbj">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798114779">
+    <meta name="csrf-token" content="iVOlUqupBPPNmfzuk9wC9mdb6OUSu2N5Crzapvr9">
     </head>
 <body>
     <div class="app-container">
@@ -202,7 +202,7 @@
                     </div>
                     <i class="fas fa-chevron-down rx-role-chevron"></i>
                     <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
-                        <input type="hidden" name="_token" value="vKfhDzXQcBAXC4i6jgmW3FCJUvaNPbhli4R1Elbj" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <input type="hidden" name="_token" value="iVOlUqupBPPNmfzuk9wC9mdb6OUSu2N5Crzapvr9" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                             <i class="fas fa-sign-out-alt"></i>
                         </button>
                     </form>
@@ -338,7 +338,7 @@
                     <div class="widget-card inv-directory-pane">
                         <div class="card-header" style="padding-bottom: 0.65rem;">
                             <span class="card-title"><i class="fas fa-boxes" style="color: var(--primary);"></i> دليل المخزون الدوائي</span>
-                            <span class="badge-custom info" style="font-family: var(--font-en);">19 صنف</span>
+                            <span class="badge-custom info" id="invDirectoryCountBadge" data-base-total="19" style="font-family: var(--font-en);">19 صنف</span>
                         </div>
 
                         <div class="table-responsive">
@@ -859,7 +859,7 @@
         <h3 style="margin-bottom: 1rem; color: var(--primary); font-size: 1.25rem;"><i class="fas fa-capsules"></i>
             إضافة دواء جديد لدليل المخزون</h3>
         <form id="addProductForm">
-            <input type="hidden" name="_token" value="vKfhDzXQcBAXC4i6jgmW3FCJUvaNPbhli4R1Elbj" autocomplete="off">            <div class="form-group" style="margin-bottom: 0.75rem;">
+            <input type="hidden" name="_token" value="iVOlUqupBPPNmfzuk9wC9mdb6OUSu2N5Crzapvr9" autocomplete="off">            <div class="form-group" style="margin-bottom: 0.75rem;">
                 <label for="prodTradeName" style="font-size: 0.85rem; margin-bottom: 4px; display: block;">الاسم التجاري للدواء</label>
                 <input type="text" id="prodTradeName" name="tradeName" class="form-control" style="padding: 8px 12px; font-size: 0.9rem;" placeholder="مثال: بنادول إكسترا أقراص" required>
             </div>
@@ -998,15 +998,15 @@
                     <thead>
                         <tr>
                             <th style="width: 32px;">#</th>
-                            <th style="min-width: 170px;">الاسم التجاري *</th>
-                            <th style="min-width: 135px;">المادة الفعالة</th>
-                            <th style="min-width: 140px;">الباركود (Enter)</th>
-                            <th style="min-width: 120px;">التصنيف</th>
-                            <th style="min-width: 72px;">الكمية</th>
-                            <th style="min-width: 84px;">الشراء</th>
-                            <th style="min-width: 84px;">البيع</th>
-                            <th style="min-width: 66px;">الربح</th>
-                            <th style="min-width: 68px;">حد الطلب</th>
+                            <th style="min-width: 150px;">الاسم التجاري *</th>
+                            <th style="min-width: 120px;">المادة الفعالة</th>
+                            <th style="min-width: 122px;">الباركود (Enter)</th>
+                            <th style="min-width: 110px;">التصنيف</th>
+                            <th style="min-width: 64px;">الكمية</th>
+                            <th style="min-width: 74px;">الشراء</th>
+                            <th style="min-width: 74px;">البيع</th>
+                            <th style="min-width: 60px;">الربح</th>
+                            <th style="min-width: 58px;">حد الطلب</th>
                             <th style="min-width: 72px;">تحكم</th>
                         </tr>
                     </thead>
@@ -1129,7 +1129,7 @@
         <h3 style="margin-bottom: 1rem; color: var(--primary); font-size: 1.25rem;"><i class="fas fa-edit"></i>
             تعديل بيانات الدواء</h3>
         <form id="editProductForm">
-            <input type="hidden" name="_token" value="vKfhDzXQcBAXC4i6jgmW3FCJUvaNPbhli4R1Elbj" autocomplete="off">            <input type="hidden" id="editProdId">
+            <input type="hidden" name="_token" value="iVOlUqupBPPNmfzuk9wC9mdb6OUSu2N5Crzapvr9" autocomplete="off">            <input type="hidden" id="editProdId">
             <div class="form-group" style="margin-bottom: 0.75rem;">
                 <label for="editProdTradeName" style="font-size: 0.85rem; margin-bottom: 4px; display: block;">الاسم التجاري للدواء</label>
                 <input type="text" id="editProdTradeName" name="tradeName" class="form-control" style="padding: 8px 12px; font-size: 0.9rem;" required>
@@ -1196,7 +1196,7 @@
         <h3 style="margin-bottom: 1rem; color: var(--primary);" id="batchModalTitle"><i class="fas fa-history"></i>
             إضافة شحنة جديدة</h3>
         <form id="addBatchForm">
-            <input type="hidden" name="_token" value="vKfhDzXQcBAXC4i6jgmW3FCJUvaNPbhli4R1Elbj" autocomplete="off">            <input type="hidden" id="batchModalProductId" name="product_id">
+            <input type="hidden" name="_token" value="iVOlUqupBPPNmfzuk9wC9mdb6OUSu2N5Crzapvr9" autocomplete="off">            <input type="hidden" id="batchModalProductId" name="product_id">
             <input type="hidden" id="batchRemainingQty" name="remaining_quantity">
             <div class="form-group">
                 <label for="batchQty">الكمية المستلمة (بالعلب)</label>
@@ -1647,7 +1647,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "vKfhDzXQcBAXC4i6jgmW3FCJUvaNPbhli4R1Elbj",
+                    "X-CSRF-TOKEN": "iVOlUqupBPPNmfzuk9wC9mdb6OUSu2N5Crzapvr9",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -1660,7 +1660,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "vKfhDzXQcBAXC4i6jgmW3FCJUvaNPbhli4R1Elbj",
+                    "X-CSRF-TOKEN": "iVOlUqupBPPNmfzuk9wC9mdb6OUSu2N5Crzapvr9",
                 },
                 body: JSON.stringify({ message: message }),
             });
@@ -2011,7 +2011,7 @@
                             type: "POST",
                             data: {
                                 _method: "DELETE",
-                                _token: "vKfhDzXQcBAXC4i6jgmW3FCJUvaNPbhli4R1Elbj",
+                                _token: "iVOlUqupBPPNmfzuk9wC9mdb6OUSu2N5Crzapvr9",
                             },
                             success: function (response) {
                                 if (response.success) {
@@ -2048,6 +2048,6 @@
 
     
     <script src="/rxflow-demo/js/inventory.js?v=1797094795"></script>
-    <script src="/rxflow-demo/js/inventory-bulk.js?v=1798114291"></script>
+    <script src="/rxflow-demo/js/inventory-bulk.js?v=1798114779"></script>
 </body>
 </html>

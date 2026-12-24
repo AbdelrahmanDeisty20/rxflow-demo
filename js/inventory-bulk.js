@@ -585,6 +585,7 @@
 
         const tr = document.createElement("tr");
         tr.setAttribute("data-id", String(prod.id));
+        tr.setAttribute("data-bulk-added", "1");
         tr.setAttribute("data-category-id", String(prod.category_id));
         tr.setAttribute("data-search", `${prod.tradeName} ${prod.scientificName} ${prod.barcode}`.toLowerCase());
         if (highlightNew) tr.className = "inv-row-bulk-added";
@@ -691,12 +692,8 @@
             }
         } catch (e) {}
 
-        // Update directory count badge
-        const dirBadge = document.querySelector(".inv-directory-pane .card-header .badge-custom.info");
-        if (dirBadge) {
-            const totalRows = document.querySelectorAll("#inventoryTableBody tr[data-id]").length;
-            dirBadge.textContent = `${totalRows} ${ar ? "صنف" : "items"}`;
-        }
+        // Update directory count badge (preserve server-rendered paginated total + bulk rows)
+        syncDirectoryCountBadge();
 
         if (createdIds.length > 0 && typeof window.inspectInventoryProduct === "function") {
             window.inspectInventoryProduct(createdIds[0]);
@@ -734,16 +731,29 @@
         renderImportPreviewTable();
     };
 
+    function syncDirectoryCountBadge() {
+        const dirBadge = document.getElementById("invDirectoryCountBadge")
+            || document.querySelector(".inv-directory-pane .card-header .badge-custom.info");
+        if (!dirBadge) return;
+        if (!dirBadge.dataset.baseTotal) {
+            const parsed = parseInt(dirBadge.textContent, 10);
+            dirBadge.dataset.baseTotal = String(
+                Number.isFinite(parsed)
+                    ? parsed
+                    : document.querySelectorAll("#inventoryTableBody tr[data-id]:not([data-bulk-added='1'])").length
+            );
+        }
+        const baseTotal = parseInt(dirBadge.dataset.baseTotal, 10) || 0;
+        const bulkAddedCount = document.querySelectorAll("#inventoryTableBody tr[data-bulk-added='1']").length;
+        dirBadge.textContent = `${baseTotal + bulkAddedCount} ${isAr() ? "صنف" : "items"}`;
+    }
+
     document.addEventListener("DOMContentLoaded", function () {
         try {
             const saved = JSON.parse(localStorage.getItem(BULK_STORAGE_KEY) || "[]");
             if (Array.isArray(saved) && saved.length > 0) {
                 saved.forEach(p => insertProductIntoInventoryDOM(p, false));
-                const dirBadge = document.querySelector(".inv-directory-pane .card-header .badge-custom.info");
-                if (dirBadge) {
-                    const totalRows = document.querySelectorAll("#inventoryTableBody tr[data-id]").length;
-                    dirBadge.textContent = `${totalRows} ${isAr() ? "صنف" : "items"}`;
-                }
+                syncDirectoryCountBadge();
             }
         } catch (e) {}
     });

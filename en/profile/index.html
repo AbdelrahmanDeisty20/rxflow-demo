@@ -13,8 +13,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798114291">
-    <meta name="csrf-token" content="QmAhE7qO0cRy2ggy9sRKGHoTnwdomiKiChx6j6oZ">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798114779">
+    <meta name="csrf-token" content="dgM1zeE7ZFJzYIEk26YiPg9T89p3pCg5qCK1VMkY">
     <style>
     .server-error, .validation-error {
         color: #ef4444 !important;
@@ -210,7 +210,7 @@
                     </div>
                     <i class="fas fa-chevron-down rx-role-chevron"></i>
                     <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
-                        <input type="hidden" name="_token" value="QmAhE7qO0cRy2ggy9sRKGHoTnwdomiKiChx6j6oZ" autocomplete="off">                        <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <input type="hidden" name="_token" value="dgM1zeE7ZFJzYIEk26YiPg9T89p3pCg5qCK1VMkY" autocomplete="off">                        <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                             <i class="fas fa-sign-out-alt"></i>
                         </button>
                     </form>
@@ -474,7 +474,7 @@
         <button class="modal-close" onclick="closeModal('editProfileModal')"><i class="fas fa-times"></i></button>
         <h3 style="margin-bottom: 1.25rem; color: var(--primary); flex-shrink: 0;"><i class="fas fa-user-edit"></i> Edit Personal Data</h3>
         <form id="editProfileForm" method="POST" style="overflow-y: auto; flex-grow: 1; padding: 0 5px;">
-            <input type="hidden" name="_token" value="QmAhE7qO0cRy2ggy9sRKGHoTnwdomiKiChx6j6oZ" autocomplete="off">            <!-- Alert message for profile error -->
+            <input type="hidden" name="_token" value="dgM1zeE7ZFJzYIEk26YiPg9T89p3pCg5qCK1VMkY" autocomplete="off">            <!-- Alert message for profile error -->
             <div id="profErrorMsg" style="display: none; background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); border-radius: 8px; padding: 10px; font-size: 0.8rem; margin-bottom: 1.5rem; text-align: left; color: var(--danger);"></div>
             <div class="form-group">
                 <label for="profUsername">Username</label>
@@ -515,7 +515,7 @@
         <button class="modal-close" onclick="closeModal('changePasswordModal')"><i class="fas fa-times"></i></button>
         <h3 style="margin-bottom: 1.25rem; color: var(--danger);"><i class="fas fa-key"></i> Change Password</h3>
         <form id="changePasswordForm" method="POST">
-            <input type="hidden" name="_token" value="QmAhE7qO0cRy2ggy9sRKGHoTnwdomiKiChx6j6oZ" autocomplete="off">            <!-- Alert message for password error -->
+            <input type="hidden" name="_token" value="dgM1zeE7ZFJzYIEk26YiPg9T89p3pCg5qCK1VMkY" autocomplete="off">            <!-- Alert message for password error -->
             <div id="passwordErrorMsg" style="display: none; background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); border-radius: 8px; padding: 10px; font-size: 0.8rem; margin-bottom: 1.5rem; text-align: left; color: var(--danger);"></div>
             <div class="form-group">
                 <label for="oldPass">Current Password</label>
@@ -890,7 +890,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "QmAhE7qO0cRy2ggy9sRKGHoTnwdomiKiChx6j6oZ",
+                    "X-CSRF-TOKEN": "dgM1zeE7ZFJzYIEk26YiPg9T89p3pCg5qCK1VMkY",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -903,7 +903,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "QmAhE7qO0cRy2ggy9sRKGHoTnwdomiKiChx6j6oZ",
+                    "X-CSRF-TOKEN": "dgM1zeE7ZFJzYIEk26YiPg9T89p3pCg5qCK1VMkY",
                 },
                 body: JSON.stringify({ message: message }),
             });

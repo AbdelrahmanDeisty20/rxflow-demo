@@ -13,8 +13,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798114291">
-    <meta name="csrf-token" content="ht2ElA3NR6Ig09woojdTsF7SjnYcrn4zLtF1G80K">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798114779">
+    <meta name="csrf-token" content="7zczqVwgafjfLWCRFPYviULZKWMXgsHuok8kOlbf">
     </head>
 <body>
     <div class="app-container">
@@ -202,7 +202,7 @@
                     </div>
                     <i class="fas fa-chevron-down rx-role-chevron"></i>
                     <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
-                        <input type="hidden" name="_token" value="ht2ElA3NR6Ig09woojdTsF7SjnYcrn4zLtF1G80K" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <input type="hidden" name="_token" value="7zczqVwgafjfLWCRFPYviULZKWMXgsHuok8kOlbf" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                             <i class="fas fa-sign-out-alt"></i>
                         </button>
                     </form>
@@ -726,7 +726,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "ht2ElA3NR6Ig09woojdTsF7SjnYcrn4zLtF1G80K",
+                    "X-CSRF-TOKEN": "7zczqVwgafjfLWCRFPYviULZKWMXgsHuok8kOlbf",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -739,7 +739,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "ht2ElA3NR6Ig09woojdTsF7SjnYcrn4zLtF1G80K",
+                    "X-CSRF-TOKEN": "7zczqVwgafjfLWCRFPYviULZKWMXgsHuok8kOlbf",
                 },
                 body: JSON.stringify({ message: message }),
             });

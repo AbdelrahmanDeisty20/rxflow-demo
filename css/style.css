@@ -8203,7 +8203,7 @@ body.dark .rx-sidebar {
    Inventory Bulk Add Modal (Multi-Row Grid + CSV/Excel Import)
    ========================================================================== */
 .inv-bulk-modal-content {
-    max-width: 1040px !important;
+    max-width: 1120px !important;
     width: 95vw !important;
     max-height: 92vh;
     overflow-y: auto;
