@@ -16,8 +16,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798117083">
-    <meta name="csrf-token" content="EHsFlGk0EUegpNtiJirucUF97ERoYQ4mZgskxLxj">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798117541">
+    <meta name="csrf-token" content="m7vFutuyMgbe6AiY0UjBzyEMHd16nML6iH1CpXUB">
         <style>
         .notifications-filter-container {
             display: flex;
@@ -406,7 +406,7 @@
                     <span class="rx-sidebar-lbl-mini">EN</span>
                 </a>
                 <form action="/rxflow-demo/logout" method="POST" style="margin: 0; width: 100%;">
-                    <input type="hidden" name="_token" value="EHsFlGk0EUegpNtiJirucUF97ERoYQ4mZgskxLxj" autocomplete="off">                    <button type="submit" class="rx-sidebar-link rx-sidebar-utility-link rx-sidebar-logout-link" title="تسجيل الخروج">
+                    <input type="hidden" name="_token" value="m7vFutuyMgbe6AiY0UjBzyEMHd16nML6iH1CpXUB" autocomplete="off">                    <button type="submit" class="rx-sidebar-link rx-sidebar-utility-link rx-sidebar-logout-link" title="تسجيل الخروج">
                         <i class="fas fa-sign-out-alt"></i>
                         <span class="rx-sidebar-lbl-full">تسجيل الخروج</span>
                         <span class="rx-sidebar-lbl-mini">خروج</span>
@@ -418,15 +418,15 @@
 
     <!-- Bottom Institution Owner Portal & Site Home Links -->
     <div class="rx-sidebar-footer">
-        <a href="/rxflow-demo/admin" class="rx-sidebar-link " data-short-label="الإدارة العامة" title="الإدارة العامة للمؤسسة">
+        <a href="/rxflow-demo/admin" class="rx-sidebar-link " data-short-label="المؤسسة" title="الإدارة العامة للمؤسسة">
             <i class="fas fa-server"></i>
             <span class="rx-sidebar-lbl-full">الإدارة العامة للمؤسسة</span>
-            <span class="rx-sidebar-lbl-mini">الإدارة العامة</span>
+            <span class="rx-sidebar-lbl-mini">المؤسسة</span>
         </a>
-        <a href="/rxflow-demo/" class="rx-sidebar-link" data-short-label="واجهة الموقع" title="الواجهة الترحيبية للموقع">
+        <a href="/rxflow-demo/" class="rx-sidebar-link" data-short-label="الموقع" title="الواجهة الترحيبية للموقع">
             <i class="fas fa-compass"></i>
             <span class="rx-sidebar-lbl-full">الواجهة الترحيبية للموقع</span>
-            <span class="rx-sidebar-lbl-mini">واجهة الموقع</span>
+            <span class="rx-sidebar-lbl-mini">الموقع</span>
         </a>
     </div>
 </aside>
@@ -528,7 +528,7 @@
                     </div>
                     <i class="fas fa-chevron-down rx-role-chevron"></i>
                     <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
-                        <input type="hidden" name="_token" value="EHsFlGk0EUegpNtiJirucUF97ERoYQ4mZgskxLxj" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <input type="hidden" name="_token" value="m7vFutuyMgbe6AiY0UjBzyEMHd16nML6iH1CpXUB" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                             <i class="fas fa-sign-out-alt"></i>
                         </button>
                     </form>
@@ -975,6 +975,7 @@
     let remoteProducts = [];
 
     const isAr = () => (document.documentElement.lang || "ar") === "ar";
+    const toDemoUrl = (p) => (typeof window.__rxDemoUrl === "function" ? window.__rxDemoUrl(p) : p);
 
     function getPagesCatalog() {
         const ar = isAr();
@@ -1011,7 +1012,7 @@
             window.closeCommandSearchModal();
             return;
         }
-        window.location.href = (window.__rxDemoUrl ? window.__rxDemoUrl("/pos") : "/rxflow-demo/pos");
+        window.location.href = toDemoUrl("/pos");
     };
 
     function renderCommandResults(query) {
@@ -1069,7 +1070,7 @@
 
             matchedPatients.slice(0, 4).forEach((pt) => {
                 htmlParts.push(`
-                    <a href="/rxflow-demo/patients" class="rx-cmd-result-item" onclick="window.closeCommandSearchModal()">
+                    <a href="${toDemoUrl("/patients")}" class="rx-cmd-result-item" onclick="window.closeCommandSearchModal()">
                         <div class="rx-cmd-result-main">
                             <div class="rx-cmd-result-icon" style="background: var(--success-bg); color: var(--success);"><i class="fas fa-user"></i></div>
                             <div style="min-width: 0;">
@@ -1090,7 +1091,7 @@
             );
             pages.slice(0, q ? 6 : 5).forEach((pg) => {
                 htmlParts.push(`
-                    <a href="${pg.href}" class="rx-cmd-result-item" onclick="window.closeCommandSearchModal()">
+                    <a href="${toDemoUrl(pg.href)}" class="rx-cmd-result-item" onclick="window.closeCommandSearchModal()">
                         <div class="rx-cmd-result-main">
                             <div class="rx-cmd-result-icon"><i class="${pg.icon}"></i></div>
                             <div style="min-width: 0;">
@@ -1224,7 +1225,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "EHsFlGk0EUegpNtiJirucUF97ERoYQ4mZgskxLxj",
+                    "X-CSRF-TOKEN": "m7vFutuyMgbe6AiY0UjBzyEMHd16nML6iH1CpXUB",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -1237,7 +1238,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "EHsFlGk0EUegpNtiJirucUF97ERoYQ4mZgskxLxj",
+                    "X-CSRF-TOKEN": "m7vFutuyMgbe6AiY0UjBzyEMHd16nML6iH1CpXUB",
                 },
                 body: JSON.stringify({ message: message }),
             });
@@ -1267,7 +1268,7 @@
                     headers: {
                         "Content-Type": "application/json",
                         "Accept": "application/json",
-                        "X-CSRF-TOKEN": "EHsFlGk0EUegpNtiJirucUF97ERoYQ4mZgskxLxj",
+                        "X-CSRF-TOKEN": "m7vFutuyMgbe6AiY0UjBzyEMHd16nML6iH1CpXUB",
                     },
                 });
                 if (!response.ok) throw new Error("Failed to mark all notifications as read");
@@ -1280,7 +1281,7 @@
                     headers: {
                         "Content-Type": "application/json",
                         "Accept": "application/json",
-                        "X-CSRF-TOKEN": "EHsFlGk0EUegpNtiJirucUF97ERoYQ4mZgskxLxj",
+                        "X-CSRF-TOKEN": "m7vFutuyMgbe6AiY0UjBzyEMHd16nML6iH1CpXUB",
                     },
                 });
                 if (!response.ok) throw new Error("Failed to clear notifications");
@@ -1294,7 +1295,7 @@
                     headers: {
                         "Content-Type": "application/json",
                         "Accept": "application/json",
-                        "X-CSRF-TOKEN": "EHsFlGk0EUegpNtiJirucUF97ERoYQ4mZgskxLxj",
+                        "X-CSRF-TOKEN": "m7vFutuyMgbe6AiY0UjBzyEMHd16nML6iH1CpXUB",
                     },
                 });
                 if (!response.ok) throw new Error("Failed to update notification status");
@@ -1308,7 +1309,7 @@
                     headers: {
                         "Content-Type": "application/json",
                         "Accept": "application/json",
-                        "X-CSRF-TOKEN": "EHsFlGk0EUegpNtiJirucUF97ERoYQ4mZgskxLxj",
+                        "X-CSRF-TOKEN": "m7vFutuyMgbe6AiY0UjBzyEMHd16nML6iH1CpXUB",
                     },
                 });
                 if (!response.ok) throw new Error("Failed to delete notification");

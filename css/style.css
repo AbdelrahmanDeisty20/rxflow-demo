@@ -2350,7 +2350,7 @@ html.dark .widget-card:hover {
     color: white;
     font-size: 1.5rem;
     cursor: pointer;
-    z-index: 999;
+    z-index: 940;
     transition: var(--transition);
 }
 
@@ -8067,12 +8067,6 @@ body.dark .rx-sidebar-link.active {
 /* ==========================================================================
    Collapsed Mini-Rail Mode (Desktop / Tablet >= 769px + Mobile Default)
    ========================================================================== */
-@media (min-width: 769px) and (max-width: 1340px) {
-    html:not(.rx-sidebar-collapsed) .pos-container.pos-option3-layout {
-        grid-template-columns: minmax(0, 1fr) 365px;
-    }
-}
-
 @media (min-width: 769px) {
     html.rx-sidebar-collapsed .rx-sidebar {
         width: 96px;
@@ -9021,13 +9015,19 @@ body.dark .rx-sidebar-link.active {
 
 @media (min-width: 769px) and (max-width: 1024px) {
     html.rx-sidebar-collapsed .rx-sidebar {
-        width: 88px;
+        width: 94px;
     }
     .rx-workspace .main-content {
-        padding: 1.1rem 1.15rem 2.5rem;
+        padding: 1.1rem 1.15rem 5.25rem;
     }
     .figma-charts-row {
         grid-template-columns: 1fr;
+    }
+    .ai-trigger {
+        width: 42px;
+        height: 42px;
+        font-size: 1.1rem;
+        bottom: 12px !important;
     }
 }
 
@@ -9063,7 +9063,13 @@ body.dark .rx-sidebar-link.active {
         display: none !important;
     }
     .rx-workspace .main-content {
-        padding: 0.9rem 0.85rem 2rem;
+        padding: 0.9rem 0.85rem 5.25rem;
+    }
+    .ai-trigger {
+        width: 44px;
+        height: 44px;
+        font-size: 1.15rem;
+        bottom: 12px !important;
     }
     .figma-charts-row,
     .figma-quick-cta-grid {
@@ -9239,11 +9245,11 @@ html[dir="ltr"] .rx-workspace .rx-page-role-guard,
         right: 0;
     }
     html.rx-sidebar-collapsed[dir="rtl"] .rx-workspace .rx-page-role-guard {
-        right: 88px;
+        right: 94px;
         left: 0;
     }
     html.rx-sidebar-collapsed[dir="ltr"] .rx-workspace .rx-page-role-guard {
-        left: 88px;
+        left: 94px;
         right: 0;
     }
 }
