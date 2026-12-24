@@ -8035,6 +8035,10 @@ body.dark .rx-sidebar {
     z-index: 1200;
 }
 
+.pos-tools-dropdown:not(.open) {
+    display: none !important;
+}
+
 .pos-tools-dropdown.open {
     display: flex;
 }

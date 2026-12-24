@@ -13,8 +13,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798110279">
-    <meta name="csrf-token" content="DDv7NlxpvffP8h42wtopIlVSkbfgFwLrb5ToM31y">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798110716">
+    <meta name="csrf-token" content="AZBAoyfLw6VI1qEqfH9H8AVKmRgHVb6BOFI6dX32">
     </head>
 <body>
     <div class="app-container">
@@ -202,7 +202,7 @@
                     </div>
                     <i class="fas fa-chevron-down rx-role-chevron"></i>
                     <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
-                        <input type="hidden" name="_token" value="DDv7NlxpvffP8h42wtopIlVSkbfgFwLrb5ToM31y" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <input type="hidden" name="_token" value="AZBAoyfLw6VI1qEqfH9H8AVKmRgHVb6BOFI6dX32" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                             <i class="fas fa-sign-out-alt"></i>
                         </button>
                     </form>
@@ -854,7 +854,7 @@
         <h3 style="margin-bottom: 1rem; color: var(--primary); font-size: 1.25rem;"><i class="fas fa-capsules"></i>
             إضافة دواء جديد لدليل المخزون</h3>
         <form id="addProductForm">
-            <input type="hidden" name="_token" value="DDv7NlxpvffP8h42wtopIlVSkbfgFwLrb5ToM31y" autocomplete="off">            <div class="form-group" style="margin-bottom: 0.75rem;">
+            <input type="hidden" name="_token" value="AZBAoyfLw6VI1qEqfH9H8AVKmRgHVb6BOFI6dX32" autocomplete="off">            <div class="form-group" style="margin-bottom: 0.75rem;">
                 <label for="prodTradeName" style="font-size: 0.85rem; margin-bottom: 4px; display: block;">الاسم التجاري للدواء</label>
                 <input type="text" id="prodTradeName" name="tradeName" class="form-control" style="padding: 8px 12px; font-size: 0.9rem;" placeholder="مثال: بنادول إكسترا أقراص" required>
             </div>
@@ -931,7 +931,7 @@
         <h3 style="margin-bottom: 1rem; color: var(--primary); font-size: 1.25rem;"><i class="fas fa-edit"></i>
             تعديل بيانات الدواء</h3>
         <form id="editProductForm">
-            <input type="hidden" name="_token" value="DDv7NlxpvffP8h42wtopIlVSkbfgFwLrb5ToM31y" autocomplete="off">            <input type="hidden" id="editProdId">
+            <input type="hidden" name="_token" value="AZBAoyfLw6VI1qEqfH9H8AVKmRgHVb6BOFI6dX32" autocomplete="off">            <input type="hidden" id="editProdId">
             <div class="form-group" style="margin-bottom: 0.75rem;">
                 <label for="editProdTradeName" style="font-size: 0.85rem; margin-bottom: 4px; display: block;">الاسم التجاري للدواء</label>
                 <input type="text" id="editProdTradeName" name="tradeName" class="form-control" style="padding: 8px 12px; font-size: 0.9rem;" required>
@@ -998,7 +998,7 @@
         <h3 style="margin-bottom: 1rem; color: var(--primary);" id="batchModalTitle"><i class="fas fa-history"></i>
             إضافة شحنة جديدة</h3>
         <form id="addBatchForm">
-            <input type="hidden" name="_token" value="DDv7NlxpvffP8h42wtopIlVSkbfgFwLrb5ToM31y" autocomplete="off">            <input type="hidden" id="batchModalProductId" name="product_id">
+            <input type="hidden" name="_token" value="AZBAoyfLw6VI1qEqfH9H8AVKmRgHVb6BOFI6dX32" autocomplete="off">            <input type="hidden" id="batchModalProductId" name="product_id">
             <input type="hidden" id="batchRemainingQty" name="remaining_quantity">
             <div class="form-group">
                 <label for="batchQty">الكمية المستلمة (بالعلب)</label>
@@ -1449,7 +1449,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "DDv7NlxpvffP8h42wtopIlVSkbfgFwLrb5ToM31y",
+                    "X-CSRF-TOKEN": "AZBAoyfLw6VI1qEqfH9H8AVKmRgHVb6BOFI6dX32",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -1462,7 +1462,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "DDv7NlxpvffP8h42wtopIlVSkbfgFwLrb5ToM31y",
+                    "X-CSRF-TOKEN": "AZBAoyfLw6VI1qEqfH9H8AVKmRgHVb6BOFI6dX32",
                 },
                 body: JSON.stringify({ message: message }),
             });
@@ -1813,7 +1813,7 @@
                             type: "POST",
                             data: {
                                 _method: "DELETE",
-                                _token: "DDv7NlxpvffP8h42wtopIlVSkbfgFwLrb5ToM31y",
+                                _token: "AZBAoyfLw6VI1qEqfH9H8AVKmRgHVb6BOFI6dX32",
                             },
                             success: function (response) {
                                 if (response.success) {

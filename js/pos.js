@@ -108,13 +108,13 @@ window.calculatePOSChange = function() {
     const change = received - finalTotal;
     
     if (change > 0 && received > 0) {
-        changeDisplay.innerText = change.toFixed(2) + " ج.م";
+        changeDisplay.innerText = window.formatCurrency ? window.formatCurrency(change) : (change.toFixed(2) + " ج.م");
         changeDisplay.style.color = "var(--success)";
     } else if (change === 0 && received > 0) {
-        changeDisplay.innerText = "0.00 ج.م";
+        changeDisplay.innerText = window.formatCurrency ? window.formatCurrency(0) : "0.00 ج.م";
         changeDisplay.style.color = "var(--text-muted)";
     } else {
-        changeDisplay.innerText = "0.00 ج.م";
+        changeDisplay.innerText = window.formatCurrency ? window.formatCurrency(0) : "0.00 ج.م";
         changeDisplay.style.color = "var(--danger)";
     }
 };
@@ -517,7 +517,7 @@ function renderPOSProducts() {
         card.onclick = () => window.addToCart(p.id);
 
         const stockText = isExpired
-            ? (isAr ? "منتهي — محظور" : "Expired — Blocked")
+            ? (isAr ? "منتهي" : "Expired")
             : isOut
             ? (isAr ? "نافذ (0)" : "Out: 0")
             : isLow
@@ -541,7 +541,7 @@ function renderPOSProducts() {
                 <div class="pos-opt3-card-sub" title="${p.scientificName}">${p.scientificName || ""}</div>
             </div>
             <div class="pos-opt3-card-foot">
-                <div style="display: flex; align-items: center; gap: 6px; min-width: 0;">
+                <div style="display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0;">
                     <span class="pos-opt3-stock-pill">${stockText}</span>
                     ${p.activeIngredient ? `
                     <button type="button" class="product-card-alternatives-btn" onclick="event.stopPropagation(); window.filterByActiveIngredient('${p.activeIngredient}', '${p.tradeName}')" title="${isAr ? "عرض البدائل لهذا الدواء" : "Show Alternatives"}">
