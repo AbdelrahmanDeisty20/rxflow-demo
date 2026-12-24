@@ -481,7 +481,7 @@
             }
         });
 
-        document.querySelectorAll("#mobileDrawerRoleGrid .mobile-drawer-role-pill, #rxPopoverRolesGrid .rx-popover-role-btn").forEach(btn => {
+        document.querySelectorAll("#mobileDrawerRoleGrid .mobile-drawer-role-pill, #rxSidebarMobileRoleGrid .mobile-drawer-role-pill, #rxPopoverRolesGrid .rx-popover-role-btn").forEach(btn => {
             btn.classList.toggle("active", btn.getAttribute("data-role") === role.key);
         });
     }

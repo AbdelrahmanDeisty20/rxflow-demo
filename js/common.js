@@ -1436,6 +1436,9 @@ function _refreshDrawerNotifs() {
 
 
 window.openMobileDrawer = function() {
+    if (typeof window.openRxSidebarDrawer === "function" && window.openRxSidebarDrawer()) {
+        return;
+    }
     document.getElementById("mobileDrawer")?.classList.add("open");
     document.getElementById("mobileDrawerOverlay")?.classList.add("active");
     document.body.style.overflow = "hidden";
@@ -1443,6 +1446,9 @@ window.openMobileDrawer = function() {
 };
 
 window.closeMobileDrawer = function() {
+    if (typeof window.closeRxSidebarDrawer === "function" && document.getElementById("rxSidebarNav")) {
+        window.closeRxSidebarDrawer();
+    }
     document.getElementById("mobileDrawer")?.classList.remove("open");
     document.getElementById("mobileDrawerOverlay")?.classList.remove("active");
     document.body.style.overflow = "";
@@ -1473,6 +1479,9 @@ window.changeCurrentBranch = function(val) {
 
     const mBranchSelect = document.getElementById("mobileDrawerBranchSelect");
     if (mBranchSelect) mBranchSelect.value = val;
+
+    const rBranchSelect = document.getElementById("rxSidebarMobileBranchSelect");
+    if (rBranchSelect) rBranchSelect.value = val;
 
     const hBranchSelect = document.getElementById("headerBranchSelect");
     if (hBranchSelect) hBranchSelect.value = val;

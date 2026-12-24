@@ -64,6 +64,7 @@
     window.changeCurrentBranch = function (val) {
         const selectors = [
             "sidebarBranchSelect",
+            "rxSidebarMobileBranchSelect",
             "mobileDrawerBranchSelect",
             "headerBranchSelect",
             "posBranchSelect",
@@ -269,12 +270,18 @@
     };
 
     window.openMobileDrawer = function () {
+        if (typeof window.openRxSidebarDrawer === "function" && window.openRxSidebarDrawer()) {
+            return;
+        }
         document.getElementById("mobileDrawer")?.classList.add("open");
         document.getElementById("mobileDrawerOverlay")?.classList.add("active");
         document.body.style.overflow = "hidden";
     };
 
     window.closeMobileDrawer = function () {
+        if (typeof window.closeRxSidebarDrawer === "function" && document.getElementById("rxSidebarNav")) {
+            window.closeRxSidebarDrawer();
+        }
         document.getElementById("mobileDrawer")?.classList.remove("open");
         document.getElementById("mobileDrawerOverlay")?.classList.remove("active");
         document.body.style.overflow = "";
