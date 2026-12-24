@@ -8009,6 +8009,192 @@ body.dark .rx-sidebar {
     }
 }
 
+/* ==========================================================================
+   Calm & Effortless POS Redesign ("خفف وتسهل ع العميل")
+   ========================================================================== */
+.pos-utility-strip {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 0 0.45rem !important;
+    margin-bottom: 0.35rem !important;
+}
+
+.pos-tools-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    inset-inline-end: 0;
+    min-width: 190px;
+    background: var(--bg-panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+    padding: 6px;
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 1200;
+}
+
+.pos-tools-dropdown.open {
+    display: flex;
+}
+
+.pos-tools-dropdown .pos-utility-nav-link {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 7px 10px;
+}
+
+.pos-tools-dropdown .pos-hotkeys-compact {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-top: 1px dashed var(--panel-border);
+    margin-top: 2px;
+    padding-top: 6px !important;
+    font-size: 0.68rem;
+}
+
+#posProductsGrid {
+    padding-bottom: 4.5rem !important;
+    gap: 11px !important;
+}
+
+.pos-opt3-card {
+    border-inline-start: 1px solid var(--panel-border) !important;
+    border-radius: 13px !important;
+    padding: 0.85rem 0.9rem !important;
+    min-height: 106px !important;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+}
+
+.pos-opt3-card:hover {
+    border-color: var(--primary) !important;
+    box-shadow: 0 6px 16px rgba(0, 137, 123, 0.1) !important;
+    transform: translateY(-1px);
+}
+
+.pos-opt3-card.in-cart {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 2px var(--primary-glow) !important;
+}
+
+.pos-opt3-card.is-low {
+    border-inline-start: 3.5px solid var(--warning) !important;
+}
+
+.pos-opt3-card.is-out,
+.pos-opt3-card.is-expired {
+    border-inline-start: 3.5px solid var(--danger) !important;
+}
+
+.pos-opt3-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-width: 0;
+}
+
+.pos-opt3-card-title {
+    margin-top: 0 !important;
+    font-size: 0.9rem !important;
+    flex: 1;
+    min-width: 0;
+}
+
+.pos-opt3-stock-pill {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    color: var(--text-muted) !important;
+    font-size: 0.7rem !important;
+}
+
+.pos-opt3-card.is-low .pos-opt3-stock-pill {
+    color: var(--warning-text) !important;
+}
+
+.pos-opt3-card.is-out .pos-opt3-stock-pill,
+.pos-opt3-card.is-expired .pos-opt3-stock-pill {
+    color: var(--danger) !important;
+}
+
+.pos-opt3-card .product-card-alternatives-btn {
+    padding: 2px 6px !important;
+    border-radius: 6px !important;
+    font-size: 0.68rem !important;
+    opacity: 0.85;
+}
+
+.pos-opt3-footer {
+    gap: 6px !important;
+    padding: 0.75rem 0.95rem !important;
+}
+
+.pos-opt3-switch-pill {
+    border-radius: 999px !important;
+    justify-content: center;
+    padding: 4px 8px !important;
+    font-size: 0.72rem !important;
+}
+
+.payment-methods-grid.pos-opt3-paygrid {
+    background: var(--bg-app);
+    padding: 3px;
+    border-radius: 10px;
+    border: 1px solid var(--panel-border);
+    gap: 3px !important;
+}
+
+.pos-opt3-paygrid .pay-method-card {
+    border: none !important;
+    background: transparent !important;
+    border-radius: 7px !important;
+    padding: 5px 4px !important;
+}
+
+.pos-opt3-paygrid .pay-method-card.active {
+    background: var(--bg-panel) !important;
+    color: var(--primary) !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+.pos-opt3-cash-panel {
+    background: transparent !important;
+    border: none !important;
+    padding: 2px 0 !important;
+}
+
+.pos-opt3-cash-readout {
+    grid-template-columns: 1fr auto auto 1fr !important;
+}
+
+.pos-opt3-quick-bills {
+    grid-template-columns: repeat(4, 1fr) !important;
+}
+
+@media (max-width: 540px) {
+    .pos-opt3-cash-readout {
+        grid-template-columns: 1fr auto auto !important;
+    }
+}
+
+.pos-opt3-quick-bills button {
+    border-radius: 999px !important;
+    font-size: 0.68rem !important;
+    height: 24px !important;
+    background: var(--bg-app) !important;
+}
+
+.pos-opt3-checkout-btn {
+    background: linear-gradient(135deg, #00796b 0%, #10b981 100%) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    box-shadow: 0 6px 16px rgba(0, 121, 107, 0.22) !important;
+    padding: 10px 14px !important;
+}
+
 .rx-topbar .rx-topnav-search-btn i,
 .rx-topbar .rx-topnav-icon-btn i {
     color: var(--primary);

@@ -524,32 +524,35 @@ function renderPOSProducts() {
             ? (isAr ? `منخفض: ${formatStockQtyText(info.sellableBoxes, p, isAr)}` : `Low: ${formatStockQtyText(info.sellableBoxes, p, isAr)}`)
             : (isAr ? `متاح: ${formatStockQtyText(info.sellableBoxes, p, isAr)}` : `In: ${formatStockQtyText(info.sellableBoxes, p, isAr)}`);
 
+        const statusBadge = isExpired
+            ? `<span class="pos-opt3-quarantine-chip">${isAr ? "منتهي محظور" : "Expired"}</span>`
+            : info.quarantinedQty > 0
+            ? `<span class="pos-opt3-quarantine-chip" title="${isAr ? "تم عزل تشغيلات منتهية تلقائياً" : "Expired batch quarantined"}">${info.quarantinedQty} ${isAr ? "معزول" : "exp"}</span>`
+            : info.isNearExpiry
+            ? `<span class="pos-opt3-nearexp-chip" title="${info.nearestValid?.expiryDate || ""}">${isAr ? "قريب انتهاء" : "Near Exp"}</span>`
+            : "";
+
         card.innerHTML = `
-            <div>
-                <div class="pos-opt3-card-head">
-                    <span class="pos-opt3-pill-icon"><i class="fas ${isExpired ? "fa-ban" : "fa-capsules"}"></i></span>
-                    <div style="display:flex;align-items:center;gap:4px;">
-                        ${info.quarantinedQty > 0 && !isExpired ? `<span class="pos-opt3-quarantine-chip" title="${isAr ? "تم عزل تشغيلات منتهية تلقائياً" : "Expired batch quarantined"}">${info.quarantinedQty} ${isAr ? "منتهي معزول" : "exp"}</span>` : ""}
-                        ${info.isNearExpiry ? `<span class="pos-opt3-nearexp-chip" title="${info.nearestValid?.expiryDate || ""}">${isAr ? "قريب انتهاء" : "Near Exp"}</span>` : ""}
-                        ${inCartLabel ? `<span class="pos-opt3-incart-badge"><i class="fas fa-check"></i> ${inCartLabel}</span>` : ""}
-                    </div>
+            <div style="min-width: 0;">
+                <div class="pos-opt3-card-top">
+                    <div class="pos-opt3-card-title" title="${p.tradeName}">${p.tradeName}</div>
+                    ${inCartLabel ? `<span class="pos-opt3-incart-badge"><i class="fas fa-check"></i> ${inCartLabel}</span>` : statusBadge}
                 </div>
-                <div class="pos-opt3-card-title" style="margin-top: 6px;" title="${p.tradeName}">${p.tradeName}</div>
                 <div class="pos-opt3-card-sub" title="${p.scientificName}">${p.scientificName || ""}</div>
             </div>
             <div class="pos-opt3-card-foot">
-                <div style="display: flex; align-items: center; gap: 4px; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: 6px; min-width: 0;">
                     <span class="pos-opt3-stock-pill">${stockText}</span>
                     ${p.activeIngredient ? `
                     <button type="button" class="product-card-alternatives-btn" onclick="event.stopPropagation(); window.filterByActiveIngredient('${p.activeIngredient}', '${p.tradeName}')" title="${isAr ? "عرض البدائل لهذا الدواء" : "Show Alternatives"}">
-                        <i class="fas fa-exchange-alt"></i> ${isAr ? "بدائل" : "Alts"}
+                        <i class="fas fa-exchange-alt"></i>
                     </button>` : ""}
                     ${(isOut || isExpired) ? `
                     <button type="button" class="pos-card-demand-btn" onclick="event.stopPropagation(); if(window.logLostDemandQuick) window.logLostDemandQuick('${p.tradeName.replace(/'/g, "")}', ${p.id}, '${isExpired ? "صلاحية منتهية" : "نفاد مخزون"}')" title="${isAr ? "تسجيل في كشكول النواقص" : "Log Shortage"}">
                         + ${isAr ? "نواقص" : "Log"}
                     </button>` : ""}
                 </div>
-                <div style="text-align:end;">
+                <div style="text-align:end; flex-shrink: 0;">
                     <div class="pos-opt3-price">${p.prices[0].val.toFixed(2)}</div>
                     ${stripPrice && !isExpired ? `<div class="pos-opt3-strip-hint">${isAr ? `شريط ${stripPrice}` : `strip ${stripPrice}`}</div>` : ""}
                 </div>

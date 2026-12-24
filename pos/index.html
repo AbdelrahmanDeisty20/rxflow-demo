@@ -14,8 +14,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798109347">
-    <meta name="csrf-token" content="gnCtvL6XpvuLPF96anh1fZ3Flnu592cpEMYTvldE">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798110279">
+    <meta name="csrf-token" content="0Yxvaj9SvWkfn2mk5jMpcsNf7vqJxvGq3bYi9eu7">
     <style>
     .main-content {
         padding: 0.65rem 1.25rem 0.75rem !important;
@@ -213,7 +213,7 @@
                     </div>
                     <i class="fas fa-chevron-down rx-role-chevron"></i>
                     <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
-                        <input type="hidden" name="_token" value="gnCtvL6XpvuLPF96anh1fZ3Flnu592cpEMYTvldE" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <input type="hidden" name="_token" value="0Yxvaj9SvWkfn2mk5jMpcsNf7vqJxvGq3bYi9eu7" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                             <i class="fas fa-sign-out-alt"></i>
                         </button>
                     </form>
@@ -231,7 +231,7 @@
     <main class="main-content">
         <!-- POS Option 3 (Compact 100vh Fit): Color-Stripe Cards + Ticket & Collapsible Numpad -->
         <section class="tab-content active" id="pos">
-            <!-- Slim POS Utility Strip (Shift Drawer Cash + Branch + Held Carts + Shifts/Reports + Scanner) -->
+            <!-- Calm Slim POS Utility Strip -->
             <div class="pos-utility-strip">
                 <div class="pos-utility-left">
                     <span class="pos-utility-pill shift-live">
@@ -241,7 +241,7 @@
                         <strong id="posDrawerCashBadge" style="font-family: var(--font-en);">2,500.00 ج.م</strong>
                     </span>
 
-                    <div class="pos-utility-branch">
+                    <div class="pos-utility-branch" style="display: none;">
                         <i class="fas fa-store"></i>
                         <select id="posBranchSelect" onchange="window.changeCurrentBranch(this.value)" title="منفذ البيع:">
                             <option value="main">القاهرة (الرئيسي)</option>
@@ -264,24 +264,32 @@
                         <span class="pos-held-count" id="posHeldCountBadge">0</span>
                     </button>
 
-                    <a href="/rxflow-demo/shifts" class="pos-utility-nav-link">
-                        <i class="fas fa-clock"></i>
-                        <span>الورديات</span>
-                    </a>
-                    <a href="/rxflow-demo/reports" class="pos-utility-nav-link">
-                        <i class="fas fa-chart-pie"></i>
-                        <span>التقارير</span>
-                    </a>
-
                     <div class="scanner-indicator" title="قارئ الباركود نشط تلقائياً">
                         <i class="fas fa-barcode"></i>
                         <span>Barcode ON</span>
                     </div>
 
-                    <div class="pos-hotkeys-compact">
-                        <span><kbd>F2</kbd> بحث</span>
-                        <span><kbd>F8</kbd> تعليق</span>
-                        <span><kbd>F9</kbd> دفع</span>
+                    <div class="pos-tools-popover-wrap" style="position: relative;">
+                        <button type="button" class="pos-utility-nav-link" id="posToolsDropdownBtn" onclick="document.getElementById('posToolsDropdownMenu').classList.toggle('open')">
+                            <i class="fas fa-sliders-h"></i>
+                            <span>أدوات</span>
+                            <i class="fas fa-chevron-down" style="font-size: 0.62rem;"></i>
+                        </button>
+                        <div class="pos-tools-dropdown" id="posToolsDropdownMenu">
+                            <a href="/rxflow-demo/shifts" class="pos-utility-nav-link">
+                                <i class="fas fa-clock"></i>
+                                <span>الورديات</span>
+                            </a>
+                            <a href="/rxflow-demo/reports" class="pos-utility-nav-link">
+                                <i class="fas fa-chart-pie"></i>
+                                <span>التقارير</span>
+                            </a>
+                            <div class="pos-hotkeys-compact" style="padding: 4px 6px;">
+                                <span><kbd>F2</kbd> بحث</span>
+                                <span><kbd>F8</kbd> تعليق</span>
+                                <span><kbd>F9</kbd> دفع</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -468,21 +476,16 @@
                             </select>
                         </div>
 
-                        <!-- Cash Calculator + Quick Bills + Touchscreen Numpad (Option 3 Signature) -->
+                        <!-- Cash Calculator + Quick Bills + Collapsible Numpad -->
                         <div id="posChangeCalculator" class="pos-opt3-cash-panel">
-                            <div class="pos-opt3-quick-bills">
-                                <button type="button" onclick="window.addCashDenomination(20)">+20</button>
-                                <button type="button" onclick="window.addCashDenomination(50)">+50</button>
-                                <button type="button" onclick="window.addCashDenomination(100)">+100</button>
-                                <button type="button" onclick="window.addCashDenomination(200)">+200</button>
-                                <button type="button" class="exact-btn" onclick="window.setExactPOSCash()">المبلغ تمام</button>
-                            </div>
-
                             <div class="pos-opt3-cash-readout">
                                 <div class="cash-input-box">
                                     <span class="cash-lbl">المدفوع:</span>
                                     <input type="number" id="posCashReceived" placeholder="0.00" step="0.5" oninput="window.calculatePOSChange()">
                                 </div>
+                                <button type="button" class="pos-numpad-toggle-btn" onclick="window.setExactPOSCash()" title="المبلغ تمام" style="width: auto; padding: 0 8px; font-size: 0.7rem; font-weight: 800;">
+                                    تمام
+                                </button>
                                 <button type="button" id="posNumpadToggleBtn" class="pos-numpad-toggle-btn" onclick="window.togglePOSNumpad()" title="إظهار/إخفاء لوحة الأرقام">
                                     <i class="fas fa-calculator"></i>
                                 </button>
@@ -490,6 +493,13 @@
                                     <span class="cash-lbl">الباقي:</span>
                                     <strong id="posCashChange">0.00 ج.م</strong>
                                 </div>
+                            </div>
+
+                            <div class="pos-opt3-quick-bills">
+                                <button type="button" onclick="window.addCashDenomination(20)">+20</button>
+                                <button type="button" onclick="window.addCashDenomination(50)">+50</button>
+                                <button type="button" onclick="window.addCashDenomination(100)">+100</button>
+                                <button type="button" onclick="window.addCashDenomination(200)">+200</button>
                             </div>
 
                             <div class="pos-opt3-numpad" id="posNumpadGrid">
@@ -1153,10 +1163,21 @@
             search   : "/pos/search",
             checkout : "/pos/checkout",
         };
-        window.CSRF_TOKEN = "gnCtvL6XpvuLPF96anh1fZ3Flnu592cpEMYTvldE";
+        window.CSRF_TOKEN = "0Yxvaj9SvWkfn2mk5jMpcsNf7vqJxvGq3bYi9eu7";
     </script>
     <!-- Page Specific Script -->
-    <script src="/rxflow-demo/js/pos.js?v=1797532254"></script>
+    <script>
+        document.addEventListener('click', function (e) {
+            const menu = document.getElementById('posToolsDropdownMenu');
+            const btn = document.getElementById('posToolsDropdownBtn');
+            if (menu && menu.classList.contains('open')) {
+                if (!menu.contains(e.target) && (!btn || !btn.contains(e.target))) {
+                    menu.classList.remove('open');
+                }
+            }
+        });
+    </script>
+    <script src="/rxflow-demo/js/pos.js?v=1798110265"></script>
     <script src="/rxflow-demo/js/pos-smart-tools.js?v=1797532254"></script>
 </body>
 </html>
