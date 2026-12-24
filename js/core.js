@@ -113,7 +113,7 @@
     });
 
     function buildDrawerLinksHtml(isAr) {
-        const topLinks = Array.from(document.querySelectorAll("#rxTopnav .rx-topnav-links > li > a.rx-topnav-link, #rxTopnav #rxMoreMenuDropdown > a"));
+        const topLinks = Array.from(document.querySelectorAll("#rxSidebarNav a.rx-sidebar-link, #rxTopnav .rx-topnav-links > li > a.rx-topnav-link, #rxTopnav #rxMoreMenuDropdown > a"));
         if (topLinks.length > 0) {
             return topLinks.map((a) => {
                 const href = a.getAttribute("href") || "#";

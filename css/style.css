@@ -12,36 +12,37 @@
     /* Fast Crisp Transitions */
     --transition: all 0.16s ease;
 
-    /* Theme Variables - Design #5 Crisp Light (Default) */
-    --bg-app: #f8fafc;
-    --bg-sidebar: #0f172a;
+    /* Theme Variables - Figma Emerald Teal & Clinical Mint (Default) */
+    --bg-app: #f3f7f8;
+    --bg-sidebar: #006b61;
     --bg-panel: #ffffff;
     --bg-card: #ffffff;
-    --bg-cart-items: #f1f5f9;
-    --panel-border: #e2e8f0;
-    --table-header: #f8fafc;
-    --table-row-hover: #f8fafc;
+    --bg-cart-items: #f0f5f5;
+    --panel-border: #e2eaec;
+    --table-header: #f5f9fa;
+    --table-row-hover: #f0f8f7;
     --text-main: #0f172a;
     --text-muted: #64748b;
     --text-white: #ffffff;
 
-    /* Top-Nav Bar Tokens (#0F172A Navy + Azure Accent) */
-    --topnav-bg: #0f172a;
-    --topnav-surface: #1e293b;
-    --topnav-border: #1e293b;
-    --topnav-text: #94a3b8;
+    /* Sidebar & Top-Bar Surface Tokens (Figma Teal System) */
+    --topbar-bg: #ffffff;
+    --topnav-bg: #00635a;
+    --topnav-surface: #00796b;
+    --topnav-border: rgba(255, 255, 255, 0.14);
+    --topnav-text: #ccfbf1;
     --topnav-text-active: #ffffff;
-    --topnav-accent: #0ea5e9;
+    --topnav-accent: #14b8a6;
 
-    /* Primary Azure Palette */
-    --primary: #0284c7;
-    --primary-dark: #0369a1;
-    --primary-light: #0ea5e9;
-    --primary-glow: rgba(2, 132, 199, 0.08);
+    /* Primary Emerald Teal Palette */
+    --primary: #00897b;
+    --primary-dark: #00695c;
+    --primary-light: #14b8a6;
+    --primary-glow: rgba(0, 137, 123, 0.10);
     --secondary: #64748b;
     --secondary-light: #94a3b8;
-    --accent: #0d9488;
-    --accent-glow: rgba(13, 148, 136, 0.08);
+    --accent: #10b981;
+    --accent-glow: rgba(16, 185, 129, 0.10);
 
     /* Semantic Colors */
     --success: #059669;
@@ -54,40 +55,41 @@
     --warning-bg: #fffbeb;
     --warning-border: #fde68a;
     --warning-text: #b45309;
-    --info: #0284c7;
-    --info-bg: #f0f9ff;
-    --info-border: #bae6fd;
+    --info: #00897b;
+    --info-bg: #ecfdf5;
+    --info-border: #99f6e4;
 }
 
 /* Theme Overrides - Dark Mode */
 html.dark,
 body.dark {
-    --bg-app: #090d16;
-    --bg-sidebar: #0b1120;
-    --bg-panel: #111827;
-    --bg-card: #111827;
-    --bg-cart-items: #0b1120;
-    --panel-border: #1f2937;
-    --table-header: #162032;
-    --table-row-hover: #1a2436;
+    --bg-app: #071213;
+    --bg-sidebar: #042b27;
+    --bg-panel: #0e1e20;
+    --bg-card: #0e1e20;
+    --bg-cart-items: #091618;
+    --panel-border: #173437;
+    --table-header: #122729;
+    --table-row-hover: #163033;
     --text-main: #f8fafc;
     --text-muted: #94a3b8;
 
-    --topnav-bg: #070b14;
-    --topnav-surface: #111827;
-    --topnav-border: #1f2937;
-    --topnav-text: #94a3b8;
+    --topbar-bg: #0b1819;
+    --topnav-bg: #042b27;
+    --topnav-surface: #07423c;
+    --topnav-border: #133834;
+    --topnav-text: #99f6e4;
     --topnav-text-active: #ffffff;
-    --topnav-accent: #38bdf8;
+    --topnav-accent: #2dd4bf;
 
-    --primary: #0ea5e9;
-    --primary-dark: #0284c7;
-    --primary-light: #38bdf8;
-    --primary-glow: rgba(14, 165, 233, 0.12);
+    --primary: #14b8a6;
+    --primary-dark: #0d9488;
+    --primary-light: #2dd4bf;
+    --primary-glow: rgba(20, 184, 166, 0.14);
     --secondary: #94a3b8;
     --secondary-light: #cbd5e1;
-    --accent: #2dd4bf;
-    --accent-glow: rgba(45, 212, 191, 0.12);
+    --accent: #34d399;
+    --accent-glow: rgba(52, 211, 153, 0.12);
 
     /* Semantic Dark */
     --success: #34d399;
@@ -238,15 +240,15 @@ html.dark body::after {
     text-transform: uppercase;
     padding: 2px 7px;
     border-radius: 5px;
-    background: rgba(14, 165, 233, 0.16);
-    color: #38bdf8;
-    border: 1px solid rgba(56, 189, 248, 0.25);
+    background: rgba(20, 184, 166, 0.2);
+    color: #5eead4;
+    border: 1px solid rgba(94, 234, 212, 0.35);
 }
 
 .rx-topnav-divider {
     width: 1px;
     height: 24px;
-    background: #1e293b;
+    background: rgba(255, 255, 255, 0.18);
     flex-shrink: 0;
 }
 
@@ -480,8 +482,8 @@ html.dark body::after {
     height: 34px;
     border-radius: 8px;
     background: var(--topnav-surface);
-    border: 1px solid #334155;
-    color: #cbd5e1;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #e2f8f5;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -496,7 +498,7 @@ html.dark body::after {
 .rx-topnav-icon-btn:hover {
     border-color: var(--topnav-accent);
     color: #ffffff;
-    background: #273549;
+    background: rgba(255, 255, 255, 0.18);
 }
 
 .rx-topnav-lang-tag {
@@ -517,15 +519,15 @@ html.dark body::after {
     padding: 3px 10px 3px 6px;
     border-radius: 9px;
     background: var(--topnav-surface);
-    border: 1px solid #334155;
+    border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .rx-user-avatar {
     width: 28px;
     height: 28px;
     border-radius: 7px;
-    background: rgba(14, 165, 233, 0.18);
-    color: #38bdf8;
+    background: rgba(20, 184, 166, 0.22);
+    color: #5eead4;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -3521,12 +3523,12 @@ html[dir="rtl"] .mobile-drawer.open {
     min-height: 100vh;
 }
 
-/* Left Sidebar (Desktop only - #0F172A Navy x #0284C7 Azure) */
+/* Left Sidebar (Desktop only - Deep Teal x Clinical Mint) */
 .login-sidebar {
     flex: 1;
-    background: #0f172a;
+    background: linear-gradient(160deg, #004d46 0%, #00695c 52%, #00796b 100%);
     color: #ffffff;
-    border-inline-end: 1px solid #1e293b;
+    border-inline-end: 1px solid rgba(255, 255, 255, 0.12);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -3541,7 +3543,7 @@ html[dir="rtl"] .mobile-drawer.open {
     width: 340px;
     height: 340px;
     border-radius: 50%;
-    background: rgba(2, 132, 199, 0.14);
+    background: rgba(20, 184, 166, 0.16);
     top: -120px;
     right: -120px;
     pointer-events: none;
@@ -3573,7 +3575,7 @@ html[dir="rtl"] .mobile-drawer.open {
 }
 
 .login-logo-large span {
-    color: #38bdf8;
+    color: #5eead4;
 }
 
 .login-sidebar-content h2 {
@@ -3607,7 +3609,7 @@ html[dir="rtl"] .mobile-drawer.open {
 }
 
 .feature-item i {
-    color: #38bdf8;
+    color: #5eead4;
     font-size: 1.15rem;
 }
 
@@ -7691,6 +7693,483 @@ html[dir="ltr"] .rx-tile-lock-badge {
     gap: 8px;
     justify-content: center;
 }
+
+/* ==========================================================================
+   Figma Make Emerald-Teal Shell: Persistent Sidebar + Slim White Topbar
+   ========================================================================== */
+.app-container:has(> .rx-sidebar) {
+    flex-direction: row;
+    align-items: stretch;
+}
+
+.rx-sidebar {
+    width: 242px;
+    flex-shrink: 0;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    z-index: 960;
+    background: linear-gradient(180deg, #006b61 0%, #00796b 52%, #00584f 100%);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    border-inline-end: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 60, 52, 0.12);
+}
+
+html.dark .rx-sidebar,
+body.dark .rx-sidebar {
+    background: linear-gradient(180deg, #042f2a 0%, #06443e 55%, #032420 100%);
+    border-inline-end-color: #133834;
+}
+
+.rx-sidebar-brand-card {
+    padding: 1.15rem 1rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex-shrink: 0;
+}
+
+.rx-sidebar-brand-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.rx-sidebar-logo-pill {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.rx-sidebar-brand-title {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rx-sidebar-doctor-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    color: #ccfbf1;
+    padding-inline-start: 44px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.rx-sidebar-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.65rem 0.65rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.rx-sidebar-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+
+.rx-sidebar-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.22);
+    border-radius: 4px;
+}
+
+.rx-sidebar-section-lbl {
+    font-size: 0.67rem;
+    font-weight: 800;
+    color: rgba(204, 251, 241, 0.72);
+    padding: 0.55rem 0.65rem 0.2rem;
+    margin: 0;
+    letter-spacing: 0.3px;
+}
+
+.rx-sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8.5px 11px;
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.88);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: all 0.16s ease;
+}
+
+.rx-sidebar-link i {
+    width: 18px;
+    text-align: center;
+    font-size: 0.88rem;
+    color: #99f6e4;
+    flex-shrink: 0;
+    transition: all 0.16s ease;
+}
+
+.rx-sidebar-link:hover {
+    background: rgba(255, 255, 255, 0.13);
+    color: #ffffff;
+}
+
+.rx-sidebar-link.active {
+    background: linear-gradient(135deg, #10b981 0%, #14b8a6 100%);
+    color: #ffffff;
+    font-weight: 800;
+    box-shadow: 0 6px 16px rgba(0, 48, 42, 0.25);
+}
+
+.rx-sidebar-link.active i {
+    color: #ffffff;
+}
+
+.rx-sidebar-footer {
+    padding: 0.65rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.rx-workspace {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-app);
+}
+
+.rx-workspace .main-content {
+    max-width: 100%;
+    padding: 1.35rem 1.75rem 2.5rem;
+    min-height: calc(100vh - 58px);
+}
+
+/* Slim Clean Top Utility Bar (Matching Figma Header) */
+.rx-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 950;
+    height: 58px;
+    background: var(--topbar-bg);
+    border-bottom: 1px solid var(--panel-border);
+    padding: 0 1.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.rx-topbar-start,
+.rx-topbar-end {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.rx-topbar-mobile-brand {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 800;
+    font-size: 0.96rem;
+}
+
+.rx-topbar-system-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 10px;
+    background: var(--primary-glow);
+    color: var(--primary);
+    border: 1px solid rgba(0, 137, 123, 0.22);
+    font-size: 0.78rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.rx-topbar .rx-topnav-search-btn,
+.rx-topbar .rx-topnav-branch-select,
+.rx-topbar .rx-topnav-icon-btn {
+    background: var(--bg-app);
+    border: 1px solid var(--panel-border);
+    color: var(--text-main);
+}
+
+.rx-topbar .rx-topnav-search-btn i,
+.rx-topbar .rx-topnav-icon-btn i {
+    color: var(--primary);
+}
+
+.rx-topbar .rx-topnav-search-btn:hover,
+.rx-topbar .rx-topnav-icon-btn:hover {
+    border-color: var(--primary);
+    background: var(--primary-glow);
+    color: var(--primary);
+}
+
+.rx-topbar .rx-search-kbd {
+    background: var(--bg-panel);
+    border-color: var(--panel-border);
+    color: var(--text-muted);
+}
+
+.rx-topbar .rx-user-pill {
+    background: var(--bg-app);
+    border: 1px solid var(--panel-border);
+    color: var(--text-main);
+}
+
+.rx-topbar .rx-user-pill:hover {
+    background: var(--primary-glow);
+    border-color: var(--primary);
+}
+
+.rx-topbar .rx-user-avatar {
+    background: var(--primary-glow);
+    color: var(--primary);
+}
+
+.rx-topbar .rx-user-meta #activeUserNameText {
+    color: var(--text-main) !important;
+}
+
+.rx-topbar .rx-user-meta #activeUserRoleText {
+    color: var(--primary) !important;
+    font-weight: 700;
+}
+
+.rx-topbar .mobile-menu-btn {
+    background: var(--bg-app);
+    border: 1px solid var(--panel-border);
+    color: var(--primary);
+}
+
+/* Figma Gradient Quick Actions & Dual Charts */
+.figma-hero-greeting {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 0.25rem;
+}
+
+.figma-hero-greeting h2 {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--text-main);
+}
+
+.figma-hero-greeting p {
+    margin: 2px 0 0;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.figma-quick-cta-card {
+    background: var(--bg-panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 16px;
+    padding: 1.15rem;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+}
+
+.figma-quick-cta-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 0.9rem;
+}
+
+.figma-gradient-cta {
+    background: linear-gradient(135deg, #00796b 0%, #10b981 100%);
+    color: #ffffff !important;
+    border: none;
+    border-radius: 12px;
+    padding: 1rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(0, 121, 107, 0.18);
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+    text-align: center;
+}
+
+.figma-gradient-cta i {
+    font-size: 1.15rem;
+    color: #ffffff;
+    opacity: 0.95;
+}
+
+.figma-gradient-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(0, 121, 107, 0.25);
+}
+
+.figma-charts-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 0.25rem;
+}
+
+.figma-chart-box {
+    width: 100%;
+    height: 220px;
+    background: var(--bg-app);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    padding: 10px 12px;
+}
+
+.figma-pie-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 220px;
+    padding: 12px;
+}
+
+.figma-pie-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 150px;
+}
+
+.figma-pie-legend-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.figma-pie-swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+/* Harmonized Teal Mobile Drawer Header */
+.mobile-drawer-header {
+    background: linear-gradient(135deg, #006b61 0%, #00796b 100%);
+    color: #ffffff;
+    border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+
+.mobile-drawer-header span {
+    color: #ffffff !important;
+}
+
+.mobile-drawer-close {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+}
+
+@media (max-width: 1340px) {
+    .rx-sidebar {
+        width: 222px;
+    }
+    .pos-container.pos-option3-layout {
+        grid-template-columns: minmax(0, 1fr) 365px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .app-container:has(> .rx-sidebar) {
+        flex-direction: column;
+    }
+    .rx-sidebar {
+        display: none !important;
+    }
+    .rx-topbar {
+        padding: 0 0.85rem;
+    }
+    .rx-topbar-mobile-brand {
+        display: inline-flex !important;
+    }
+    .rx-topbar-system-pill,
+    .rx-topbar .rx-topnav-branch-select,
+    .rx-topbar .rx-user-meta {
+        display: none !important;
+    }
+    .rx-topbar .mobile-menu-btn {
+        display: inline-flex !important;
+    }
+    .rx-workspace .main-content {
+        padding: 1rem 1rem 2rem;
+    }
+    .figma-charts-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .figma-quick-cta-grid {
+        grid-template-columns: 1fr;
+    }
+    .rx-topbar .rx-topnav-lang-link,
+    .rx-topbar .rx-user-pill {
+        display: none !important;
+    }
+}
+
+html[dir="ltr"] .rx-workspace .rx-page-role-guard,
+.rx-workspace .rx-page-role-guard {
+    inset: 58px 0 0 0;
+}
+
+@media (min-width: 1025px) {
+    html[dir="rtl"] .rx-workspace .rx-page-role-guard {
+        right: 242px;
+        left: 0;
+    }
+    html[dir="ltr"] .rx-workspace .rx-page-role-guard {
+        left: 242px;
+        right: 0;
+    }
+}
+
 
 
 

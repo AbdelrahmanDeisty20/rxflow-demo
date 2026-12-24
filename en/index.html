@@ -16,10 +16,10 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797624208">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798108186">
     
     <style>
-        /* Welcome Landing Custom Styles — Design #5 Top-Nav Navy & Azure */
+        /* Welcome Landing Custom Styles — Figma Emerald Teal & Clinical Mint */
         .welcome-page {
             min-height: 100vh;
             display: flex;
@@ -29,19 +29,19 @@
             overflow-x: hidden;
         }
 
-        /* Navbar Styles (#0F172A Dark Navy Bar matching App Shell) */
+        /* Navbar Styles (Deep Teal Bar matching App Sidebar) */
         .welcome-navbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 0 2rem;
             height: 62px;
-            background: var(--topnav-bg, #0f172a);
-            border-bottom: 1px solid var(--topnav-border, #1e293b);
+            background: linear-gradient(90deg, #005c53 0%, #006b61 55%, #00796b 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
             position: sticky;
             top: 0;
             z-index: 1000;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+            box-shadow: 0 2px 10px rgba(0, 60, 52, 0.16);
         }
 
         .navbar-brand {
@@ -85,14 +85,15 @@
         }
 
         .nav-link-btn.secondary {
-            color: #e2e8f0;
-            border: 1px solid #334155;
-            background: var(--topnav-surface, #1e293b);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            background: rgba(255, 255, 255, 0.12);
         }
 
         .nav-link-btn.secondary:hover {
             color: #ffffff;
-            border-color: var(--topnav-accent, #0ea5e9);
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #5eead4;
         }
 
         main .nav-link-btn.secondary {
@@ -293,8 +294,8 @@
             display: none;
             gap: 8px;
             padding: 0.6rem 1rem;
-            background: #111c32;
-            border-bottom: 1px solid #1e293b;
+            background: #00544b;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
             align-items: center;
@@ -311,17 +312,17 @@
             border-radius: 999px;
             font-size: 0.76rem;
             font-weight: 700;
-            color: #e2e8f0;
-            background: #1e293b;
-            border: 1px solid #334155;
+            color: #f0fdfa;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
             text-decoration: none;
             white-space: nowrap;
             flex-shrink: 0;
         }
         .welcome-mobile-subbar a.owner-pill {
-            background: rgba(14, 165, 233, 0.16);
-            border-color: rgba(56, 189, 248, 0.45);
-            color: #7dd3fc;
+            background: rgba(20, 184, 166, 0.22);
+            border-color: #5eead4;
+            color: #ccfbf1;
         }
         /* Floating Back to Top / Welcome Hero Button */
         .welcome-back-top-btn {
@@ -600,7 +601,7 @@
                 <img id="welcomeBrandLogo" src="" alt="" style="display: none; width: 100%; height: 100%; border-radius: 9px; object-fit: cover;">
                 <i id="welcomeBrandDefaultIcon" class="fas fa-capsules"></i>
             </span>
-            <span id="welcomeBrandName" style="color: #ffffff; font-family: var(--font-en);">Rx<span style="color: #38bdf8;">Flow</span></span>
+            <span id="welcomeBrandName" style="color: #ffffff; font-family: var(--font-en);">Rx<span style="color: #5eead4;">Flow</span></span>
         </a>
         <div class="navbar-controls">
             <a href="#features" class="nav-link-btn secondary welcome-nav-hide-mobile">
@@ -610,7 +611,7 @@
                 <i class="fas fa-tags"></i> Pricing
             </a>
             <a href="/rxflow-demo/en/admin/login" class="nav-link-btn secondary welcome-nav-hide-mobile">
-                <i class="fas fa-server" style="color: #38bdf8;"></i> Owner Admin
+                <i class="fas fa-server" style="color: #5eead4;"></i> Owner Admin
             </a>
             <!-- Language switch -->
             <a data-rx-lang-switch="1" href="/rxflow-demo/" class="rx-topnav-icon-btn" title="Language / اللغة">
@@ -630,7 +631,7 @@
     <!-- Mobile Quick Bar (Ensures Owner Admin & Sections are always visible on mobile) -->
     <div class="welcome-mobile-subbar" aria-label="Quick navigation">
         <a href="#welcomeHeroTop" onclick="window.scrollTo({ top: 0, behavior: 'smooth' }); return false;">
-            <i class="fas fa-home" style="color: #38bdf8;"></i> Top
+            <i class="fas fa-home" style="color: #5eead4;"></i> Top
         </a>
         <a href="/rxflow-demo/en/admin/login" class="owner-pill">
             <i class="fas fa-server"></i> Platform Admin
@@ -663,7 +664,7 @@
                                     <a href="/rxflow-demo/en/login" class="nav-link-btn primary" style="padding: 12px 28px; font-size: 0.95rem;">
                         <i class="fas fa-sign-in-alt"></i> Access System
                     </a>
-                                <a href="/rxflow-demo/en/admin/login" class="nav-link-btn secondary" style="padding: 12px 24px; font-size: 0.95rem; border-color: #38bdf8; color: #0284c7;">
+                                <a href="/rxflow-demo/en/admin/login" class="nav-link-btn secondary" style="padding: 12px 24px; font-size: 0.95rem; border-color: #14b8a6; color: #00796b;">
                     <i class="fas fa-server"></i> Institution Owner Admin
                 </a>
                 <a href="#pricing" class="nav-link-btn secondary" style="padding: 12px 24px; font-size: 0.95rem;">

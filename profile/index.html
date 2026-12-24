@@ -13,8 +13,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1797624208">
-    <meta name="csrf-token" content="KflXq4vibz7OB2bFEhmJEdBy6l4BGfx9HTXrJyrw">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798108186">
+    <meta name="csrf-token" content="hlPNx6pbtsMopZxjSCr00j8Yb0QXJ989CVXSEDJv">
     <style>
     .server-error, .validation-error {
         color: #ef4444 !important;
@@ -26,111 +26,116 @@
 </head>
 <body>
     <div class="app-container">
-<nav class="rx-topnav" id="rxTopnav">
-    <div class="rx-topnav-inner">
-        <!-- Brand + Horizontal Primary Tabs -->
-        <div class="rx-topnav-left">
-            <a href="/rxflow-demo/dashboard" class="rx-topnav-brand">
-                <div class="rx-topnav-logo-badge">
-                    <img id="rxTopnavLogoImg" src="" alt="" style="display: none; width: 100%; height: 100%; object-fit: cover; border-radius: 9px;">
-                    <i id="rxTopnavDefaultIcon" class="fas fa-capsules"></i>
-                </div>
-                <span class="brand-name" id="rxTopnavBrandName">RxFlow</span>
+<!-- Figma Deep-Teal Persistent Vertical Sidebar -->
+<aside class="rx-sidebar" id="rxSidebarNav" aria-label="القائمة الرئيسية">
+    <!-- Brand + Doctor Profile Summary (Matching Figma Top-Right Card) -->
+    <div class="rx-sidebar-brand-card">
+        <a href="/rxflow-demo/dashboard" class="rx-sidebar-brand-link">
+            <div class="rx-sidebar-logo-pill">
+                <img id="rxTopnavLogoImg" src="" alt="" style="display: none; width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                <i id="rxTopnavDefaultIcon" class="fas fa-capsules"></i>
+            </div>
+            <span class="rx-sidebar-brand-title" id="rxTopnavBrandName">RxFlow | الصيدلية الذكية</span>
+        </a>
+        <div class="rx-sidebar-doctor-meta">
+            <span id="rxSidebarUserName">admin</span>
+            <span>•</span>
+            <span id="rxSidebarRoleTag">المدير العام</span>
+        </div>
+    </div>
+
+    <!-- All Platform Pages (Zero Deleted Links) -->
+    <nav class="rx-sidebar-scroll">
+        <p class="rx-sidebar-section-lbl">العمليات اليومية</p>
+
+        <a href="/rxflow-demo/dashboard" class="rx-sidebar-link " data-short-label="الرئيسية">
+            <i class="fas fa-chart-line"></i><span>الرئيسية</span>
+        </a>
+        <a href="/rxflow-demo/pos" class="rx-sidebar-link " data-short-label="نقطة البيع">
+            <i class="fas fa-cash-register"></i><span>نقطة البيع (POS)</span>
+        </a>
+        <a href="/rxflow-demo/prescription" class="rx-sidebar-link " data-short-label="الروشتات">
+            <i class="fas fa-file-medical"></i><span>الروشتات</span>
+        </a>
+        <a href="/rxflow-demo/inventory" class="rx-sidebar-link " data-short-label="المخزون">
+            <i class="fas fa-pills"></i><span>إدارة الأدوية والمخزون</span>
+        </a>
+        <a href="/rxflow-demo/patients" class="rx-sidebar-link " data-short-label="المرضى">
+            <i class="fas fa-user-injured"></i><span>طلبات وحسابات المرضى</span>
+        </a>
+
+        <p class="rx-sidebar-section-lbl">المخازن والمالية والفروع</p>
+
+        <a href="/rxflow-demo/purchases" class="rx-sidebar-link " data-short-label="المشتريات">
+            <i class="fas fa-truck"></i><span>المشتريات</span>
+        </a>
+        <a href="/rxflow-demo/shifts" class="rx-sidebar-link " data-short-label="الورديات">
+            <i class="fas fa-clock"></i><span>الورديات</span>
+        </a>
+        <a href="/rxflow-demo/branches" class="rx-sidebar-link " data-short-label="الفروع">
+            <i class="fas fa-store"></i><span>إدارة الفروع</span>
+        </a>
+        <a href="/rxflow-demo/reports" class="rx-sidebar-link " data-short-label="التقارير">
+            <i class="fas fa-chart-pie"></i><span>التقارير</span>
+        </a>
+
+        <p class="rx-sidebar-section-lbl">التواصل والنظام</p>
+
+        <a href="/rxflow-demo/chatbot" class="rx-sidebar-link " data-short-label="المساعد الذكي">
+            <i class="fas fa-robot"></i><span>مساعد الذكاء الاصطناعي</span>
+        </a>
+        <a href="/rxflow-demo/messages" class="rx-sidebar-link " data-short-label="الرسائل">
+            <i class="fas fa-paper-plane"></i><span>الرسائل</span>
+        </a>
+        <a href="/rxflow-demo/notifications" class="rx-sidebar-link " data-short-label="الإشعارات">
+            <i class="fas fa-bell"></i><span>التنبيهات والإشعارات</span>
+        </a>
+        <a href="/rxflow-demo/users" class="rx-sidebar-link " data-short-label="المستخدمين">
+            <i class="fas fa-users-cog"></i><span>المستخدمين</span>
+        </a>
+        <a href="/rxflow-demo/profile" class="rx-sidebar-link active" data-short-label="الملف الشخصي">
+            <i class="fas fa-user-circle"></i><span>الملف الشخصي</span>
+        </a>
+        <a href="/rxflow-demo/settings" class="rx-sidebar-link " data-short-label="الإعدادات">
+            <i class="fas fa-cog"></i><span>الإعدادات</span>
+        </a>
+    </nav>
+
+    <!-- Bottom Institution Owner Portal & Site Home Links -->
+    <div class="rx-sidebar-footer">
+        <a href="/rxflow-demo/admin" class="rx-sidebar-link " data-short-label="الإدارة العامة">
+            <i class="fas fa-server"></i><span>الإدارة العامة للمؤسسة</span>
+        </a>
+        <a href="/rxflow-demo/" class="rx-sidebar-link" data-short-label="واجهة الموقع">
+            <i class="fas fa-home"></i><span>الواجهة الترحيبية للموقع</span>
+        </a>
+    </div>
+</aside>
+
+<!-- Workspace Shell (Slim Clean Topbar + Main Content) -->
+<div class="rx-workspace">
+    <header class="rx-topbar" id="rxTopnav">
+        <div class="rx-topbar-start">
+            <!-- Mobile Hamburger Drawer Trigger -->
+            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" onclick="window.openMobileDrawer()" aria-label="القائمة">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <!-- Mobile Brand Badge (visible <= 1024px when sidebar hides) -->
+            <a href="/rxflow-demo/dashboard" class="rx-topbar-mobile-brand">
+                <span class="rx-topnav-logo-badge" style="width: 30px; height: 30px; border-radius: 8px; font-size: 0.85rem;">
+                    <i class="fas fa-capsules"></i>
+                </span>
+                <span style="font-family: var(--font-en);">Rx<span style="color: var(--primary);">Flow</span></span>
             </a>
 
-            <span class="rx-topnav-divider"></span>
+            <!-- System Status Pill (Matches Figma Top Header Badge) -->
+            <span class="rx-topbar-system-pill">
+                <i class="fas fa-book-medical"></i>
+                <span>نظام الصيدلية الذكي</span>
+            </span>
 
-            <ul class="rx-topnav-links">
-                <li class="">
-                    <a href="/rxflow-demo/dashboard" class="rx-topnav-link">
-                        <i class="fas fa-chart-line"></i>
-                        <span>الرئيسية</span>
-                    </a>
-                </li>
-                <li class="">
-                    <a href="/rxflow-demo/pos" class="rx-topnav-link">
-                        <i class="fas fa-cash-register"></i>
-                        <span>نقطة البيع</span>
-                    </a>
-                </li>
-                <li class="">
-                    <a href="/rxflow-demo/prescription" class="rx-topnav-link">
-                        <i class="fas fa-file-medical"></i>
-                        <span>الروشتات</span>
-                    </a>
-                </li>
-                <li class="">
-                    <a href="/rxflow-demo/inventory" class="rx-topnav-link">
-                        <i class="fas fa-boxes"></i>
-                        <span>المخزون</span>
-                    </a>
-                </li>
-                <li class="">
-                    <a href="/rxflow-demo/patients" class="rx-topnav-link">
-                        <i class="fas fa-file-invoice-dollar"></i>
-                        <span>المرضى</span>
-                    </a>
-                </li>
-                <li class="">
-                    <a href="/rxflow-demo/purchases" class="rx-topnav-link">
-                        <i class="fas fa-truck"></i>
-                        <span>المشتريات</span>
-                    </a>
-                </li>
-                <li class="">
-                    <a href="/rxflow-demo/reports" class="rx-topnav-link">
-                        <i class="fas fa-chart-pie"></i>
-                        <span>التقارير</span>
-                    </a>
-                </li>
-
-                <!-- More Operations Dropdown -->
-                <li class="rx-topnav-more-wrapper active">
-                    <button type="button" class="rx-topnav-link" id="rxMoreMenuBtn" onclick="window.toggleRxMoreMenu(event)">
-                        <i class="fas fa-th-large"></i>
-                        <span>المزيد</span>
-                        <i class="fas fa-chevron-down" style="font-size: 0.65rem; opacity: 0.75;"></i>
-                    </button>
-                    <div class="rx-topnav-dropdown" id="rxMoreMenuDropdown">
-                        <a href="/rxflow-demo/shifts" class="">
-                            <i class="fas fa-clock"></i><span>الورديات</span>
-                        </a>
-                        <a href="/rxflow-demo/branches" class="">
-                            <i class="fas fa-store"></i><span>إدارة الفروع</span>
-                        </a>
-                        <a href="/rxflow-demo/chatbot" class="" data-short-label="المساعد الذكي">
-                            <i class="fas fa-robot"></i><span>مساعد الذكاء الاصطناعي</span>
-                        </a>
-                        <a href="/rxflow-demo/messages" class="">
-                            <i class="fas fa-paper-plane"></i><span>الرسائل</span>
-                        </a>
-                        <a href="/rxflow-demo/notifications" class="" data-short-label="الإشعارات">
-                            <i class="fas fa-bell"></i><span>التنبيهات والإشعارات</span>
-                        </a>
-                        <a href="/rxflow-demo/users" class="">
-                            <i class="fas fa-users-cog"></i><span>المستخدمين</span>
-                        </a>
-                        <a href="/rxflow-demo/profile" class="active">
-                            <i class="fas fa-user-circle"></i><span>الملف الشخصي</span>
-                        </a>
-                        <a href="/rxflow-demo/settings" class="">
-                            <i class="fas fa-cog"></i><span>الإعدادات</span>
-                        </a>
-                                                <div class="rx-topnav-dropdown-divider"></div>
-                        <a href="/rxflow-demo/admin" class="" style="color: var(--primary);" data-short-label="الإدارة العامة">
-                            <i class="fas fa-server" style="color: var(--primary);"></i><span>الإدارة العامة للمؤسسة</span>
-                        </a>
-                        <a href="/rxflow-demo/" data-short-label="واجهة الموقع">
-                            <i class="fas fa-home" style="color: #0ea5e9;"></i><span>الواجهة الترحيبية للمنصة</span>
-                        </a>
-                    </div>
-                </li>
-            </ul>
-        </div>
-
-        <!-- Utility Controls Cluster -->
-        <div class="rx-topnav-right">
-            <!-- Compact Command Search Trigger (Opens Search + Options Modal) -->
+            <!-- Compact Command Search Trigger (Ctrl K) -->
             <button type="button" id="rxCommandSearchBtn" class="rx-topnav-search-btn" onclick="window.openCommandSearchModal()" title="البحث السريع عن الأدوية أو الباركود...">
                 <i class="fas fa-search"></i>
                 <span class="rx-search-btn-label">بحث</span>
@@ -152,27 +157,14 @@
                             الفرع الرئيسي (القاهرة)
                         </option>
                                                 </select>
+        </div>
 
-            <!-- Landing Page Return Button -->
-            <a href="/rxflow-demo/" class="rx-topnav-icon-btn rx-topnav-welcome-btn" title="الواجهة الترحيبية للموقع">
-                <i class="fas fa-home"></i>
-            </a>
-
-            <!-- Language Toggle -->
-            <a data-rx-lang-switch="1" href="/rxflow-demo/en/profile" class="rx-topnav-icon-btn rx-topnav-lang-link" title="Language / اللغة" id="headerLangToggleBtn">
-                <span class="rx-topnav-lang-tag">EN</span>
-            </a>
-
-            <!-- Theme Toggle -->
-            <button type="button" class="rx-topnav-icon-btn" onclick="window.toggleTheme()" title="تغيير المظهر" id="headerThemeToggleBtn">
-                <i class="theme-toggle-icon fas fa-moon"></i>
-            </button>
-
+        <div class="rx-topbar-end">
             <!-- Notifications Bell + Dropdown -->
             <div style="position: relative; display: inline-flex;" class="notification-bell-wrapper">
                 <button type="button" class="rx-topnav-icon-btn" title="التنبيهات والإشعارات" id="notificationBellBtn" onclick="window.toggleNotificationDropdown(event)">
                     <i class="fas fa-bell"></i>
-                    <span class="badge" id="notificationBadgeCount" style="display: none; position: absolute; top: -5px; right: -5px; background: var(--danger); color: white; border-radius: 50%; min-width: 17px; height: 17px; padding: 0 4px; font-size: 0.62rem; align-items: center; justify-content: center; font-weight: 800; border: 2px solid var(--topnav-bg);">0</span>
+                    <span class="badge" id="notificationBadgeCount" style="display: none; position: absolute; top: -5px; right: -5px; background: var(--danger); color: white; border-radius: 50%; min-width: 17px; height: 17px; padding: 0 4px; font-size: 0.62rem; align-items: center; justify-content: center; font-weight: 800; border: 2px solid var(--topbar-bg);">0</span>
                 </button>
 
                 <div class="notifications-dropdown" id="notificationsDropdown">
@@ -190,7 +182,22 @@
                 </div>
             </div>
 
-            <!-- User Pill + Interactive Role Switcher + Logout -->
+            <!-- Landing Page Return Button -->
+            <a href="/rxflow-demo/" class="rx-topnav-icon-btn rx-topnav-welcome-btn" title="الواجهة الترحيبية للموقع">
+                <i class="fas fa-home"></i>
+            </a>
+
+            <!-- Language Toggle -->
+            <a data-rx-lang-switch="1" href="/rxflow-demo/en/profile" class="rx-topnav-icon-btn rx-topnav-lang-link" title="Language / اللغة" id="headerLangToggleBtn">
+                <span class="rx-topnav-lang-tag">EN</span>
+            </a>
+
+            <!-- Theme Toggle -->
+            <button type="button" class="rx-topnav-icon-btn" onclick="window.toggleTheme()" title="تغيير المظهر" id="headerThemeToggleBtn">
+                <i class="theme-toggle-icon fas fa-moon"></i>
+            </button>
+
+            <!-- User Pill + Interactive 9-Role Switcher + Logout -->
             <div style="position: relative; display: inline-flex;">
                 <div class="rx-user-pill rx-user-pill-clickable" id="rxUserPillTrigger" onclick="window.toggleRxRolePopover && window.toggleRxRolePopover(event)" title="اضغط لتبديل الدور ومعاينة الصلاحيات">
                     <div class="rx-user-avatar">
@@ -202,7 +209,7 @@
                     </div>
                     <i class="fas fa-chevron-down rx-role-chevron"></i>
                     <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
-                        <input type="hidden" name="_token" value="KflXq4vibz7OB2bFEhmJEdBy6l4BGfx9HTXrJyrw" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.16); color: #f87171; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <input type="hidden" name="_token" value="hlPNx6pbtsMopZxjSCr00j8Yb0QXJ989CVXSEDJv" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                             <i class="fas fa-sign-out-alt"></i>
                         </button>
                     </form>
@@ -215,14 +222,8 @@
                     <div class="rx-popover-roles-grid" id="rxPopoverRolesGrid"></div>
                 </div>
             </div>
-
-            <!-- Mobile Hamburger Drawer Trigger -->
-            <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" onclick="window.openMobileDrawer()" aria-label="القائمة">
-                <i class="fas fa-bars"></i>
-            </button>
         </div>
-    </div>
-</nav>
+    </header>
 <main class="main-content">
     <header class="top-header">
     <div class="page-title" style="display: flex; flex-direction: column; gap: 2px;">
@@ -472,7 +473,7 @@
         <button class="modal-close" onclick="closeModal('editProfileModal')"><i class="fas fa-times"></i></button>
         <h3 style="margin-bottom: 1.25rem; color: var(--primary); flex-shrink: 0;"><i class="fas fa-user-edit"></i> تعديل البيانات الشخصية</h3>
         <form id="editProfileForm" method="POST" style="overflow-y: auto; flex-grow: 1; padding: 0 5px;">
-            <input type="hidden" name="_token" value="KflXq4vibz7OB2bFEhmJEdBy6l4BGfx9HTXrJyrw" autocomplete="off">            <!-- Alert message for profile error -->
+            <input type="hidden" name="_token" value="hlPNx6pbtsMopZxjSCr00j8Yb0QXJ989CVXSEDJv" autocomplete="off">            <!-- Alert message for profile error -->
             <div id="profErrorMsg" style="display: none; background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); border-radius: 8px; padding: 10px; font-size: 0.8rem; margin-bottom: 1.5rem; text-align: right; color: var(--danger);"></div>
             <div class="form-group">
                 <label for="profUsername">اسم المستخدم</label>
@@ -513,7 +514,7 @@
         <button class="modal-close" onclick="closeModal('changePasswordModal')"><i class="fas fa-times"></i></button>
         <h3 style="margin-bottom: 1.25rem; color: var(--danger);"><i class="fas fa-key"></i> تغيير كلمة المرور</h3>
         <form id="changePasswordForm" method="POST">
-            <input type="hidden" name="_token" value="KflXq4vibz7OB2bFEhmJEdBy6l4BGfx9HTXrJyrw" autocomplete="off">            <!-- Alert message for password error -->
+            <input type="hidden" name="_token" value="hlPNx6pbtsMopZxjSCr00j8Yb0QXJ989CVXSEDJv" autocomplete="off">            <!-- Alert message for password error -->
             <div id="passwordErrorMsg" style="display: none; background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); border-radius: 8px; padding: 10px; font-size: 0.8rem; margin-bottom: 1.5rem; text-align: right; color: var(--danger);"></div>
             <div class="form-group">
                 <label for="oldPass">كلمة المرور الحالية</label>
@@ -534,7 +535,8 @@
         </form>
     </div>
 </div>
-</div><!-- /.app-container -->
+</div><!-- /.rx-workspace -->
+    </div><!-- /.app-container -->
 
         <!-- Command Search & Quick Options Modal (Triggered from Top-Nav or Ctrl+K) -->
     <div class="modal" id="rxCommandSearchModal" aria-hidden="true">
@@ -867,7 +869,7 @@
     });
 })();
 </script>
-    <script src="/rxflow-demo/js/roles-demo.js?v=1797624208"></script>
+    <script src="/rxflow-demo/js/roles-demo.js?v=1798108109"></script>
             <script>
     window.CoreAjax = {
         fetchHeaderNotifications: async function () {
@@ -887,7 +889,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "KflXq4vibz7OB2bFEhmJEdBy6l4BGfx9HTXrJyrw",
+                    "X-CSRF-TOKEN": "hlPNx6pbtsMopZxjSCr00j8Yb0QXJ989CVXSEDJv",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -900,7 +902,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "KflXq4vibz7OB2bFEhmJEdBy6l4BGfx9HTXrJyrw",
+                    "X-CSRF-TOKEN": "hlPNx6pbtsMopZxjSCr00j8Yb0QXJ989CVXSEDJv",
                 },
                 body: JSON.stringify({ message: message }),
             });
@@ -909,7 +911,7 @@
         },
     };
 </script>
-        <script src="/rxflow-demo/js/core.js?v=1797623016"></script>
+        <script src="/rxflow-demo/js/core.js?v=1798108109"></script>
         
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.5/jquery.validate.min.js"></script>

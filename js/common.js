@@ -1261,7 +1261,7 @@ function _injectMobileDrawer(activePage) {
     const userRole = document.getElementById("activeUserRoleText")?.textContent?.trim() || window.currentUser?.role || "";
     const brandTitle = document.getElementById("rxTopnavBrandName")?.textContent?.trim() || localStorage.getItem("platformName") || "RxFlow";
 
-    const topNavLinks = Array.from(document.querySelectorAll("#rxTopnav .rx-topnav-links > li > a.rx-topnav-link, #rxTopnav #rxMoreMenuDropdown > a"));
+    const topNavLinks = Array.from(document.querySelectorAll("#rxSidebarNav a.rx-sidebar-link, #rxTopnav .rx-topnav-links > li > a.rx-topnav-link, #rxTopnav #rxMoreMenuDropdown > a"));
     const drawerNavHtml = topNavLinks.length > 0
         ? topNavLinks.map(a => {
             const href = a.getAttribute("href") || "#";

@@ -301,6 +301,11 @@
         if (dNameEl) dNameEl.textContent = userName;
         if (dRoleEl) dRoleEl.textContent = roleLabel;
 
+        const sNameEl = document.getElementById("rxSidebarUserName");
+        const sRoleEl = document.getElementById("rxSidebarRoleTag");
+        if (sNameEl) sNameEl.textContent = userName;
+        if (sRoleEl) sRoleEl.textContent = roleLabel;
+
         const topIcon = document.querySelector("#rxUserPillTrigger .rx-user-avatar i");
         if (topIcon) topIcon.className = role.icon;
         const dIcon = document.querySelector("#mobileDrawer .mobile-drawer-user-avatar i");
@@ -380,7 +385,14 @@
     function applyNavAndQuickGridPermissions(role) {
         const ar = isAr();
 
-        // 1. Desktop TopNav items
+        // 0. Figma Vertical Sidebar Links
+        document.querySelectorAll("#rxSidebarNav a.rx-sidebar-link").forEach(link => {
+            const mod = window.resolveRxModuleFromHref(link.getAttribute("href"));
+            const ok = window.canRoleAccessModule(mod, role.key);
+            link.style.display = ok ? "" : "none";
+        });
+
+        // 1. Desktop TopNav items (legacy compatibility)
         document.querySelectorAll("#rxTopnav .rx-topnav-links > li").forEach(li => {
             const link = li.querySelector("a.rx-topnav-link");
             if (!link) return; // keep "More" wrapper
@@ -409,8 +421,8 @@
             a.setAttribute("data-rx-locked-mod", ok ? "" : mod);
         });
 
-        // 4. Dashboard Quick Actions Hub tiles (show crisp 🔒 Lock badge so client SEES restricted modules)
-        document.querySelectorAll(".dash-quick-grid a.dash-quick-tile, .dash-quick-grid button.dash-quick-tile").forEach(tile => {
+        // 4. Dashboard Quick Actions Hub tiles + Gradient CTA cards (show crisp 🔒 Lock badge so client SEES restricted modules)
+        document.querySelectorAll(".dash-quick-grid a.dash-quick-tile, .dash-quick-grid button.dash-quick-tile, .figma-quick-cta-grid a.figma-gradient-cta, .figma-quick-cta-grid button.figma-gradient-cta").forEach(tile => {
             let mod = null;
             if (tile.tagName === "A") {
                 mod = window.resolveRxModuleFromHref(tile.getAttribute("href"));
@@ -544,7 +556,7 @@
             </button>
         `).join("");
 
-        const host = document.body || document.querySelector("main.main-content");
+        const host = document.querySelector(".rx-workspace") || document.body || document.querySelector("main.main-content");
         if (!host) return;
 
         const guard = existingGuard || document.createElement("div");

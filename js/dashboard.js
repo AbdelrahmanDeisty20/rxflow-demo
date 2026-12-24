@@ -110,6 +110,12 @@ function initDashboard() {
         console.error("Error in renderAnalyticsChart:", e);
     }
     try {
+        renderFigmaDailyBarChart();
+        renderFigmaTopMedsPieChart();
+    } catch (e) {
+        console.error("Error in Figma charts:", e);
+    }
+    try {
         renderOperationalSummary();
     } catch (e) {
         console.error("Error in renderOperationalSummary:", e);
@@ -682,4 +688,99 @@ function initDynamicGreetings() {
             `Critical shortages <strong style="color: ${shortagesCount > 0 ? "var(--danger)" : "var(--success)"};">${shortagesCount}</strong> · ` +
             `Credit receivables <strong style="color: var(--warning-text);">${fmt(totalDebts)}</strong>`;
     }
+}
+
+// Figma Dual Chart 1: Vertical Emerald Teal Bars (Daily Orders)
+function renderFigmaDailyBarChart() {
+    const svg = document.getElementById("figmaDailyOrdersBarSvg");
+    if (!svg) return;
+
+    const isAr = isDashAr();
+    const days = isAr
+        ? ["السبت", "الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"]
+        : ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"];
+    const values = [12, 8, 15, 10, 18, 22, 6];
+    const maxVal = 24;
+
+    const w = 460;
+    const h = 190;
+    const padL = 34;
+    const padR = 14;
+    const padT = 16;
+    const padB = 30;
+    const chartW = w - padL - padR;
+    const chartH = h - padT - padB;
+
+    let html = "";
+    [0, 6, 12, 18, 24].forEach(tick => {
+        const y = padT + chartH - (tick / maxVal) * chartH;
+        html += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="var(--panel-border)" stroke-dasharray="3,3" />`;
+        html += `<text x="${padL - 8}" y="${y + 4}" fill="var(--text-muted)" font-size="9.5" text-anchor="end" font-family="var(--font-en)">${tick}</text>`;
+    });
+
+    const slotW = chartW / days.length;
+    const barW = Math.min(34, slotW * 0.56);
+    days.forEach((day, idx) => {
+        const val = values[idx];
+        const barH = (val / maxVal) * chartH;
+        const x = padL + idx * slotW + (slotW - barW) / 2;
+        const y = padT + chartH - barH;
+        const radius = 5;
+        html += `
+            <rect x="${x}" y="${y}" width="${barW}" height="${Math.max(2, barH)}" rx="${radius}" fill="var(--primary)" opacity="0.92">
+                <title>${day}: ${val}</title>
+            </rect>
+            <text x="${x + barW / 2}" y="${h - 10}" fill="var(--text-muted)" font-size="9.5" font-weight="700" text-anchor="middle">${day}</text>
+        `;
+    });
+
+    svg.innerHTML = html;
+}
+
+// Figma Dual Chart 2: Emerald Teal Pie Chart (Top Selling Medications)
+function renderFigmaTopMedsPieChart() {
+    const svg = document.getElementById("figmaTopMedsPieSvg");
+    const legend = document.getElementById("figmaTopMedsLegend");
+    if (!svg || !legend) return;
+
+    const isAr = isDashAr();
+    const slices = [
+        { label: isAr ? "باراسيتامول" : "Paracetamol", pct: 35, color: "#00897b" },
+        { label: isAr ? "مضاد حيوي" : "Antibiotics", pct: 25, color: "#14b8a6" },
+        { label: isAr ? "أسبرين" : "Aspirin", pct: 20, color: "#047857" },
+        { label: isAr ? "فيتامين C" : "Vitamin C", pct: 15, color: "#2dd4bf" },
+        { label: isAr ? "أخرى" : "Other", pct: 5, color: "#f59e0b" }
+    ];
+
+    const cx = 90;
+    const cy = 90;
+    const r = 74;
+    let startDeg = -90;
+    let pathsHtml = "";
+
+    slices.forEach(s => {
+        const angle = (s.pct / 100) * 360;
+        const endDeg = startDeg + angle;
+        const rad1 = (startDeg * Math.PI) / 180;
+        const rad2 = (endDeg * Math.PI) / 180;
+        const x1 = cx + r * Math.cos(rad1);
+        const y1 = cy + r * Math.sin(rad1);
+        const x2 = cx + r * Math.cos(rad2);
+        const y2 = cy + r * Math.sin(rad2);
+        const largeArc = angle > 180 ? 1 : 0;
+
+        pathsHtml += `<path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z" fill="${s.color}" stroke="var(--bg-panel)" stroke-width="1.8"><title>${s.label} (${s.pct}%)</title></path>`;
+        startDeg = endDeg;
+    });
+
+    svg.innerHTML = pathsHtml;
+    legend.innerHTML = slices.map(s => `
+        <div class="figma-pie-legend-row">
+            <span style="display: inline-flex; align-items: center; gap: 7px;">
+                <span class="figma-pie-swatch" style="background: ${s.color};"></span>
+                <span>${s.label}</span>
+            </span>
+            <strong style="color: var(--primary); font-family: var(--font-en);">${s.pct}%</strong>
+        </div>
+    `).join("");
 }
