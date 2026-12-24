@@ -14,8 +14,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798108788">
-    <meta name="csrf-token" content="6AZzPsqsKfVJv01aMXNjx6YrXYTnSauQvTJqu3n8">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798108989">
+    <meta name="csrf-token" content="3LmL4dPqrM1qRt4DCuugvph6KErRVvaYyvfoewTh">
     <style>
     .main-content {
         padding: 0.65rem 1.25rem 0.75rem !important;
@@ -39,7 +39,7 @@
                 <i id="rxTopnavDefaultIcon" class="fas fa-capsules"></i>
             </div>
             <span class="rx-sidebar-brand-title" id="rxTopnavBrandName" style="font-family: var(--font-en);">RxFlow</span>
-            <span class="rx-topnav-role-badge" style="font-size: 0.62rem;">Pharmacy</span>
+            <span class="rx-topnav-role-badge" style="font-size: 0.62rem; white-space: nowrap; flex-shrink: 0;">Cloud</span>
         </a>
         <div class="rx-sidebar-doctor-meta">
             <span id="rxSidebarUserName">admin</span>
@@ -213,7 +213,7 @@
                     </div>
                     <i class="fas fa-chevron-down rx-role-chevron"></i>
                     <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
-                        <input type="hidden" name="_token" value="6AZzPsqsKfVJv01aMXNjx6YrXYTnSauQvTJqu3n8" autocomplete="off">                        <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <input type="hidden" name="_token" value="3LmL4dPqrM1qRt4DCuugvph6KErRVvaYyvfoewTh" autocomplete="off">                        <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                             <i class="fas fa-sign-out-alt"></i>
                         </button>
                     </form>
@@ -1153,7 +1153,7 @@
             search   : "/pos/search",
             checkout : "/pos/checkout",
         };
-        window.CSRF_TOKEN = "6AZzPsqsKfVJv01aMXNjx6YrXYTnSauQvTJqu3n8";
+        window.CSRF_TOKEN = "3LmL4dPqrM1qRt4DCuugvph6KErRVvaYyvfoewTh";
     </script>
     <!-- Page Specific Script -->
     <script src="/rxflow-demo/js/pos.js?v=1797532254"></script>

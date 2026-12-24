@@ -13,8 +13,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798108788">
-    <meta name="csrf-token" content="9meOoZrBtzd2NTY4dXHBliK06xnHx0tuBLedJdC1">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798108989">
+    <meta name="csrf-token" content="mmWhsxVPxSg4ltULLMJ0iPG537wopOFlHXBRx14o">
     </head>
 <body>
     <div class="app-container">
@@ -28,7 +28,7 @@
                 <i id="rxTopnavDefaultIcon" class="fas fa-capsules"></i>
             </div>
             <span class="rx-sidebar-brand-title" id="rxTopnavBrandName" style="font-family: var(--font-en);">RxFlow</span>
-            <span class="rx-topnav-role-badge" style="font-size: 0.62rem;">Pharmacy</span>
+            <span class="rx-topnav-role-badge" style="font-size: 0.62rem; white-space: nowrap; flex-shrink: 0;">Cloud</span>
         </a>
         <div class="rx-sidebar-doctor-meta">
             <span id="rxSidebarUserName">admin</span>
@@ -202,7 +202,7 @@
                     </div>
                     <i class="fas fa-chevron-down rx-role-chevron"></i>
                     <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
-                        <input type="hidden" name="_token" value="9meOoZrBtzd2NTY4dXHBliK06xnHx0tuBLedJdC1" autocomplete="off">                        <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <input type="hidden" name="_token" value="mmWhsxVPxSg4ltULLMJ0iPG537wopOFlHXBRx14o" autocomplete="off">                        <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                             <i class="fas fa-sign-out-alt"></i>
                         </button>
                     </form>
@@ -419,7 +419,7 @@
         <button class="modal-close" onclick="closeModal('collectPaymentModal')"><i class="fas fa-times"></i></button>
         <h3 style="margin-bottom: 1.25rem; color: var(--success);"><i class="fas fa-hand-holding-usd"></i> Collect Debt Payment</h3>
         <form id="collectPaymentForm" method="POST">
-            <input type="hidden" name="_token" value="9meOoZrBtzd2NTY4dXHBliK06xnHx0tuBLedJdC1" autocomplete="off">            <input type="hidden" name="patient_id" value="11">
+            <input type="hidden" name="_token" value="mmWhsxVPxSg4ltULLMJ0iPG537wopOFlHXBRx14o" autocomplete="off">            <input type="hidden" name="patient_id" value="11">
             <input type="hidden" name="patients[debt]" value="0.00">
             <div style="background: var(--bg-app); padding: 12px; border-radius: 8px; border: 1px solid var(--panel-border); margin-bottom: 15px;">
                 <span style="font-size: 0.78rem; color: var(--text-muted); display: block; margin-bottom: 3px;">Patient:</span>
@@ -807,7 +807,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "9meOoZrBtzd2NTY4dXHBliK06xnHx0tuBLedJdC1",
+                    "X-CSRF-TOKEN": "mmWhsxVPxSg4ltULLMJ0iPG537wopOFlHXBRx14o",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -820,7 +820,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "9meOoZrBtzd2NTY4dXHBliK06xnHx0tuBLedJdC1",
+                    "X-CSRF-TOKEN": "mmWhsxVPxSg4ltULLMJ0iPG537wopOFlHXBRx14o",
                 },
                 body: JSON.stringify({ message: message }),
             });

@@ -7759,8 +7759,7 @@ body.dark .rx-sidebar {
     font-weight: 800;
     color: #ffffff;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    flex-shrink: 0;
 }
 
 .rx-sidebar-doctor-meta {
