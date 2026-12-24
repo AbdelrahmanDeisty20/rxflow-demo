@@ -125,12 +125,12 @@
                     </td>
                     <td>
                         <input type="number" min="0" step="0.01" class="inv-bulk-cell-input" value="${escapeHtml(row.buyingPrice)}"
-                            placeholder="0.00" style="text-align: center; font-family: var(--font-en);"
+                            placeholder="0" style="text-align: center; font-family: var(--font-en);"
                             oninput="window.updateBulkGridCell('${row.uid}', 'buyingPrice', this.value, this)">
                     </td>
                     <td>
                         <input type="number" min="0" step="0.01" class="inv-bulk-cell-input" value="${escapeHtml(row.sellingPrice)}"
-                            placeholder="0.00" style="text-align: center; font-family: var(--font-en);"
+                            placeholder="0" style="text-align: center; font-family: var(--font-en);"
                             oninput="window.updateBulkGridCell('${row.uid}', 'sellingPrice', this.value, this)">
                     </td>
                     <td style="text-align: center;">
@@ -163,8 +163,20 @@
         renderBulkGridTable();
         window.switchBulkAddTab("grid");
         const modal = document.getElementById("bulkAddProductsModal");
-        if (modal) modal.classList.add("active");
+        if (modal) {
+            modal.removeAttribute("aria-hidden");
+            modal.classList.add("active");
+        }
     };
+
+    document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Escape") {
+            const modal = document.getElementById("bulkAddProductsModal");
+            if (modal && modal.classList.contains("active")) {
+                if (typeof window.closeModal === "function") window.closeModal("bulkAddProductsModal");
+            }
+        }
+    });
 
     window.switchBulkAddTab = function (tab) {
         const isGrid = tab === "grid";
