@@ -13,8 +13,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798110716">
-    <meta name="csrf-token" content="AZBAoyfLw6VI1qEqfH9H8AVKmRgHVb6BOFI6dX32">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798113908">
+    <meta name="csrf-token" content="MjxS4PjYmdiLYBchVeoZb1GFvTuKrFUmhlUwME8k">
     </head>
 <body>
     <div class="app-container">
@@ -202,7 +202,7 @@
                     </div>
                     <i class="fas fa-chevron-down rx-role-chevron"></i>
                     <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
-                        <input type="hidden" name="_token" value="AZBAoyfLw6VI1qEqfH9H8AVKmRgHVb6BOFI6dX32" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <input type="hidden" name="_token" value="MjxS4PjYmdiLYBchVeoZb1GFvTuKrFUmhlUwME8k" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                             <i class="fas fa-sign-out-alt"></i>
                         </button>
                     </form>
@@ -321,9 +321,14 @@
                                             </div>
                 </div>
 
-                <button type="button" class="btn-primary" onclick="showAddProductModal()">
-                    <i class="fas fa-plus"></i> إضافة دواء جديد
-                </button>
+                <div class="inv-opt2-actions" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" class="btn-secondary" id="invBulkAddBtn" onclick="window.openBulkInventoryModal()" style="padding: 8px 13px; font-size: 0.82rem;">
+                        <i class="fas fa-layer-group" style="color: var(--primary);"></i> إضافة جماعية / استيراد
+                    </button>
+                    <button type="button" class="btn-primary" onclick="showAddProductModal()">
+                        <i class="fas fa-plus"></i> إضافة دواء جديد
+                    </button>
+                </div>
             </div>
 
             
@@ -854,7 +859,7 @@
         <h3 style="margin-bottom: 1rem; color: var(--primary); font-size: 1.25rem;"><i class="fas fa-capsules"></i>
             إضافة دواء جديد لدليل المخزون</h3>
         <form id="addProductForm">
-            <input type="hidden" name="_token" value="AZBAoyfLw6VI1qEqfH9H8AVKmRgHVb6BOFI6dX32" autocomplete="off">            <div class="form-group" style="margin-bottom: 0.75rem;">
+            <input type="hidden" name="_token" value="MjxS4PjYmdiLYBchVeoZb1GFvTuKrFUmhlUwME8k" autocomplete="off">            <div class="form-group" style="margin-bottom: 0.75rem;">
                 <label for="prodTradeName" style="font-size: 0.85rem; margin-bottom: 4px; display: block;">الاسم التجاري للدواء</label>
                 <input type="text" id="prodTradeName" name="tradeName" class="form-control" style="padding: 8px 12px; font-size: 0.9rem;" placeholder="مثال: بنادول إكسترا أقراص" required>
             </div>
@@ -925,13 +930,206 @@
         </form>
     </div>
 </div>
+    <div class="modal" id="bulkAddProductsModal" aria-hidden="true">
+    <div class="modal-content inv-bulk-modal-content">
+        <button type="button" class="modal-close" onclick="closeModal('bulkAddProductsModal')" aria-label="Close">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <!-- Header -->
+        <div class="inv-bulk-header">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <span class="inv-bulk-icon-badge"><i class="fas fa-layer-group"></i></span>
+                <div>
+                    <h3 style="margin: 0; font-size: 1.12rem; color: var(--text-main);">
+                        إضافة منتجات متعددة للمخزون (دفعة واحدة)
+                    </h3>
+                    <p style="margin: 2px 0 0; font-size: 0.78rem; color: var(--text-muted);">
+                        أدخل عدة أصناف معاً عبر الجدول السريع أو استورد ملف Excel / CSV مع المعاينة الفورية
+                    </p>
+                </div>
+            </div>
+            <span class="inv-bulk-static-pill">
+                <i class="fas fa-bolt"></i>
+                <span>معاينة تفاعلية (Static Demo)</span>
+            </span>
+        </div>
+
+        <!-- Segmented Mode Switcher Tabs -->
+        <div class="inv-bulk-tabs" role="tablist">
+            <button type="button" class="inv-bulk-tab active" id="bulkTabBtn_grid" onclick="window.switchBulkAddTab('grid')">
+                <i class="fas fa-table"></i>
+                <span>جدول الإدخال السريع (Multi-Row)</span>
+                <span class="inv-bulk-tab-count" id="bulkGridCountBadge">3</span>
+            </button>
+            <button type="button" class="inv-bulk-tab" id="bulkTabBtn_import" onclick="window.switchBulkAddTab('import')">
+                <i class="fas fa-file-excel"></i>
+                <span>استيراد Excel / CSV بالمعاينة</span>
+                <span class="inv-bulk-tab-count" id="bulkImportCountBadge">0</span>
+            </button>
+        </div>
+
+        <!-- TAB 1: MULTI-ROW SPREADSHEET GRID -->
+        <div id="bulkAddTab_grid" class="inv-bulk-tabpanel active">
+            <div class="inv-bulk-toolbar">
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" class="btn-primary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.addBulkProductRow()">
+                        <i class="fas fa-plus"></i> إضافة صف
+                    </button>
+                    <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.addBulkProductRows(3)">
+                        <i class="fas fa-list-ul" style="color: var(--primary);"></i> + 3 صفوف
+                    </button>
+                    <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.fillBulkGridDemoSample()">
+                        <i class="fas fa-magic" style="color: var(--primary);"></i> تعبئة عينة للعرض
+                    </button>
+                    <button type="button" class="btn-secondary" style="padding: 7px 10px; font-size: 0.76rem; color: var(--danger);" onclick="window.resetBulkGridRows()">
+                        <i class="fas fa-eraser"></i> تفريغ
+                    </button>
+                </div>
+
+                <div class="inv-bulk-summary-badges">
+                    <span class="badge-custom info" id="bulkGridReadySummary">0 أصناف جاهزة</span>
+                    <span class="badge-custom success" id="bulkGridValueSummary" style="font-family: var(--font-en);">0.00 ج.م</span>
+                </div>
+            </div>
+
+            <div class="table-responsive inv-bulk-table-wrap">
+                <table class="table-custom inv-bulk-grid-table" id="bulkAddGridTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 34px;">#</th>
+                            <th style="min-width: 175px;">الاسم التجاري *</th>
+                            <th style="min-width: 145px;">المادة الفعالة</th>
+                            <th style="min-width: 135px;">الباركود (Enter)</th>
+                            <th style="min-width: 120px;">التصنيف</th>
+                            <th style="width: 78px;">الكمية</th>
+                            <th style="width: 90px;">الشراء</th>
+                            <th style="width: 95px;">البيع</th>
+                            <th style="width: 68px;">الربح</th>
+                            <th style="width: 74px;">حد الطلب</th>
+                            <th style="width: 76px;">تحكم</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bulkGridTbody"></tbody>
+                </table>
+            </div>
+
+            <div class="inv-bulk-footer">
+                <span class="inv-bulk-hint">
+                    <i class="fas fa-barcode" style="color: var(--primary);"></i>
+                    تلميح: اضغط Enter في خانة الباركود للانتقال تلقائياً للصف التالي، أو اضغط أيقونة النسخ لتكرار التركيزات.
+                </span>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" class="btn-secondary" style="padding: 9px 14px;" onclick="closeModal('bulkAddProductsModal')">
+                        إلغاء
+                    </button>
+                    <button type="button" class="btn-primary inv-bulk-save-cta" id="bulkSaveGridBtn" onclick="window.submitBulkGridProducts()">
+                        <i class="fas fa-check-double"></i>
+                        <span id="bulkSaveGridBtnText">حفظ الكل في المخزون دفعة واحدة</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: EXCEL / CSV IMPORT WITH SMART PREVIEW -->
+        <div id="bulkAddTab_import" class="inv-bulk-tabpanel" style="display: none;">
+            <div class="inv-bulk-import-actions">
+                <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.downloadBulkCsvTemplate()">
+                    <i class="fas fa-download" style="color: var(--primary);"></i> تحميل قالب CSV جاهز
+                </button>
+                <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.loadBulkCsvDemoSample()">
+                    <i class="fas fa-flask" style="color: var(--primary);"></i> معاينة فورية (5 أدوية عينة)
+                </button>
+                <button type="button" class="btn-secondary" style="padding: 7px 12px; font-size: 0.78rem;" onclick="window.toggleBulkPasteBox()">
+                    <i class="fas fa-paste" style="color: var(--primary);"></i> لصق مباشر من Excel
+                </button>
+            </div>
+
+            <!-- File Drop Zone -->
+            <label class="inv-bulk-dropzone" for="bulkCsvFileInput">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <div>
+                    <strong>اضغط لاختيار ملف CSV أو TSV من جهازك</strong>
+                    <span>الأعمدة المدعومة: الاسم التجاري، المادة الفعالة، الباركود، التصنيف، الكمية، الشراء، البيع، حد الطلب</span>
+                </div>
+                <input type="file" id="bulkCsvFileInput" accept=".csv,.tsv,.txt" style="display: none;" onchange="window.handleBulkCsvFile(this)">
+            </label>
+
+            <!-- Collapsible Direct Paste Box (Supports Tab-separated copy/paste from Excel!) -->
+            <div id="bulkExcelPasteBox" style="display: none; margin-bottom: 0.75rem;">
+                <textarea id="bulkExcelPasteInput" class="form-control" rows="4"
+                    placeholder="انسخ صفوف من Excel والصقها هنا مباشرة (Tab أو فاصلة ,) ثم اضغط تحليل..."
+                    style="font-size: 0.8rem; font-family: monospace;"></textarea>
+                <div style="display: flex; justify-content: flex-end; gap: 6px; margin-top: 6px;">
+                    <button type="button" class="btn-primary" style="padding: 6px 12px; font-size: 0.78rem;" onclick="window.parseBulkExcelPaste()">
+                        <i class="fas fa-search-plus"></i> تحليل ومعاينة الصفوف
+                    </button>
+                </div>
+            </div>
+
+            <!-- Smart Preview Validation Table -->
+            <div id="bulkImportPreviewSection" style="display: none;">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; flex-wrap: wrap; gap: 8px;">
+                    <strong style="font-size: 0.84rem; color: var(--text-main);">
+                        <i class="fas fa-clipboard-check" style="color: var(--primary);"></i>
+                        معاينة البيانات وفحص الأخطاء قبل الحفظ:
+                    </strong>
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                        <span class="badge-custom success" id="bulkImportValidCount">0 صالح</span>
+                        <span class="badge-custom danger" id="bulkImportErrorCount">0 يحتاج مراجعة</span>
+                        <button type="button" class="btn-secondary" style="padding: 3px 9px; font-size: 0.72rem;" onclick="window.sendImportPreviewToGrid()">
+                            <i class="fas fa-edit"></i> تعديل في الجدول
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-responsive inv-bulk-table-wrap" style="max-height: 240px;">
+                    <table class="table-custom inv-bulk-preview-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 34px;"><input type="checkbox" id="bulkPreviewSelectAll" checked onchange="window.toggleAllImportPreviewRows(this.checked)"></th>
+                                <th>الاسم التجاري</th>
+                                <th>المادة الفعالة</th>
+                                <th>الباركود</th>
+                                <th>الكمية</th>
+                                <th>الشراء / البيع</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bulkImportPreviewTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="inv-bulk-footer">
+                <span class="inv-bulk-hint">
+                    <i class="fas fa-shield-alt" style="color: var(--success);"></i>
+                    يتم استبعاد الصفوف المقفولة أو الناقصة تلقائياً دون التأثير على باقي الملف.
+                </span>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button type="button" class="btn-secondary" style="padding: 9px 14px;" onclick="closeModal('bulkAddProductsModal')">
+                        إلغاء
+                    </button>
+                    <button type="button" class="btn-primary inv-bulk-save-cta" id="bulkImportCommitBtn" onclick="window.commitBulkImportedProducts()" disabled>
+                        <i class="fas fa-file-import"></i>
+                        <span id="bulkImportCommitBtnText">اعتماد واستيراد الكل للمخزون</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    window.INV_BULK_CATEGORIES = [{"id":1,"name":"\u0645\u0633\u0643\u0646\u0627\u062a \u0627\u0644\u0623\u0644\u0645","raw":"Analgesics"},{"id":2,"name":"\u0645\u0636\u0627\u062f\u0627\u062a \u062d\u064a\u0648\u064a\u0629","raw":"Antibiotics"},{"id":3,"name":"\u0641\u064a\u062a\u0627\u0645\u064a\u0646\u0627\u062a","raw":"Vitamins"}];
+</script>
     <div class="modal" id="editProductModal">
     <div class="modal-content" style="max-width: 440px; padding: 1.5rem; max-height: 90vh; overflow-y: auto;">
         <button class="modal-close" onclick="closeModal('editProductModal')"><i class="fas fa-times"></i></button>
         <h3 style="margin-bottom: 1rem; color: var(--primary); font-size: 1.25rem;"><i class="fas fa-edit"></i>
             تعديل بيانات الدواء</h3>
         <form id="editProductForm">
-            <input type="hidden" name="_token" value="AZBAoyfLw6VI1qEqfH9H8AVKmRgHVb6BOFI6dX32" autocomplete="off">            <input type="hidden" id="editProdId">
+            <input type="hidden" name="_token" value="MjxS4PjYmdiLYBchVeoZb1GFvTuKrFUmhlUwME8k" autocomplete="off">            <input type="hidden" id="editProdId">
             <div class="form-group" style="margin-bottom: 0.75rem;">
                 <label for="editProdTradeName" style="font-size: 0.85rem; margin-bottom: 4px; display: block;">الاسم التجاري للدواء</label>
                 <input type="text" id="editProdTradeName" name="tradeName" class="form-control" style="padding: 8px 12px; font-size: 0.9rem;" required>
@@ -998,7 +1196,7 @@
         <h3 style="margin-bottom: 1rem; color: var(--primary);" id="batchModalTitle"><i class="fas fa-history"></i>
             إضافة شحنة جديدة</h3>
         <form id="addBatchForm">
-            <input type="hidden" name="_token" value="AZBAoyfLw6VI1qEqfH9H8AVKmRgHVb6BOFI6dX32" autocomplete="off">            <input type="hidden" id="batchModalProductId" name="product_id">
+            <input type="hidden" name="_token" value="MjxS4PjYmdiLYBchVeoZb1GFvTuKrFUmhlUwME8k" autocomplete="off">            <input type="hidden" id="batchModalProductId" name="product_id">
             <input type="hidden" id="batchRemainingQty" name="remaining_quantity">
             <div class="form-group">
                 <label for="batchQty">الكمية المستلمة (بالعلب)</label>
@@ -1449,7 +1647,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "AZBAoyfLw6VI1qEqfH9H8AVKmRgHVb6BOFI6dX32",
+                    "X-CSRF-TOKEN": "MjxS4PjYmdiLYBchVeoZb1GFvTuKrFUmhlUwME8k",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -1462,7 +1660,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "AZBAoyfLw6VI1qEqfH9H8AVKmRgHVb6BOFI6dX32",
+                    "X-CSRF-TOKEN": "MjxS4PjYmdiLYBchVeoZb1GFvTuKrFUmhlUwME8k",
                 },
                 body: JSON.stringify({ message: message }),
             });
@@ -1813,7 +2011,7 @@
                             type: "POST",
                             data: {
                                 _method: "DELETE",
-                                _token: "AZBAoyfLw6VI1qEqfH9H8AVKmRgHVb6BOFI6dX32",
+                                _token: "MjxS4PjYmdiLYBchVeoZb1GFvTuKrFUmhlUwME8k",
                             },
                             success: function (response) {
                                 if (response.success) {
@@ -1849,6 +2047,7 @@
         </script>
 
     
-    <script src="/rxflow-demo/js/inventory.js"></script>
+    <script src="/rxflow-demo/js/inventory.js?v=1797094795"></script>
+    <script src="/rxflow-demo/js/inventory-bulk.js?v=1798113892"></script>
 </body>
 </html>

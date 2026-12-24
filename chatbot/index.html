@@ -13,8 +13,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798110716">
-    <meta name="csrf-token" content="ph0tTI6sMlYryLwDcTMWEOjbGXrGiGEs6SuhEZFz">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798113908">
+    <meta name="csrf-token" content="VgkTG2pNY5b4hkwwA1dPYehaVK2oHC4plWxfEIn7">
     <style>
 /* Chat Bubbles Layout */
 .chat-bubble-container {
@@ -318,7 +318,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                     </div>
                     <i class="fas fa-chevron-down rx-role-chevron"></i>
                     <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
-                        <input type="hidden" name="_token" value="ph0tTI6sMlYryLwDcTMWEOjbGXrGiGEs6SuhEZFz" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <input type="hidden" name="_token" value="VgkTG2pNY5b4hkwwA1dPYehaVK2oHC4plWxfEIn7" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                             <i class="fas fa-sign-out-alt"></i>
                         </button>
                     </form>
@@ -789,7 +789,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "ph0tTI6sMlYryLwDcTMWEOjbGXrGiGEs6SuhEZFz",
+                    "X-CSRF-TOKEN": "VgkTG2pNY5b4hkwwA1dPYehaVK2oHC4plWxfEIn7",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -802,7 +802,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "ph0tTI6sMlYryLwDcTMWEOjbGXrGiGEs6SuhEZFz",
+                    "X-CSRF-TOKEN": "VgkTG2pNY5b4hkwwA1dPYehaVK2oHC4plWxfEIn7",
                 },
                 body: JSON.stringify({ message: message }),
             });
