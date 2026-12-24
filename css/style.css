@@ -7766,13 +7766,12 @@ body.dark .rx-sidebar {
 .rx-sidebar-doctor-meta {
     display: flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.75rem;
+    flex-wrap: wrap;
+    gap: 5px;
+    font-size: 0.72rem;
     color: #ccfbf1;
     padding-inline-start: 44px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.3;
 }
 
 .rx-sidebar-scroll {
@@ -7916,6 +7915,40 @@ body.dark .rx-sidebar {
     background: var(--bg-app);
     border: 1px solid var(--panel-border);
     color: var(--text-main);
+}
+
+.rx-topbar .rx-topnav-branch-select {
+    max-width: 175px !important;
+}
+
+.rx-workspace .main-content {
+    padding-bottom: 4.5rem;
+}
+
+@media (min-width: 1025px) {
+    body:has(#pos) .ai-trigger {
+        width: 44px;
+        height: 44px;
+        font-size: 1.15rem;
+        bottom: 14px;
+        right: 256px;
+        left: auto;
+    }
+    html[dir="ltr"] body:has(#pos) .ai-trigger {
+        left: 256px;
+        right: auto;
+    }
+}
+
+@media (min-width: 1025px) and (max-width: 1340px) {
+    body:has(#pos) .ai-trigger {
+        right: 236px;
+        left: auto;
+    }
+    html[dir="ltr"] body:has(#pos) .ai-trigger {
+        left: 236px;
+        right: auto;
+    }
 }
 
 .rx-topbar .rx-topnav-search-btn i,

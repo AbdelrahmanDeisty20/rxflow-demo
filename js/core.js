@@ -220,10 +220,10 @@
             <div class="mobile-drawer-divider"></div>
             <p class="mobile-drawer-section-label"><i class="fas fa-bolt"></i> ${isAr ? "تفضيلات سريعة" : "Quick Preferences"}</p>
             <div class="mobile-drawer-actions">
-                <a class="mobile-drawer-action-btn" href="/" style="text-decoration:none;" onclick="window.closeMobileDrawer()">
+                <a class="mobile-drawer-action-btn" href="${window.__rxDemoUrl ? window.__rxDemoUrl("/") : "/"}" style="text-decoration:none;" onclick="window.closeMobileDrawer()">
                     <i class="fas fa-home" style="color:#0ea5e9;"></i> <span>${isAr ? "الواجهة الترحيبية للموقع" : "Back to Site Home"}</span>
                 </a>
-                <a class="mobile-drawer-action-btn" href="/admin" style="text-decoration:none;" onclick="window.closeMobileDrawer()">
+                <a class="mobile-drawer-action-btn" href="${window.__rxDemoUrl ? window.__rxDemoUrl("/admin") : "/admin"}" style="text-decoration:none;" onclick="window.closeMobileDrawer()">
                     <i class="fas fa-server" style="color:var(--primary);"></i> <span>${isAr ? "الإدارة العامة للمؤسسة" : "Platform Owner Admin"}</span>
                 </a>
                 <button class="mobile-drawer-action-btn" onclick="window.closeMobileDrawer(); window.openCommandSearchModal?.();">
@@ -234,7 +234,7 @@
                     <i class="fas ${isDark ? "fa-sun" : "fa-moon"} theme-toggle-icon" id="drawerThemeIcon"></i>
                     <span id="drawerThemeLabel">${isAr ? (isDark ? "الوضع المضيء" : "الوضع الداكن") : (isDark ? "Light Mode" : "Dark Mode")}</span>
                 </button>
-                <a class="mobile-drawer-action-btn" href="/getLang/${isAr ? "en" : "ar"}" style="text-decoration:none;">
+                <a class="mobile-drawer-action-btn" href="${window.__rxDemoUrl ? window.__rxDemoUrl("/getLang/" + (isAr ? "en" : "ar")) : ("/getLang/" + (isAr ? "en" : "ar"))}" style="text-decoration:none;">
                     <i class="fas fa-globe"></i> <span>${isAr ? "English" : "عربي"}</span>
                     <span class="mobile-drawer-badge">${isAr ? "EN" : "AR"}</span>
                 </a>

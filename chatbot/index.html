@@ -13,8 +13,8 @@
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798108186">
-    <meta name="csrf-token" content="p2cC3mIb6MuWaUSocpUF1GazfkNWVu2gOV37IBlg">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798108788">
+    <meta name="csrf-token" content="WjhCx59PAtsTYaD4Jw7ORv1jNK5JS2kIqEkQUUpX">
     <style>
 /* Chat Bubbles Layout */
 .chat-bubble-container {
@@ -143,7 +143,8 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                 <img id="rxTopnavLogoImg" src="" alt="" style="display: none; width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
                 <i id="rxTopnavDefaultIcon" class="fas fa-capsules"></i>
             </div>
-            <span class="rx-sidebar-brand-title" id="rxTopnavBrandName">RxFlow | الصيدلية الذكية</span>
+            <span class="rx-sidebar-brand-title" id="rxTopnavBrandName" style="font-family: var(--font-en);">RxFlow</span>
+            <span class="rx-topnav-role-badge" style="font-size: 0.62rem;">الصيدلية الذكية</span>
         </a>
         <div class="rx-sidebar-doctor-meta">
             <span id="rxSidebarUserName">admin</span>
@@ -317,7 +318,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                     </div>
                     <i class="fas fa-chevron-down rx-role-chevron"></i>
                     <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
-                        <input type="hidden" name="_token" value="p2cC3mIb6MuWaUSocpUF1GazfkNWVu2gOV37IBlg" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <input type="hidden" name="_token" value="WjhCx59PAtsTYaD4Jw7ORv1jNK5JS2kIqEkQUUpX" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                             <i class="fas fa-sign-out-alt"></i>
                         </button>
                     </form>
@@ -788,7 +789,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "p2cC3mIb6MuWaUSocpUF1GazfkNWVu2gOV37IBlg",
+                    "X-CSRF-TOKEN": "WjhCx59PAtsTYaD4Jw7ORv1jNK5JS2kIqEkQUUpX",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -801,7 +802,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "p2cC3mIb6MuWaUSocpUF1GazfkNWVu2gOV37IBlg",
+                    "X-CSRF-TOKEN": "WjhCx59PAtsTYaD4Jw7ORv1jNK5JS2kIqEkQUUpX",
                 },
                 body: JSON.stringify({ message: message }),
             });
@@ -810,7 +811,7 @@ html[dir="rtl"] .chat-bubble-container.bot .chat-bubble {
         },
     };
 </script>
-        <script src="/rxflow-demo/js/core.js?v=1798108109"></script>
+        <script src="/rxflow-demo/js/core.js?v=1798108788"></script>
         
     <script>
 document.addEventListener("DOMContentLoaded", function() {
