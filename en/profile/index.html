@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798117541">
-    <meta name="csrf-token" content="V9BaQqREqgXxzZhLPvta4OOEpPwCbY7ZEQ2HH1GC">
+    <meta name="csrf-token" content="Ahqb1dYMbcfIxigmsGbbVjRCgD7XXJugLebJYQYU">
     <style>
     .server-error, .validation-error {
         color: #ef4444 !important;
@@ -191,7 +191,7 @@
                     <span class="rx-sidebar-lbl-mini">عربي</span>
                 </a>
                 <form action="/rxflow-demo/logout" method="POST" style="margin: 0; width: 100%;">
-                    <input type="hidden" name="_token" value="V9BaQqREqgXxzZhLPvta4OOEpPwCbY7ZEQ2HH1GC" autocomplete="off">                    <button type="submit" class="rx-sidebar-link rx-sidebar-utility-link rx-sidebar-logout-link" title="Logout">
+                    <input type="hidden" name="_token" value="Ahqb1dYMbcfIxigmsGbbVjRCgD7XXJugLebJYQYU" autocomplete="off">                    <button type="submit" class="rx-sidebar-link rx-sidebar-utility-link rx-sidebar-logout-link" title="Logout">
                         <i class="fas fa-sign-out-alt"></i>
                         <span class="rx-sidebar-lbl-full">Logout</span>
                         <span class="rx-sidebar-lbl-mini">Logout</span>
@@ -313,7 +313,7 @@
                     </div>
                     <i class="fas fa-chevron-down rx-role-chevron"></i>
                     <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
-                        <input type="hidden" name="_token" value="V9BaQqREqgXxzZhLPvta4OOEpPwCbY7ZEQ2HH1GC" autocomplete="off">                        <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <input type="hidden" name="_token" value="Ahqb1dYMbcfIxigmsGbbVjRCgD7XXJugLebJYQYU" autocomplete="off">                        <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                             <i class="fas fa-sign-out-alt"></i>
                         </button>
                     </form>
@@ -577,7 +577,7 @@
         <button class="modal-close" onclick="closeModal('editProfileModal')"><i class="fas fa-times"></i></button>
         <h3 style="margin-bottom: 1.25rem; color: var(--primary); flex-shrink: 0;"><i class="fas fa-user-edit"></i> Edit Personal Data</h3>
         <form id="editProfileForm" method="POST" style="overflow-y: auto; flex-grow: 1; padding: 0 5px;">
-            <input type="hidden" name="_token" value="V9BaQqREqgXxzZhLPvta4OOEpPwCbY7ZEQ2HH1GC" autocomplete="off">            <!-- Alert message for profile error -->
+            <input type="hidden" name="_token" value="Ahqb1dYMbcfIxigmsGbbVjRCgD7XXJugLebJYQYU" autocomplete="off">            <!-- Alert message for profile error -->
             <div id="profErrorMsg" style="display: none; background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); border-radius: 8px; padding: 10px; font-size: 0.8rem; margin-bottom: 1.5rem; text-align: left; color: var(--danger);"></div>
             <div class="form-group">
                 <label for="profUsername">Username</label>
@@ -618,7 +618,7 @@
         <button class="modal-close" onclick="closeModal('changePasswordModal')"><i class="fas fa-times"></i></button>
         <h3 style="margin-bottom: 1.25rem; color: var(--danger);"><i class="fas fa-key"></i> Change Password</h3>
         <form id="changePasswordForm" method="POST">
-            <input type="hidden" name="_token" value="V9BaQqREqgXxzZhLPvta4OOEpPwCbY7ZEQ2HH1GC" autocomplete="off">            <!-- Alert message for password error -->
+            <input type="hidden" name="_token" value="Ahqb1dYMbcfIxigmsGbbVjRCgD7XXJugLebJYQYU" autocomplete="off">            <!-- Alert message for password error -->
             <div id="passwordErrorMsg" style="display: none; background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); border-radius: 8px; padding: 10px; font-size: 0.8rem; margin-bottom: 1.5rem; text-align: left; color: var(--danger);"></div>
             <div class="form-group">
                 <label for="oldPass">Current Password</label>
@@ -995,7 +995,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "V9BaQqREqgXxzZhLPvta4OOEpPwCbY7ZEQ2HH1GC",
+                    "X-CSRF-TOKEN": "Ahqb1dYMbcfIxigmsGbbVjRCgD7XXJugLebJYQYU",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -1008,7 +1008,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "V9BaQqREqgXxzZhLPvta4OOEpPwCbY7ZEQ2HH1GC",
+                    "X-CSRF-TOKEN": "Ahqb1dYMbcfIxigmsGbbVjRCgD7XXJugLebJYQYU",
                 },
                 body: JSON.stringify({ message: message }),
             });

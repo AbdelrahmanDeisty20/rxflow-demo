@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798117541">
-    <meta name="csrf-token" content="4jB7vFXped0mx7kxjRw7g7JmUBskBjZdhJjKulfS">
+    <meta name="csrf-token" content="2Q3ZT9VDkujLmF57vDeZgJc8QnxZsyteSK8LVx8m">
     </head>
 <body>
     <div class="app-container">
@@ -183,7 +183,7 @@
                     <span class="rx-sidebar-lbl-mini">EN</span>
                 </a>
                 <form action="/rxflow-demo/logout" method="POST" style="margin: 0; width: 100%;">
-                    <input type="hidden" name="_token" value="4jB7vFXped0mx7kxjRw7g7JmUBskBjZdhJjKulfS" autocomplete="off">                    <button type="submit" class="rx-sidebar-link rx-sidebar-utility-link rx-sidebar-logout-link" title="تسجيل الخروج">
+                    <input type="hidden" name="_token" value="2Q3ZT9VDkujLmF57vDeZgJc8QnxZsyteSK8LVx8m" autocomplete="off">                    <button type="submit" class="rx-sidebar-link rx-sidebar-utility-link rx-sidebar-logout-link" title="تسجيل الخروج">
                         <i class="fas fa-sign-out-alt"></i>
                         <span class="rx-sidebar-lbl-full">تسجيل الخروج</span>
                         <span class="rx-sidebar-lbl-mini">خروج</span>
@@ -305,7 +305,7 @@
                     </div>
                     <i class="fas fa-chevron-down rx-role-chevron"></i>
                     <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
-                        <input type="hidden" name="_token" value="4jB7vFXped0mx7kxjRw7g7JmUBskBjZdhJjKulfS" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <input type="hidden" name="_token" value="2Q3ZT9VDkujLmF57vDeZgJc8QnxZsyteSK8LVx8m" autocomplete="off">                        <button type="submit" title="تسجيل الخروج" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                             <i class="fas fa-sign-out-alt"></i>
                         </button>
                     </form>
@@ -866,7 +866,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "4jB7vFXped0mx7kxjRw7g7JmUBskBjZdhJjKulfS",
+                    "X-CSRF-TOKEN": "2Q3ZT9VDkujLmF57vDeZgJc8QnxZsyteSK8LVx8m",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -879,7 +879,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "4jB7vFXped0mx7kxjRw7g7JmUBskBjZdhJjKulfS",
+                    "X-CSRF-TOKEN": "2Q3ZT9VDkujLmF57vDeZgJc8QnxZsyteSK8LVx8m",
                 },
                 body: JSON.stringify({ message: message }),
             });

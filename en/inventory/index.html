@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798117541">
-    <meta name="csrf-token" content="NdXXybwoOi1HzgdAKPokQh9N5Vb3DDxsoNF3JEeP">
+    <meta name="csrf-token" content="o3nDWML0AKlqj3eBUPBRxhE5Q3bOFNNGTdOqb10l">
     </head>
 <body>
     <div class="app-container">
@@ -183,7 +183,7 @@
                     <span class="rx-sidebar-lbl-mini">عربي</span>
                 </a>
                 <form action="/rxflow-demo/logout" method="POST" style="margin: 0; width: 100%;">
-                    <input type="hidden" name="_token" value="NdXXybwoOi1HzgdAKPokQh9N5Vb3DDxsoNF3JEeP" autocomplete="off">                    <button type="submit" class="rx-sidebar-link rx-sidebar-utility-link rx-sidebar-logout-link" title="Logout">
+                    <input type="hidden" name="_token" value="o3nDWML0AKlqj3eBUPBRxhE5Q3bOFNNGTdOqb10l" autocomplete="off">                    <button type="submit" class="rx-sidebar-link rx-sidebar-utility-link rx-sidebar-logout-link" title="Logout">
                         <i class="fas fa-sign-out-alt"></i>
                         <span class="rx-sidebar-lbl-full">Logout</span>
                         <span class="rx-sidebar-lbl-mini">Logout</span>
@@ -305,7 +305,7 @@
                     </div>
                     <i class="fas fa-chevron-down rx-role-chevron"></i>
                     <form action="/rxflow-demo/logout" method="POST" style="margin: 0; display: inline-flex;" onclick="event.stopPropagation();">
-                        <input type="hidden" name="_token" value="NdXXybwoOi1HzgdAKPokQh9N5Vb3DDxsoNF3JEeP" autocomplete="off">                        <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
+                        <input type="hidden" name="_token" value="o3nDWML0AKlqj3eBUPBRxhE5Q3bOFNNGTdOqb10l" autocomplete="off">                        <button type="submit" title="Logout" style="background: rgba(239, 68, 68, 0.14); color: #dc2626; border: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 7px; cursor: pointer; font-size: 0.78rem; transition: var(--transition);">
                             <i class="fas fa-sign-out-alt"></i>
                         </button>
                     </form>
@@ -962,7 +962,7 @@
         <h3 style="margin-bottom: 1rem; color: var(--primary); font-size: 1.25rem;"><i class="fas fa-capsules"></i>
             Add New Medication</h3>
         <form id="addProductForm">
-            <input type="hidden" name="_token" value="NdXXybwoOi1HzgdAKPokQh9N5Vb3DDxsoNF3JEeP" autocomplete="off">            <div class="form-group" style="margin-bottom: 0.75rem;">
+            <input type="hidden" name="_token" value="o3nDWML0AKlqj3eBUPBRxhE5Q3bOFNNGTdOqb10l" autocomplete="off">            <div class="form-group" style="margin-bottom: 0.75rem;">
                 <label for="prodTradeName" style="font-size: 0.85rem; margin-bottom: 4px; display: block;">Medication Trade Name</label>
                 <input type="text" id="prodTradeName" name="tradeName" class="form-control" style="padding: 8px 12px; font-size: 0.9rem;" placeholder="مثال: بنادول إكسترا أقراص" required>
             </div>
@@ -1232,7 +1232,7 @@
         <h3 style="margin-bottom: 1rem; color: var(--primary); font-size: 1.25rem;"><i class="fas fa-edit"></i>
             Edit Medication Data</h3>
         <form id="editProductForm">
-            <input type="hidden" name="_token" value="NdXXybwoOi1HzgdAKPokQh9N5Vb3DDxsoNF3JEeP" autocomplete="off">            <input type="hidden" id="editProdId">
+            <input type="hidden" name="_token" value="o3nDWML0AKlqj3eBUPBRxhE5Q3bOFNNGTdOqb10l" autocomplete="off">            <input type="hidden" id="editProdId">
             <div class="form-group" style="margin-bottom: 0.75rem;">
                 <label for="editProdTradeName" style="font-size: 0.85rem; margin-bottom: 4px; display: block;">Medication Trade Name</label>
                 <input type="text" id="editProdTradeName" name="tradeName" class="form-control" style="padding: 8px 12px; font-size: 0.9rem;" required>
@@ -1299,7 +1299,7 @@
         <h3 style="margin-bottom: 1rem; color: var(--primary);" id="batchModalTitle"><i class="fas fa-history"></i>
             Add New Batch</h3>
         <form id="addBatchForm">
-            <input type="hidden" name="_token" value="NdXXybwoOi1HzgdAKPokQh9N5Vb3DDxsoNF3JEeP" autocomplete="off">            <input type="hidden" id="batchModalProductId" name="product_id">
+            <input type="hidden" name="_token" value="o3nDWML0AKlqj3eBUPBRxhE5Q3bOFNNGTdOqb10l" autocomplete="off">            <input type="hidden" id="batchModalProductId" name="product_id">
             <input type="hidden" id="batchRemainingQty" name="remaining_quantity">
             <div class="form-group">
                 <label for="batchQty">Received Qty (Boxes)</label>
@@ -1752,7 +1752,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "NdXXybwoOi1HzgdAKPokQh9N5Vb3DDxsoNF3JEeP",
+                    "X-CSRF-TOKEN": "o3nDWML0AKlqj3eBUPBRxhE5Q3bOFNNGTdOqb10l",
                 },
             });
             if (!response.ok) throw new Error("Failed to mark notifications as read");
@@ -1765,7 +1765,7 @@
                 headers: {
                     "Content-Type": "application/json",
                     "Accept": "application/json",
-                    "X-CSRF-TOKEN": "NdXXybwoOi1HzgdAKPokQh9N5Vb3DDxsoNF3JEeP",
+                    "X-CSRF-TOKEN": "o3nDWML0AKlqj3eBUPBRxhE5Q3bOFNNGTdOqb10l",
                 },
                 body: JSON.stringify({ message: message }),
             });
@@ -2115,7 +2115,7 @@
                             type: "POST",
                             data: {
                                 _method: "DELETE",
-                                _token: "NdXXybwoOi1HzgdAKPokQh9N5Vb3DDxsoNF3JEeP",
+                                _token: "o3nDWML0AKlqj3eBUPBRxhE5Q3bOFNNGTdOqb10l",
                             },
                             success: function (response) {
                                 if (response.success) {
