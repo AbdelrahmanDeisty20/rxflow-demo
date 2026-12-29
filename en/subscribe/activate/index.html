@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <link rel="icon" href="/rxflow-demo/favicon.svg" type="image/svg+xml">
+    <script src="/rxflow-demo/js/demo-runtime.js"></script>
+    <script src="/rxflow-demo/js/shared/auth-theme.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RxFlow - Activate Subscription &amp; Set Password</title>
+    <link rel="stylesheet" href="/rxflow-demo/vendor/fontawesome/css/all.min.css">
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css">
+    <link rel="stylesheet" href="/rxflow-demo/css/shared/blade-helpers.css">
+    <link rel="stylesheet" href="/rxflow-demo/css/pages/subscription-onboarding.css">
+</head>
+<body class="login-body">
+
+    <!-- Top Floating Controls -->
+    <div class="login-floating-controls" style="position: absolute; top: 18px; right: 20px; display: flex; align-items: center; gap: 8px; z-index: 100; flex-wrap: wrap;">
+        <a href="" style="background: var(--bg-panel); border: 1px solid var(--panel-border); border-radius: 8px; padding: 6px 12px; color: var(--text-main); font-size: 0.8rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+            <i class="fas fa-home" style="color: var(--primary);"></i>
+            <span>Home</span>
+        </a>
+        <button type="button" onclick="window.toggleAuthTheme()" title="Toggle Theme" style="background: var(--bg-panel); border: 1px solid var(--panel-border); border-radius: 8px; width: 34px; height: 34px; cursor: pointer; color: var(--text-main); display: inline-flex; align-items: center; justify-content: center;">
+            <i class="theme-toggle-icon fas fa-moon"></i>
+        </button>
+        <a href="/rxflow-demo/subscribe/activate/" style="background: var(--bg-panel); border: 1px solid var(--panel-border); border-radius: 8px; padding: 6px 12px; color: var(--primary); font-size: 0.8rem; font-weight: bold; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;">
+            <i class="fas fa-globe"></i> <span>العربية</span>
+        </a>
+    </div>
+
+    <div class="login-wrapper">
+        <!-- Branded Left Pane -->
+        <div class="login-sidebar">
+            <div class="login-sidebar-content">
+                <div class="login-logo-large" dir="ltr" style="justify-content: flex-start;">
+                    <i class="fas fa-capsules"></i> Rx<span>Flow</span>
+                </div>
+                <h2>Final Step to Activate Your Pharmacy</h2>
+                <p>Your activation link is verified. Create your account password to enter your pharmacy workspace.</p>
+                <div class="login-sidebar-features">
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>1. Owner &amp; pharmacy details saved</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-check-circle"></i>
+                        <span>2. Welcome email link verified</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-key"></i>
+                        <span>3. Set &amp; confirm your new password</span>
+                    </div>
+                </div>
+            </div>
+            <div class="login-sidebar-footer">
+                &copy; 2026 RxFlow Pharmacy. Powered by RxFlow PharmacyOS - Version v1.0.0
+            </div>
+        </div>
+
+        <!-- Right Pane: Set & Confirm Password Card -->
+        <div class="login-form-container">
+            <div class="login-form-card">
+                <div class="mobile-logo" dir="ltr">
+                    <div class="logo-box"><i class="fas fa-capsules"></i></div>
+                    <span>Rx<span>Flow</span></span>
+                </div>
+
+                <!-- 3-Step Visual Stepper -->
+                <div class="rx-sub-stepper" style="margin-top: 0;">
+                    <div class="rx-sub-step-item done">
+                        <span class="rx-sub-step-num">✓</span>
+                        <span>Owner Info</span>
+                    </div>
+                    <div class="rx-sub-step-item done">
+                        <span class="rx-sub-step-num">✓</span>
+                        <span>Email Link</span>
+                    </div>
+                    <div class="rx-sub-step-item active" id="actStepPill3">
+                        <span class="rx-sub-step-num">3</span>
+                        <span>Password</span>
+                    </div>
+                </div>
+
+                <!-- Form Panel -->
+                <div id="activateFormPanel">
+                    <h3 style="margin-bottom: 4px;">Create Your New Password</h3>
+                    <p style="margin-bottom: 1rem;">Set a secure password to sign in to your pharmacy portal</p>
+
+                    <div class="rx-activate-context-pill">
+                        <div><strong id="activateContextPharmacy" style="color: var(--primary);">New RxFlow Pharmacy</strong> — <span id="activateContextPlan">Pro Plan</span> <span id="activateContextPrice"></span></div>
+                        <div style="color: var(--text-muted);"><span id="activateContextOwner">Dr. Ahmad Mohamed</span> • <span id="activateContextEmail" style="font-family: var(--font-en);">owner@rxflow.com</span> • <span id="activateContextPhone" style="font-family: var(--font-en);">01000000000</span></div>
+                    </div>
+
+                    <form id="activatePasswordForm">
+                        <div class="rx-sub-field" style="margin-bottom: 14px;">
+                            <label for="newPasswordInput">New Password *</label>
+                            <div class="rx-pw-wrap">
+                                <input type="password" id="newPasswordInput" placeholder="••••••••" autocomplete="new-password" required style="padding-inline-end: 38px;">
+                                <button type="button" class="rx-pw-toggle" onclick="window.toggleActivatePwVisibility('newPasswordInput', this)" aria-label="Toggle Password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="rx-pw-strength-bar" id="pwStrengthBar">
+                                <span></span><span></span><span></span><span></span>
+                            </div>
+                            <span class="rx-pw-strength-label" id="pwStrengthLabel">
+                                Choose a strong password (min 6 chars)
+                            </span>
+                        </div>
+
+                        <div class="rx-sub-field" style="margin-bottom: 10px;">
+                            <label for="confirmPasswordInput">Confirm Password *</label>
+                            <div class="rx-pw-wrap">
+                                <input type="password" id="confirmPasswordInput" placeholder="••••••••" autocomplete="new-password" required style="padding-inline-end: 38px;">
+                                <button type="button" class="rx-pw-toggle" onclick="window.toggleActivatePwVisibility('confirmPasswordInput', this)" aria-label="Toggle Confirm Password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <span id="pwMatchHint" style="display: none; font-size: 0.74rem; font-weight: 700; margin-top: 4px;"></span>
+                        </div>
+
+                        <div id="activateFormError" class="rx-sub-error-msg"></div>
+
+                        <div class="rx-sub-actions">
+                            <button type="submit" class="rx-sub-btn-primary">
+                                <i class="fas fa-check-double"></i>
+                                <span>Save Password &amp; Activate Pharmacy</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Step 3 Completion Static Success Panel -->
+                <div id="activateSuccessPanel" class="rx-activate-success-card" style="display: none;">
+                    <div class="rx-activate-success-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h3 style="margin-bottom: 6px; color: var(--success);">Pharmacy Account Activated!</h3>
+                    <p id="activateSuccessMessage" style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 1.25rem;">
+                        Welcome Dr. Ahmad Mohamed, password set and New RxFlow Pharmacy activated on Pro Plan (static UI preview ready for backend).
+                    </p>
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <a href="/rxflow-demo/en/login/" class="rx-sub-btn-primary">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span>Proceed to Sign In</span>
+                        </a>
+                        <a href="" class="rx-sub-btn-secondary" style="text-decoration: none;">
+                            <i class="fas fa-arrow-left"></i>
+                            <span>Back to Landing Page</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/rxflow-demo/js/auth/activate-subscription.js"></script>
+</body>
+</html>

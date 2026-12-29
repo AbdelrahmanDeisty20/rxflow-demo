@@ -1,0 +1,436 @@
+/* Subscription Onboarding Modal & Password Activation Flow */
+.rx-sub-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 2200;
+    overflow-y: auto;
+}
+
+.rx-sub-modal.active {
+    display: flex;
+    animation: rxSubFadeIn 0.2s ease-out;
+}
+
+@keyframes rxSubFadeIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.rx-sub-dialog {
+    width: 100%;
+    max-width: 560px;
+    background: var(--bg-panel, #ffffff);
+    color: var(--text-main, #1e293b);
+    border: 1px solid var(--panel-border, #e2e8f0);
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    padding: 1.5rem;
+    position: relative;
+    max-height: 92vh;
+    overflow-y: auto;
+}
+
+html.dark .rx-sub-dialog,
+body.dark .rx-sub-dialog {
+    background: #102124;
+    border-color: rgba(94, 234, 212, 0.16);
+}
+
+.rx-sub-close {
+    position: absolute;
+    top: 14px;
+    inset-inline-end: 14px;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid var(--panel-border, #e2e8f0);
+    background: var(--bg-app, #f8fafc);
+    color: var(--text-muted, #64748b);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.rx-sub-close:hover {
+    background: rgba(239, 68, 68, 0.12);
+    color: var(--danger, #ef4444);
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* 3-Step Visual Stepper */
+.rx-sub-stepper {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 0.75rem 0 1.25rem;
+    padding-top: 0.5rem;
+}
+
+.rx-sub-step-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--bg-app, #f8fafc);
+    border: 1px solid var(--panel-border, #e2e8f0);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-muted, #64748b);
+    transition: all 0.2s ease;
+}
+
+.rx-sub-step-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--panel-border, #cbd5e1);
+    color: var(--text-main, #334155);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-en, sans-serif);
+    font-size: 0.72rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.rx-sub-step-item.active {
+    background: rgba(0, 137, 123, 0.1);
+    border-color: var(--primary, #00897b);
+    color: var(--primary, #00897b);
+}
+
+.rx-sub-step-item.active .rx-sub-step-num {
+    background: var(--primary, #00897b);
+    color: #ffffff;
+}
+
+.rx-sub-step-item.done {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.35);
+    color: var(--success, #10b981);
+}
+
+.rx-sub-step-item.done .rx-sub-step-num {
+    background: var(--success, #10b981);
+    color: #ffffff;
+}
+
+/* Plan Banner */
+.rx-sub-plan-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(0, 137, 123, 0.1), rgba(20, 184, 166, 0.05));
+    border: 1px solid rgba(0, 137, 123, 0.28);
+    margin-bottom: 1.15rem;
+}
+
+.rx-sub-plan-name {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--primary, #00897b);
+    margin: 0;
+}
+
+.rx-sub-plan-meta {
+    font-size: 0.76rem;
+    color: var(--text-muted, #64748b);
+    margin-top: 2px;
+}
+
+.rx-sub-plan-price {
+    font-family: var(--font-en, sans-serif);
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--text-main, #0f172a);
+    background: var(--bg-panel, #ffffff);
+    border: 1px solid var(--panel-border, #e2e8f0);
+    padding: 5px 11px;
+    border-radius: 999px;
+}
+
+/* Form Grid */
+.rx-sub-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.rx-sub-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.rx-sub-field.full {
+    grid-column: 1 / -1;
+}
+
+.rx-sub-field label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text-main, #1e293b);
+}
+
+.rx-sub-field input {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--panel-border, #cbd5e1);
+    background: var(--bg-app, #f8fafc);
+    color: var(--text-main, #0f172a);
+    font-size: 0.86rem;
+    font-family: inherit;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rx-sub-field input:focus {
+    border-color: var(--primary, #00897b);
+    box-shadow: 0 0 0 3px rgba(0, 137, 123, 0.14);
+}
+
+.rx-sub-error-msg {
+    display: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--danger, #dc2626);
+    background: rgba(239, 68, 68, 0.09);
+    border: 1px solid rgba(239, 68, 68, 0.28);
+    padding: 8px 12px;
+    border-radius: 9px;
+    margin-top: 10px;
+}
+
+.rx-sub-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 1.25rem;
+}
+
+.rx-sub-btn-primary {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, #00897b, #00695c);
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.88rem;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: inherit;
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.rx-sub-btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(0, 137, 123, 0.28);
+}
+
+.rx-sub-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--panel-border, #cbd5e1);
+    background: var(--bg-app, #f8fafc);
+    color: var(--text-main, #334155);
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* Step 2: Welcome Email Preview Card */
+.rx-email-sent-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: var(--success, #059669);
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.rx-email-preview-card {
+    border: 1px solid var(--panel-border, #cbd5e1);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--bg-app, #f8fafc);
+}
+
+.rx-email-meta-bar {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--panel-border, #e2e8f0);
+    font-size: 0.74rem;
+    color: var(--text-muted, #64748b);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.rx-email-hero-strip {
+    background: linear-gradient(120deg, #005c53, #00897b);
+    color: #ffffff;
+    padding: 16px;
+    text-align: center;
+}
+
+.rx-email-hero-strip h4 {
+    margin: 0 0 4px;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.rx-email-hero-strip p {
+    margin: 0;
+    font-size: 0.78rem;
+    opacity: 0.9;
+}
+
+.rx-email-body {
+    padding: 16px;
+    font-size: 0.83rem;
+    line-height: 1.65;
+    color: var(--text-main, #1e293b);
+}
+
+.rx-email-summary-box {
+    background: var(--bg-panel, #ffffff);
+    border: 1px dashed var(--panel-border, #cbd5e1);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin: 10px 0 14px;
+    font-size: 0.78rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.rx-email-link-box {
+    text-align: center;
+    padding-top: 6px;
+}
+
+.rx-email-raw-url {
+    display: block;
+    margin-top: 8px;
+    font-family: var(--font-en, monospace);
+    font-size: 0.7rem;
+    color: var(--primary, #00897b);
+    word-break: break-all;
+    opacity: 0.88;
+}
+
+/* Activation Password Setup Page Extras */
+.rx-activate-context-pill {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(0, 137, 123, 0.08);
+    border: 1px solid rgba(0, 137, 123, 0.25);
+    margin-bottom: 1rem;
+    font-size: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.rx-pw-wrap {
+    position: relative;
+}
+
+.rx-pw-toggle {
+    position: absolute;
+    top: 50%;
+    inset-inline-end: 10px;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--text-muted, #64748b);
+    cursor: pointer;
+    padding: 4px 6px;
+}
+
+.rx-pw-strength-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin-top: 7px;
+}
+
+.rx-pw-strength-bar span {
+    height: 5px;
+    border-radius: 999px;
+    background: var(--panel-border, #e2e8f0);
+    transition: background 0.2s ease;
+}
+
+.rx-pw-strength-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    margin-top: 4px;
+    color: var(--text-muted, #64748b);
+}
+
+.rx-activate-success-card {
+    text-align: center;
+    padding: 1.25rem 0.5rem;
+}
+
+.rx-activate-success-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    margin: 0 auto 1rem;
+    background: rgba(16, 185, 129, 0.14);
+    color: var(--success, #10b981);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+}
+
+@media (max-width: 640px) {
+    .rx-sub-dialog {
+        padding: 1.1rem;
+        border-radius: 14px;
+    }
+    .rx-sub-stepper {
+        gap: 5px;
+    }
+    .rx-sub-step-item {
+        padding: 6px;
+        font-size: 0.68rem;
+    }
+    .rx-sub-form-grid,
+    .rx-email-summary-box {
+        grid-template-columns: 1fr;
+    }
+}

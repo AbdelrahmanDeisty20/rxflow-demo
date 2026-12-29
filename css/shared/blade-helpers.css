@@ -1,0 +1,64 @@
+/* Shared Form Validation Errors & Pagination Styling across Blade Modules */
+span.error,
+.server-error,
+.validation-error {
+    color: var(--danger, #e63946) !important;
+    font-size: 0.8rem;
+    margin-top: 4px;
+    display: block;
+    font-weight: 600;
+    text-align: inherit;
+}
+
+input.error,
+select.error {
+    border-color: var(--danger, #e63946) !important;
+}
+
+.pagination-wrapper {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+}
+
+.pagination-wrapper ul.pagination {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 5px;
+    flex-wrap: wrap;
+}
+
+.pagination-wrapper ul.pagination li {
+    display: inline-block;
+}
+
+.pagination-wrapper ul.pagination li a,
+.pagination-wrapper ul.pagination li span {
+    padding: 5px 11px;
+    border: 1px solid var(--panel-border);
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 0.84rem;
+    transition: var(--transition);
+}
+
+.pagination-wrapper ul.pagination li.active span {
+    background-color: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+}
+
+.pagination-wrapper ul.pagination li.disabled span {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.pagination-wrapper ul.pagination li a:hover:not(.disabled) {
+    background-color: var(--primary-glow);
+    color: var(--primary);
+    border-color: var(--primary);
+}

@@ -1,0 +1,20 @@
+/* Pharmacy Splash Overlay (Once-per-session welcome preloader) */
+.rx-splash-done #rxPharmacySplashOverlay {
+    display: none !important;
+}
+
+#rxPharmacySplashOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at top, var(--primary-glow, rgba(14, 165, 233, 0.12)), transparent 58%), var(--bg-app, #f0f9ff);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+#rxPharmacySplashOverlay.is-dismissing {
+    opacity: 0;
+    pointer-events: none;
+}

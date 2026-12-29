@@ -3,464 +3,21 @@
 <head>
     <link rel="icon" href="/rxflow-demo/favicon.svg" type="image/svg+xml">
     <script src="/rxflow-demo/js/demo-runtime.js"></script>
-    <script>
-        localStorage.setItem("lang", "ar");
-        if (localStorage.getItem("theme") === "dark") document.documentElement.classList.add("dark");
-        try { if (!/[?&]splash=1(?:&|$)/.test(location.search) && sessionStorage.getItem("rxPharmacySplashShown") === "1") document.documentElement.classList.add("rx-splash-done"); } catch (e) {}
-    </script>
+    <script src="/rxflow-demo/js/welcome/init-prefs.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RxFlow PHARMACY - منصة الصيدلية الذكية</title>
     <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="/rxflow-demo/css/style.css?v=1798117541">
-    
-    <style>
-        /* Smooth anchor navigation with sticky navbar clearance */
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 76px;
-        }
-        @media (max-width: 768px) {
-            html {
-                scroll-padding-top: 118px;
-            }
-        }
-        .navbar-controls a.nav-link-btn.secondary.rx-nav-active,
-        .welcome-mobile-subbar a.rx-nav-active {
-            background: rgba(94, 234, 212, 0.24) !important;
-            border-color: #5eead4 !important;
-            color: #ffffff !important;
-            box-shadow: 0 0 12px rgba(94, 234, 212, 0.24);
-        }
-        .rx-reveal {
-            opacity: 0;
-            transform: translateY(22px);
-            transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1), transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .rx-reveal.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .rx-section-landed .section-header h2 {
-            animation: rxSectionPulse 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        @keyframes rxSectionPulse {
-            0% { color: var(--primary); transform: scale(1.018); }
-            100% { color: var(--text-main); transform: scale(1); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            .rx-reveal { opacity: 1; transform: none; transition: none; }
-        }
-
-        /* Welcome Landing Custom Styles — Figma Emerald Teal & Clinical Mint */
-        .welcome-page {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            background: var(--bg-app);
-            color: var(--text-main);
-            overflow-x: hidden;
-        }
-
-        /* Navbar Styles (Deep Teal Bar matching App Sidebar) */
-        .welcome-navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 2rem;
-            height: 62px;
-            background: linear-gradient(90deg, #005c53 0%, #006b61 55%, #00796b 100%);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0, 60, 52, 0.16);
-        }
-
-        .navbar-brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            text-decoration: none;
-            font-size: 1.25rem;
-            font-weight: 800;
-            color: #ffffff;
-        }
-
-        .navbar-brand-badge {
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
-            background: var(--primary);
-            color: #ffffff;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1rem;
-        }
-
-        .navbar-controls {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .nav-link-btn {
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.82rem;
-            padding: 7px 14px;
-            border-radius: 8px;
-            transition: var(--transition);
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .nav-link-btn.secondary {
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.24);
-            background: rgba(255, 255, 255, 0.12);
-        }
-
-        .nav-link-btn.secondary:hover {
-            color: #ffffff;
-            background: rgba(255, 255, 255, 0.2);
-            border-color: #5eead4;
-        }
-
-        main .nav-link-btn.secondary {
-            color: var(--text-main);
-            border: 1px solid var(--panel-border);
-            background: var(--bg-panel);
-        }
-
-        main .nav-link-btn.secondary:hover {
-            color: var(--primary);
-            border-color: var(--primary);
-            background: var(--primary-glow);
-        }
-
-        .nav-link-btn.primary {
-            background: var(--primary);
-            color: #ffffff;
-            border: 1px solid var(--primary);
-        }
-
-        .nav-link-btn.primary:hover {
-            background: var(--primary-dark, #0369a1);
-            border-color: var(--primary-dark, #0369a1);
-        }
-
-        /* Hero Section */
-        .hero-section {
-            padding: 4.5rem 2rem 3.5rem;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            max-width: 980px;
-            margin: 0 auto;
-        }
-
-        .hero-badge {
-            background: var(--info-bg);
-            border: 1px solid var(--info-border);
-            color: var(--primary);
-            padding: 5px 14px;
-            border-radius: 999px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .hero-title {
-            font-size: 2.85rem;
-            font-weight: 900;
-            line-height: 1.2;
-            margin-bottom: 1.25rem;
-            color: var(--text-main);
-        }
-
-        .hero-title span {
-            color: var(--primary);
-        }
-
-        html[dir="rtl"] .hero-title {
-            font-family: var(--font-ar);
-            font-size: 2.65rem;
-        }
-
-        .hero-subtitle {
-            font-size: 1.08rem;
-            color: var(--text-muted);
-            max-width: 650px;
-            margin-bottom: 2.25rem;
-            line-height: 1.65;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 4rem;
-        }
-
-        /* Features Section */
-        .features-section {
-            padding: 4rem 2rem;
-            background: var(--bg-panel);
-            border-top: 1px solid var(--panel-border);
-            border-bottom: 1px solid var(--panel-border);
-            width: 100%;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 3.5rem;
-        }
-
-        .section-header h2 {
-            font-size: 2rem;
-            font-weight: 800;
-            margin-bottom: 0.5rem;
-            color: var(--text-main);
-        }
-
-        .section-header p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        .features-grid {
-            max-width: 1100px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .feature-card {
-            background: var(--bg-app);
-            border: 1px solid var(--panel-border);
-            border-radius: 14px;
-            padding: 1.75rem;
-            transition: border-color 0.16s ease, box-shadow 0.16s ease;
-            display: flex;
-            flex-direction: column;
-            gap: 0.85rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .feature-card:hover {
-            border-color: var(--primary);
-            box-shadow: 0 4px 14px rgba(2, 132, 199, 0.08);
-        }
-
-        .feature-icon-wrapper {
-            width: 50px;
-            height: 50px;
-            border-radius: 12px;
-            background: var(--primary-glow);
-            border: 1px solid rgba(2, 132, 199, 0.15);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--primary);
-            font-size: 1.5rem;
-        }
-
-        .feature-card h3 {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: var(--text-main);
-        }
-
-        .feature-card p {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            line-height: 1.5;
-        }
-
-        /* Stats Bar */
-        .stats-bar {
-            padding: 3rem 2rem;
-            max-width: 900px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-around;
-            flex-wrap: wrap;
-            gap: 2rem;
-            width: 100%;
-            text-align: center;
-        }
-
-        .stat-item h4 {
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: var(--primary);
-        }
-
-        .stat-item p {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-top: 4px;
-        }
-
-        /* Footer */
-        .welcome-footer {
-            margin-top: auto;
-            text-align: center;
-            padding: 2rem;
-            border-top: 1px solid var(--panel-border);
-            background: var(--bg-panel);
-            font-size: 0.82rem;
-            color: var(--text-muted);
-        }
-
-        /* Mobile Sub-navigation Strip (features, pricing, platform owner portal) */
-        .welcome-mobile-subbar {
-            display: none;
-            gap: 8px;
-            padding: 0.6rem 1rem;
-            background: #00544b;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            align-items: center;
-            justify-content: flex-start;
-            position: sticky;
-            top: 64px;
-            z-index: 999;
-        }
-        .welcome-mobile-subbar a {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 6px 12px;
-            border-radius: 999px;
-            font-size: 0.76rem;
-            font-weight: 700;
-            color: #f0fdfa;
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            text-decoration: none;
-            white-space: nowrap;
-            flex-shrink: 0;
-        }
-        .welcome-mobile-subbar a.owner-pill {
-            background: rgba(20, 184, 166, 0.22);
-            border-color: #5eead4;
-            color: #ccfbf1;
-        }
-        /* Floating Back to Top / Welcome Hero Button */
-        .welcome-back-top-btn {
-            position: fixed;
-            bottom: 22px;
-            right: 22px;
-            z-index: 1050;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 16px;
-            border-radius: 999px;
-            background: var(--primary);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
-            font-family: inherit;
-            font-size: 0.8rem;
-            font-weight: 800;
-            cursor: pointer;
-            opacity: 0;
-            pointer-events: none;
-            transform: translateY(10px);
-            transition: all 0.2s ease;
-        }
-        html[dir="rtl"] .welcome-back-top-btn {
-            right: auto;
-            left: 22px;
-        }
-        .welcome-back-top-btn.visible {
-            opacity: 1;
-            pointer-events: auto;
-            transform: translateY(0);
-        }
-        .welcome-back-top-btn:hover {
-            background: var(--primary-dark, #0369a1);
-            transform: translateY(-2px);
-        }
-        @media (max-width: 768px) {
-            .welcome-navbar {
-                padding: 0 0.85rem;
-                height: 60px;
-            }
-            .welcome-nav-hide-mobile {
-                display: none !important;
-            }
-            .welcome-mobile-subbar {
-                display: flex;
-                top: 60px;
-            }
-            .hero-section {
-                padding: 2.5rem 1rem !important;
-                min-height: auto !important;
-            }
-            .hero-title {
-                font-size: 1.95rem !important;
-            }
-            .hero-buttons {
-                flex-direction: column;
-                width: 100%;
-                max-width: 340px;
-            }
-            .hero-buttons .nav-link-btn {
-                width: 100%;
-                justify-content: center;
-            }
-            .features-grid {
-                grid-template-columns: 1fr;
-            }
-            .pricing-grid {
-                grid-template-columns: 1fr !important;
-                gap: 1.25rem !important;
-            }
-            .pricing-card {
-                padding: 1.65rem 1.25rem !important;
-            }
-            .welcome-footer {
-                padding-bottom: 4.5rem;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="/rxflow-demo/vendor/fontawesome/css/all.min.css">
+    <!-- Google Fonts (Soft legible Arabic & English typography) -->
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Styles -->
+    <link rel="stylesheet" href="/rxflow-demo/css/style.css">
+    <link rel="stylesheet" href="/rxflow-demo/css/welcome.css">
+    <link rel="stylesheet" href="/rxflow-demo/css/pages/subscription-onboarding.css">
 </head>
 <body class="welcome-page" id="welcomeHeroTop">
-    <style>
-    .rx-splash-done #rxPharmacySplashOverlay { display: none !important; }
-    #rxPharmacySplashOverlay {
-        position: fixed;
-        inset: 0;
-        z-index: 99999;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: radial-gradient(circle at top, var(--primary-glow, rgba(14, 165, 233, 0.12)), transparent 58%), var(--bg-app, #f0f9ff);
-        transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-    #rxPharmacySplashOverlay.is-dismissing {
-        opacity: 0;
-        pointer-events: none;
-    }
-</style>
+    <link rel="stylesheet" href="/rxflow-demo/css/partials/pharmacy-splash.css">
 <div id="rxPharmacySplashOverlay" class="rx-splash-overlay" role="dialog"
     aria-label="جاري تشغيل المنصة الصيدلانية">
     <div class="rx-splash-backdrop-glow"></div>
@@ -543,96 +100,11 @@
     </div>
 </div>
 
-<script>
-    (function () {
-        const overlay = document.getElementById("rxPharmacySplashOverlay");
-        if (!overlay) return;
-
-        try {
-            const urlParams = new URLSearchParams(window.location.search);
-            const forceReplay = urlParams.get("splash") === "1";
-            if (forceReplay) {
-                urlParams.delete("splash");
-                const cleanUrl = window.location.pathname + (urlParams.toString() ? "?" + urlParams.toString() : "") + window.location.hash;
-                if (window.history && window.history.replaceState) {
-                    window.history.replaceState(null, "", cleanUrl);
-                }
-            } else if (sessionStorage.getItem("rxPharmacySplashShown") === "1") {
-                overlay.remove();
-                return;
-            }
-            sessionStorage.setItem("rxPharmacySplashShown", "1");
-        } catch (e) {}
-
-        const isAr = document.documentElement.lang === "ar";
-        const statusEl = document.getElementById("rxSplashStatus");
-        const fillEl = document.getElementById("rxSplashProgressFill");
-        const timerEl = document.getElementById("rxSplashTimer");
-
-        const stages = isAr
-            ? [
-                "جاري تهيئة المنصة الصيدلانية الذكية...",
-                "فحص المخزون والتشغيلات...",
-                "تجهيز نقطة البيع والورديات...",
-                "كل شيء جاهز! أهلاً بك في RxFlow"
-            ]
-            : [
-                "Initializing Smart Pharmacy Cloud...",
-                "Syncing inventory & batch expiry...",
-                "Preparing POS terminal & active shifts...",
-                "All systems ready! Welcome to RxFlow"
-            ];
-
-        const durationMs = 3000;
-        const startedAt = performance.now();
-        let dismissed = false;
-        let rafId = null;
-
-        window.dismissRxSplash = function () {
-            if (dismissed) return;
-            dismissed = true;
-            if (rafId) cancelAnimationFrame(rafId);
-            overlay.classList.add("is-dismissing");
-            setTimeout(() => {
-                overlay.remove();
-            }, 460);
-        };
-
-        document.addEventListener("keydown", function onSplashEsc(e) {
-            if (e.key === "Escape" && !dismissed) {
-                window.dismissRxSplash();
-                document.removeEventListener("keydown", onSplashEsc);
-            }
-        });
-
-        function tick(now) {
-            if (dismissed) return;
-            const elapsed = Math.min(durationMs, now - startedAt);
-            const pct = Math.min(100, (elapsed / durationMs) * 100);
-            const rem = Math.max(0, (durationMs - elapsed) / 1000);
-
-            if (fillEl) fillEl.style.width = pct.toFixed(1) + "%";
-            if (timerEl) timerEl.textContent = rem.toFixed(1) + "s";
-
-            const idx = Math.min(stages.length - 1, Math.floor((elapsed / durationMs) * stages.length));
-            if (statusEl && statusEl.textContent !== stages[idx]) {
-                statusEl.textContent = stages[idx];
-            }
-
-            if (elapsed >= durationMs) {
-                window.dismissRxSplash();
-            } else {
-                rafId = requestAnimationFrame(tick);
-            }
-        }
-
-        rafId = requestAnimationFrame(tick);
-    })();
-</script>    <div id="welcomeMaintenanceBanner" style="display: none; background: var(--danger-bg); color: var(--danger); border-bottom: 1px solid var(--danger-border); padding: 10px 20px; text-align: center; font-weight: 700; font-size: 0.85rem; z-index: 1001;">
+<script src="/rxflow-demo/js/shared/pharmacy-splash.js"></script>    <div id="welcomeMaintenanceBanner" style="display: none; background: var(--danger-bg); color: var(--danger); border-bottom: 1px solid var(--danger-border); padding: 10px 20px; text-align: center; font-weight: 700; font-size: 0.85rem; z-index: 1001;">
         <i class="fas fa-tools"></i> <span id="welcomeMaintenanceText"></span>
     </div>
 
-    <!-- UI #5 Dark Navy Top Header Navbar -->
+    <!-- Top Header Navbar -->
     <nav class="welcome-navbar">
         <a href="#welcomeHeroTop" class="navbar-brand">
             <span class="navbar-brand-badge">
@@ -648,30 +120,28 @@
             <a href="#pricing" class="nav-link-btn secondary welcome-nav-hide-mobile">
                 <i class="fas fa-tags"></i> الاشتراكات
             </a>
-            <a href="/rxflow-demo/admin/login" class="nav-link-btn secondary welcome-nav-hide-mobile">
+            <a href="/rxflow-demo/admin/login/" class="nav-link-btn secondary welcome-nav-hide-mobile">
                 <i class="fas fa-server" style="color: #5eead4;"></i> الإدارة العامة للمؤسسة
             </a>
-            <!-- Language switch -->
-            <a data-rx-lang-switch="1" href="/rxflow-demo/en/" class="rx-topnav-icon-btn" title="Language / اللغة">
+            <a href="/rxflow-demo/en/" class="rx-topnav-icon-btn" title="Language / اللغة">
                 <span class="rx-topnav-lang-tag">EN</span>
             </a>
-            <!-- Theme Toggle -->
             <button type="button" class="rx-topnav-icon-btn" onclick="toggleAppTheme()" title="تغيير المظهر">
                 <i class="theme-toggle-icon fas fa-moon"></i>
             </button>
 
-                            <a href="/rxflow-demo/login" class="nav-link-btn primary">
+                            <a href="/rxflow-demo/login/" class="nav-link-btn primary">
                     <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
                 </a>
                     </div>
     </nav>
 
-    <!-- Mobile Quick Bar (Ensures Owner Admin & Sections are always visible on mobile) -->
+    <!-- Mobile Quick Bar -->
     <div class="welcome-mobile-subbar" aria-label="تنقل سريع">
         <a href="#welcomeHeroTop">
-            <i class="fas fa-home" style="color: #5eead4;"></i> الرئيسية
+            <i class="fas fa-home" style="color: var(--primary);"></i> الرئيسية
         </a>
-        <a href="/rxflow-demo/admin/login" class="owner-pill">
+        <a href="/rxflow-demo/admin/login/" class="owner-pill">
             <i class="fas fa-server"></i> الإدارة العامة للمؤسسة
         </a>
         <a href="#features">
@@ -686,26 +156,26 @@
     <main style="position: relative; z-index: 5;">
         <section class="hero-section">
             <div class="hero-badge">
-                <i class="fas fa-sparkles"></i> 
+                <i class="fas fa-sparkles"></i>
                 نسخة 1.0 - مدعومة بالذكاء الاصطناعي
             </div>
-            
+
             <h1 class="hero-title">
                                     إدارة الصيدليات والروشتات <br> بطريقة <span>ذكية ومتكاملة</span>
                             </h1>
-            
+
             <p class="hero-subtitle">
                                     منصة RxFlow المتقدمة تقدم نظام كاشير POS فوري، إدارة مخزون دقيقة، تتبع ذكي للصلاحيات، ومساعد محادثة AI متكامل مع قاعدة بيانات الصيدلية لخدمتكم.
                             </p>
 
             <div class="hero-buttons">
-                                    <a href="/rxflow-demo/login" class="nav-link-btn primary" style="padding: 12px 28px; font-size: 0.95rem;">
+                                    <a href="/rxflow-demo/login/" class="nav-link-btn primary" style="padding: 10px 22px; font-size: 0.86rem;">
                         <i class="fas fa-sign-in-alt"></i> تسجيل الدخول للنظام
                     </a>
-                                <a href="/rxflow-demo/admin/login" class="nav-link-btn secondary" style="padding: 12px 24px; font-size: 0.95rem; border-color: #14b8a6; color: #00796b;">
+                                <a href="/rxflow-demo/admin/login/" class="nav-link-btn secondary" style="padding: 10px 18px; font-size: 0.86rem; border-color: #14b8a6; color: #00796b;">
                     <i class="fas fa-server"></i> الإدارة العامة للمؤسسة
                 </a>
-                <a href="#pricing" class="nav-link-btn secondary" style="padding: 12px 24px; font-size: 0.95rem;">
+                <a href="#pricing" class="nav-link-btn secondary" style="padding: 10px 18px; font-size: 0.86rem;">
                     <i class="fas fa-tags"></i> الاشتراكات والتجربة
                 </a>
             </div>
@@ -719,7 +189,6 @@
             </div>
 
             <div class="features-grid">
-                <!-- Card 1 -->
                 <div class="feature-card">
                     <div class="feature-icon-wrapper">
                         <i class="fas fa-cash-register"></i>
@@ -730,7 +199,6 @@
                                             </p>
                 </div>
 
-                <!-- Card 2 -->
                 <div class="feature-card">
                     <div class="feature-icon-wrapper" style="color: var(--success); background: var(--success-bg);">
                         <i class="fas fa-robot"></i>
@@ -741,7 +209,6 @@
                                             </p>
                 </div>
 
-                <!-- Card 3 -->
                 <div class="feature-card">
                     <div class="feature-icon-wrapper" style="color: var(--danger); background: var(--danger-bg);">
                         <i class="fas fa-boxes-stacked"></i>
@@ -752,7 +219,6 @@
                                             </p>
                 </div>
 
-                <!-- Card 4 -->
                 <div class="feature-card">
                     <div class="feature-icon-wrapper" style="color: var(--warning-text); background: var(--warning-bg);">
                         <i class="fas fa-calendar-times"></i>
@@ -763,7 +229,6 @@
                                             </p>
                 </div>
 
-                <!-- Card 5 -->
                 <div class="feature-card">
                     <div class="feature-icon-wrapper" style="color: var(--info); background: var(--info-bg);">
                         <i class="fas fa-file-prescription"></i>
@@ -774,7 +239,6 @@
                                             </p>
                 </div>
 
-                <!-- Card 6 -->
                 <div class="feature-card">
                     <div class="feature-icon-wrapper" style="color: var(--primary); background: var(--primary-glow);">
                         <i class="fas fa-chart-line"></i>
@@ -787,171 +251,302 @@
             </div>
         </section>
 
-        <!-- Pricing & Subscriptions Section -->
-        <section class="pricing-section" id="pricing" style="padding: 5rem 2rem; background: var(--bg-app); border-bottom: 1px solid var(--panel-border); position: relative; width: 100%;">
-            <div class="section-header" style="text-align: center; margin-bottom: 3.5rem;">
-                <h2 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--text-main);">
-                    خطط الاشتراك والأسعار
-                </h2>
-                <p style="color: var(--text-muted); font-size: 0.95rem;">
-                    اختر الخطة المناسبة لحجم أعمال صيدليتك، أو ابدأ بالتجربة المجانية
-                </p>
+        <!-- Pricing & Subscriptions Section (Live DB Plans) -->
+        <section class="pricing-section" id="pricing">
+            <div class="section-header">
+                <h2>خطط الاشتراك والأسعار</h2>
+                <p>اختر الخطة المناسبة لحجم أعمال صيدليتك، أو ابدأ بالتجربة المجانية</p>
             </div>
 
-            <div class="pricing-grid" style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; justify-content: center; align-items: stretch;">
-                <!-- Card 1: Free Trial -->
-                <div class="feature-card pricing-card" style="background: var(--bg-panel); border: 1px solid var(--panel-border); border-radius: 20px; padding: 2.5rem 2rem; display: flex; flex-direction: column; transition: var(--transition); overflow: hidden;">
-                    <div style="margin-bottom: 1.5rem;">
-                        <span style="background: var(--warning-bg); color: var(--warning-text); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; display: inline-block; margin-bottom: 1rem;">
-                            بدون التزام
-                        </span>
-                        <h3 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem;">
-                            الفترة التجريبية
-                        </h3>
-                        <p style="font-size: 0.85rem; color: var(--text-muted); min-height: 40px;">
-                            اختبر جميع إمكانيات المنصة مجاناً لمدة 14 يوماً مع كافة الصلاحيات
-                        </p>
-                    </div>
-                    
-                    <div style="margin-bottom: 2rem; display: flex; align-items: baseline; gap: 4px;">
-                        <span style="font-size: 2.5rem; font-weight: 900; color: var(--text-main);">0</span>
-                        <span style="font-size: 0.9rem; color: var(--text-muted);">ج.م / 14 يوم</span>
-                    </div>
+            <div class="pricing-grid">
+                                                        <div class="feature-card pricing-card ">
+                        
+                        <div style="margin-bottom: 0.85rem;">
+                                                            <span class="pricing-badge-pill" style="background: var(--warning-bg); color: var(--warning-text);">
+                                    تجربة مجانية · 14 يوم
+                                </span>
+                                                        <h3 class="pricing-card-title">
+                                الباقة المجانية التجريبية
+                            </h3>
+                            <p class="pricing-card-desc">
+                                جرّب أساسيات النظام مجاناً لمدة 14 يوماً قبل الاشتراك بدون أي التزام.
+                            </p>
+                        </div>
 
-                    <ul style="list-style: none; padding: 0; margin: 0 0 2.5rem 0; display: flex; flex-direction: column; gap: 12px; font-size: 0.88rem; color: var(--text-muted);">
-                        <li style="display: flex; align-items: center; gap: 8px;">
-                            <i class="fas fa-check-circle" style="color: var(--success);"></i>
-                            <span>كاشير POS ذكي متكامل</span>
-                        </li>
-                        <li style="display: flex; align-items: center; gap: 8px;">
-                            <i class="fas fa-check-circle" style="color: var(--success);"></i>
-                            <span>إدارة مخزون حتى 500 صنف</span>
-                        </li>
-                        <li style="display: flex; align-items: center; gap: 8px;">
-                            <i class="fas fa-check-circle" style="color: var(--success);"></i>
-                            <span>مساعد الذكاء الاصطناعي RxBot</span>
-                        </li>
-                        <li style="display: flex; align-items: center; gap: 8px; opacity: 0.5;">
-                            <i class="fas fa-times-circle" style="color: var(--text-muted);"></i>
-                            <span>سيرفر خاص ومستقل لقاعدتك</span>
-                        </li>
-                    </ul>
+                        <div class="pricing-price-row">
+                                                            <span class="pricing-price-val">
+                                    0
+                                </span>
+                                <span class="pricing-price-unit">
+                                    ج.م / 14 يوم فقط
+                                </span>
+                                                    </div>
 
-                    <div style="margin-top: auto;">
-                        <a href="/rxflow-demo/login" class="nav-link-btn secondary" style="display: block; text-align: center; padding: 12px; font-size: 0.9rem; border-color: var(--primary); color: var(--primary);">
-                            ابدأ التجربة المجانية الآن
-                        </a>
-                    </div>
-                </div>
+                        <div class="pricing-limits-strip">
+                            <span><i class="fas fa-store" style="color: var(--primary);"></i> 1 فروع</span>
+                            <span>•</span>
+                            <span><i class="fas fa-users" style="color: var(--primary);"></i> 2 مستخدم</span>
+                            <span>•</span>
+                            <span><i class="fas fa-calendar-alt" style="color: var(--primary);"></i> 14 يوم</span>
+                        </div>
 
-                <!-- Card 2: Professional Plan -->
-                <div class="feature-card pricing-card pro-card" style="background: var(--bg-panel); border: 2px solid var(--primary); border-radius: 20px; padding: 2.5rem 2rem; display: flex; flex-direction: column; transition: var(--transition); overflow: hidden; position: relative; box-shadow: 0 10px 30px rgba(2, 132, 199, 0.08);">
-                    <div style="position: absolute; top: 12px; right: 12px; background: var(--primary); color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase;">
-                        الأكثر اختياراً
-                    </div>
-                    <div style="margin-bottom: 1.5rem;">
-                        <span style="background: var(--primary-glow); color: var(--primary); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; display: inline-block; margin-bottom: 1rem;">
-                            الخطة القياسية
-                        </span>
-                        <h3 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem;">
-                            الاشتراك القياسي
-                        </h3>
-                        <p style="font-size: 0.85rem; color: var(--text-muted); min-height: 40px;">
-                            الحل الكامل المتكامل للمبيعات، المشتريات، المخزون، الحسابات والذكاء الاصطناعي
-                        </p>
-                    </div>
-                    
-                    <div style="margin-bottom: 2rem; display: flex; align-items: baseline; gap: 4px;">
-                        <span id="welcomeStandardPrice" style="font-size: 2.5rem; font-weight: 900; color: var(--text-main);">1,000</span>
-                        <span id="welcomeStandardCurrency" style="font-size: 0.9rem; color: var(--text-muted);">ج.م / شهرياً</span>
-                    </div>
+                        <ul class="pricing-features-list">
+                                                            <li class="">
+                                    <i class="fas fa-check-circle"
+                                       style="color: var(--success);"></i>
+                                    <span>فترة تجربة مجانية صالحة لمدة 14 يوم فقط</span>
+                                </li>
+                                                            <li class="">
+                                    <i class="fas fa-check-circle"
+                                       style="color: var(--success);"></i>
+                                    <span>كاشير POS متكامل لفرع واحد و2 مستخدمين</span>
+                                </li>
+                                                            <li class="">
+                                    <i class="fas fa-check-circle"
+                                       style="color: var(--success);"></i>
+                                    <span>إدارة مخزون حتى 500 صنف وتنبيهات النواقص</span>
+                                </li>
+                                                            <li class="plan-feature-excluded">
+                                    <i class="fas fa-ban"
+                                       style="color: var(--danger);"></i>
+                                    <span>ممنوع تعدد الفروع، تصدير التقارير، والدليفري في المجانية (تنتهي بعد 14 يوم)</span>
+                                </li>
+                                                    </ul>
 
-                    <ul style="list-style: none; padding: 0; margin: 0 0 2.5rem 0; display: flex; flex-direction: column; gap: 12px; font-size: 0.88rem; color: var(--text-muted);">
-                        <li style="display: flex; align-items: center; gap: 8px;">
-                            <i class="fas fa-check-circle" style="color: var(--success);"></i>
-                            <span>كل مميزات الكاشير والورديات والروشتات</span>
-                        </li>
-                        <li style="display: flex; align-items: center; gap: 8px;">
-                            <i class="fas fa-check-circle" style="color: var(--success);"></i>
-                            <span>مخزون وتنبيهات صلاحية غير محدودة</span>
-                        </li>
-                        <li style="display: flex; align-items: center; gap: 8px;">
-                            <i class="fas fa-check-circle" style="color: var(--success);"></i>
-                            <span>كامل مميزات الذكاء الاصطناعي والتحليلات</span>
-                        </li>
-                        <li style="display: flex; align-items: center; gap: 8px;">
-                            <i class="fas fa-check-circle" style="color: var(--success);"></i>
-                            <span>دعم فني مخصص وأمان عالي للبيانات</span>
-                        </li>
-                    </ul>
-
-                    <div style="margin-top: auto;">
-                        <a href="/rxflow-demo/login" class="nav-link-btn primary" style="display: block; text-align: center; padding: 12px; font-size: 0.9rem; width: 100%;">
-                            ابدأ الاشتراك الآن
-                        </a>
+                        <div style="margin-top: auto;">
+                                                        <button type="button"
+                                onclick="window.openSubscriptionModal(this)"
+                                data-plan-id="1"
+                                data-plan-name="الباقة المجانية التجريبية"
+                                data-plan-price="0 ج.م"
+                                data-plan-duration="14 يوم فقط"
+                                data-plan-branches="1"
+                                data-plan-users="2"
+                                data-plan-type="trial"
+                                class="nav-link-btn secondary"
+                                style="width: 100%; justify-content: center; text-align: center; padding: 10px 12px; font-size: 0.84rem; border-color: var(--primary); color: var(--primary);">
+                                                                    ابدأ التجربة المجانية (14 يوم)
+                                                            </button>
+                        </div>
                     </div>
-                </div>
+                                                        <div class="feature-card pricing-card ">
+                        
+                        <div style="margin-bottom: 0.85rem;">
+                                                            <span class="pricing-badge-pill" style="background: var(--primary-glow); color: var(--primary);">
+                                    للصيدليات الفردية
+                                </span>
+                                                        <h3 class="pricing-card-title">
+                                الباقة الأساسية
+                            </h3>
+                            <p class="pricing-card-desc">
+                                مناسبة للصيدلية الواحدة لإدارة المبيعات والمخزون والورديات بسلاسة.
+                            </p>
+                        </div>
 
-                <!-- Card 3: Enterprise Plan -->
-                <div class="feature-card pricing-card" style="background: var(--bg-panel); border: 1px solid var(--panel-border); border-radius: 20px; padding: 2.5rem 2rem; display: flex; flex-direction: column; transition: var(--transition); overflow: hidden;">
-                    <div style="margin-bottom: 1.5rem;">
-                        <span style="background: rgba(139, 92, 246, 0.1); color: rgb(139, 92, 246); padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; display: inline-block; margin-bottom: 1rem;">
-                            المؤسسات الكبرى
-                        </span>
-                        <h3 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem;">
-                            باقة السلاسل والفروع
-                        </h3>
-                        <p style="font-size: 0.85rem; color: var(--text-muted); min-height: 40px;">
-                            سيرفرات سريعة ومخصصة VPS مع دعم كامل للفروع المتعددة والمخازن المركزية
-                        </p>
+                        <div class="pricing-price-row">
+                                                            <span class="pricing-price-val">
+                                    650
+                                </span>
+                                <span class="pricing-price-unit">
+                                    ج.م / شهرياً
+                                </span>
+                                                    </div>
+
+                        <div class="pricing-limits-strip">
+                            <span><i class="fas fa-store" style="color: var(--primary);"></i> 1 فروع</span>
+                            <span>•</span>
+                            <span><i class="fas fa-users" style="color: var(--primary);"></i> 5 مستخدم</span>
+                            <span>•</span>
+                            <span><i class="fas fa-calendar-alt" style="color: var(--primary);"></i> 30 يوم</span>
+                        </div>
+
+                        <ul class="pricing-features-list">
+                                                            <li class="">
+                                    <i class="fas fa-check-circle"
+                                       style="color: var(--success);"></i>
+                                    <span>أصناف مخزون غير محدودة + تتبع التشغيلات والصلاحية</span>
+                                </li>
+                                                            <li class="">
+                                    <i class="fas fa-check-circle"
+                                       style="color: var(--success);"></i>
+                                    <span>إدارة الورديات والمصروفات وحسابات المرضى الآجلة</span>
+                                </li>
+                                                            <li class="">
+                                    <i class="fas fa-check-circle"
+                                       style="color: var(--success);"></i>
+                                    <span>حتى 5 مستخدمين على فرع واحد بصلاحيات محددة</span>
+                                </li>
+                                                            <li class="plan-feature-excluded">
+                                    <i class="fas fa-ban"
+                                       style="color: var(--danger);"></i>
+                                    <span>ممنوع الدومين المخصص وتعدد الفروع في الباقة الأساسية</span>
+                                </li>
+                                                    </ul>
+
+                        <div style="margin-top: auto;">
+                                                        <button type="button"
+                                onclick="window.openSubscriptionModal(this)"
+                                data-plan-id="2"
+                                data-plan-name="الباقة الأساسية"
+                                data-plan-price="650 ج.م"
+                                data-plan-duration="شهرياً"
+                                data-plan-branches="1"
+                                data-plan-users="5"
+                                data-plan-type="basic"
+                                class="nav-link-btn secondary"
+                                style="width: 100%; justify-content: center; text-align: center; padding: 10px 12px; font-size: 0.84rem; border-color: var(--primary); color: var(--primary);">
+                                                                    ابدأ الاشتراك الآن
+                                                            </button>
+                        </div>
                     </div>
-                    
-                    <div style="margin-bottom: 2rem; display: flex; align-items: baseline; gap: 4px;">
-                        <span style="font-size: 2.2rem; font-weight: 900; color: var(--text-main);">سعر مخصص</span>
+                                                        <div class="feature-card pricing-card pro-card">
+                                                    <div class="pricing-popular-ribbon">
+                                الأكثر اختياراً
+                            </div>
+                        
+                        <div style="margin-bottom: 0.85rem;">
+                                                            <span class="pricing-badge-pill" style="background: var(--primary-glow); color: var(--primary);">
+                                    الأكثر مبيعاً
+                                </span>
+                                                        <h3 class="pricing-card-title">
+                                الاشتراك القياسي Pro
+                            </h3>
+                            <p class="pricing-card-desc">
+                                الحل الكامل المتكامل للمبيعات، المشتريات، التوصيل، التحليلات والذكاء الاصطناعي.
+                            </p>
+                        </div>
+
+                        <div class="pricing-price-row">
+                                                            <span class="pricing-price-val">
+                                    1,200
+                                </span>
+                                <span class="pricing-price-unit">
+                                    ج.م / شهرياً
+                                </span>
+                                                    </div>
+
+                        <div class="pricing-limits-strip">
+                            <span><i class="fas fa-store" style="color: var(--primary);"></i> 3 فروع</span>
+                            <span>•</span>
+                            <span><i class="fas fa-users" style="color: var(--primary);"></i> 15 مستخدم</span>
+                            <span>•</span>
+                            <span><i class="fas fa-calendar-alt" style="color: var(--primary);"></i> 30 يوم</span>
+                        </div>
+
+                        <ul class="pricing-features-list">
+                                                            <li class="">
+                                    <i class="fas fa-check-circle"
+                                       style="color: var(--success);"></i>
+                                    <span>تشغيل حتى 3 فروع متصلة و15 موظف بصلاحيات كاملة</span>
+                                </li>
+                                                            <li class="">
+                                    <i class="fas fa-check-circle"
+                                       style="color: var(--success);"></i>
+                                    <span>مساعد الذكاء الاصطناعي RxBot + تقارير الأرباح المتقدمة</span>
+                                </li>
+                                                            <li class="">
+                                    <i class="fas fa-check-circle"
+                                       style="color: var(--success);"></i>
+                                    <span>إدارة الدليفري والمناديب والروشتات والتأمين الطبي</span>
+                                </li>
+                                                            <li class="">
+                                    <i class="fas fa-check-circle"
+                                       style="color: var(--success);"></i>
+                                    <span>نسخ احتياطي يومي آمن ودعم فني سريع</span>
+                                </li>
+                                                    </ul>
+
+                        <div style="margin-top: auto;">
+                                                        <button type="button"
+                                onclick="window.openSubscriptionModal(this)"
+                                data-plan-id="3"
+                                data-plan-name="الاشتراك القياسي Pro"
+                                data-plan-price="1,200 ج.م"
+                                data-plan-duration="شهرياً"
+                                data-plan-branches="3"
+                                data-plan-users="15"
+                                data-plan-type="standard"
+                                class="nav-link-btn primary"
+                                style="width: 100%; justify-content: center; text-align: center; padding: 10px 12px; font-size: 0.84rem; ">
+                                                                    ابدأ الاشتراك الآن
+                                                            </button>
+                        </div>
                     </div>
+                                                        <div class="feature-card pricing-card ">
+                        
+                        <div style="margin-bottom: 0.85rem;">
+                                                            <span class="pricing-badge-pill" style="background: rgba(139, 92, 246, 0.12); color: #7c3aed;">
+                                    للمؤسسات الكبرى
+                                </span>
+                                                        <h3 class="pricing-card-title">
+                                باقة السلاسل والفروع
+                            </h3>
+                            <p class="pricing-card-desc">
+                                تجهيز مخصص لسلاسل الصيدليات والمخازن المركزية مع دومين مستقل وسيرفر فائق السرعة.
+                            </p>
+                        </div>
 
-                    <ul style="list-style: none; padding: 0; margin: 0 0 2.5rem 0; display: flex; flex-direction: column; gap: 12px; font-size: 0.88rem; color: var(--text-muted);">
-                        <li style="display: flex; align-items: center; gap: 8px;">
-                            <i class="fas fa-check-circle" style="color: var(--success);"></i>
-                            <span>إدارة وتزامن الفروع والمخزن الرئيسي</span>
-                        </li>
-                        <li style="display: flex; align-items: center; gap: 8px;">
-                            <i class="fas fa-check-circle" style="color: var(--success);"></i>
-                            <span>سيرفر سحابي مخصص وسريع جداً</span>
-                        </li>
-                        <li style="display: flex; align-items: center; gap: 8px;">
-                            <i class="fas fa-check-circle" style="color: var(--success);"></i>
-                            <span>تطوير وتخصيص ميزات برمجية عند الطلب</span>
-                        </li>
-                        <li style="display: flex; align-items: center; gap: 8px;">
-                            <i class="fas fa-check-circle" style="color: var(--success);"></i>
-                            <span>مدير حساب مخصص وخط دعم سريع</span>
-                        </li>
-                    </ul>
+                        <div class="pricing-price-row">
+                                                            <span class="pricing-price-custom">
+                                    سعر مخصص
+                                </span>
+                                                                    <span class="pricing-price-unit">/ تعاقد سنوي</span>
+                                                                                    </div>
 
-                    <div style="margin-top: auto;">
-                        <a id="welcomeSalesLink" href="mailto:support@rxflow.com?subject=Enterprise Inquiry" class="nav-link-btn secondary" style="display: block; text-align: center; padding: 12px; font-size: 0.9rem;">
-                            تواصل مع المبيعات
-                        </a>
+                        <div class="pricing-limits-strip">
+                            <span><i class="fas fa-store" style="color: var(--primary);"></i> 25 فروع</span>
+                            <span>•</span>
+                            <span><i class="fas fa-users" style="color: var(--primary);"></i> 100 مستخدم</span>
+                            <span>•</span>
+                            <span><i class="fas fa-calendar-alt" style="color: var(--primary);"></i> 365 يوم</span>
+                        </div>
+
+                        <ul class="pricing-features-list">
+                                                            <li class="">
+                                    <i class="fas fa-check-circle"
+                                       style="color: var(--success);"></i>
+                                    <span>حتى 25 فرعاً و100 مستخدم مع مزامنة مركزية فورية</span>
+                                </li>
+                                                            <li class="">
+                                    <i class="fas fa-check-circle"
+                                       style="color: var(--success);"></i>
+                                    <span>دومين مخصص باسم الصيدلية + موارد استضافة سحابية مخصصة</span>
+                                </li>
+                                                            <li class="">
+                                    <i class="fas fa-check-circle"
+                                       style="color: var(--success);"></i>
+                                    <span>تخصيص وتطوير ميزات وربط API حسب الطلب</span>
+                                </li>
+                                                            <li class="">
+                                    <i class="fas fa-check-circle"
+                                       style="color: var(--success);"></i>
+                                    <span>مدير حساب مخصص ودعم فني مباشر 24/7</span>
+                                </li>
+                                                    </ul>
+
+                        <div style="margin-top: auto;">
+                                                        <button type="button"
+                                onclick="window.openSubscriptionModal(this)"
+                                data-plan-id="4"
+                                data-plan-name="باقة السلاسل والفروع"
+                                data-plan-price="سعر مخصص"
+                                data-plan-duration="تعاقد سنوي"
+                                data-plan-branches="25"
+                                data-plan-users="100"
+                                data-plan-type="enterprise"
+                                class="nav-link-btn secondary"
+                                style="width: 100%; justify-content: center; text-align: center; padding: 10px 12px; font-size: 0.84rem; border-color: var(--primary); color: var(--primary);">
+                                                                    اطلب الباقة الخاصة الآن
+                                                            </button>
+                        </div>
                     </div>
-                </div>
-            </div>
-
-            <style>
-                .pricing-card {
-                    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-                }
-                .pricing-card:hover {
-                    border-color: var(--primary) !important;
-                    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.08) !important;
-                }
-            </style>
+                            </div>
         </section>
 
         <!-- Stats Bar -->
         <section class="stats-bar">
             <div class="stat-item">
-                <h4>+19</h4>
+                <h4>+22</h4>
                 <p>منتج مسجل</p>
             </div>
             <div class="stat-item">
@@ -970,268 +565,165 @@
         &copy; 2026 RxFlow Pharmacy. نظام تشغيل RxFlow PharmacyOS - الإصدار v1.0.0
     </footer>
 
-    <!-- Back to Top / Home Button when scrolled -->
+    <!-- Back to Top Button -->
     <button type="button" id="welcomeBackToTopBtn" class="welcome-back-top-btn" data-scroll-target="#welcomeHeroTop" title="العودة للرئيسية">
         <i class="fas fa-arrow-up"></i>
         <span>العودة للرئيسية</span>
     </button>
 
-    <!-- Smooth Animated Scroll & Landing Interactions -->
+    <div class="rx-sub-modal" id="subscriptionOnboardingModal" aria-hidden="true">
+    <div class="rx-sub-dialog">
+        <button type="button" class="rx-sub-close" onclick="window.closeSubscriptionModal()" aria-label="Close">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <span class="navbar-brand-badge" style="background: var(--primary); color: white;">
+                <i class="fas fa-rocket"></i>
+            </span>
+            <div>
+                <h3 style="margin: 0; font-size: 1.05rem; font-weight: 800; color: var(--text-main);">
+                    اشتراك وتفعيل صيدلية جديدة
+                </h3>
+                <span style="font-size: 0.76rem; color: var(--text-muted);">
+                    خطوات سريعة لإنشاء مساحة صيدليتك وإرسال رابط التفعيل
+                </span>
+            </div>
+        </div>
+
+        <!-- 3-Step Visual Progress Stepper -->
+        <div class="rx-sub-stepper">
+            <div class="rx-sub-step-item active" id="subStepPill1">
+                <span class="rx-sub-step-num">1</span>
+                <span>بيانات المالك</span>
+            </div>
+            <div class="rx-sub-step-item" id="subStepPill2">
+                <span class="rx-sub-step-num">2</span>
+                <span>بريد التفعيل</span>
+            </div>
+            <div class="rx-sub-step-item" id="subStepPill3">
+                <span class="rx-sub-step-num">3</span>
+                <span>كلمة المرور</span>
+            </div>
+        </div>
+
+        <!-- Selected Plan Banner -->
+        <div class="rx-sub-plan-banner">
+            <div>
+                <h4 class="rx-sub-plan-name" id="subSelectedPlanName">-</h4>
+                <div class="rx-sub-plan-meta" id="subSelectedPlanMeta">-</div>
+            </div>
+            <span class="rx-sub-plan-price" id="subSelectedPlanPrice">-</span>
+        </div>
+
+        <!-- STEP 1: OWNER & PHARMACY DETAILS -->
+        <div id="subStep1Container">
+            <form id="subStep1Form">
+                <div class="rx-sub-form-grid">
+                    <div class="rx-sub-field">
+                        <label for="subOwnerName">
+                            <i class="fas fa-user-tie" style="color: var(--primary);"></i>
+                            اسم مالك الصيدلية *
+                        </label>
+                        <input type="text" id="subOwnerName" placeholder="مثال: د. أحمد محمد" required>
+                    </div>
+
+                    <div class="rx-sub-field">
+                        <label for="subOwnerPhone">
+                            <i class="fas fa-phone-alt" style="color: var(--primary);"></i>
+                            رقم الهاتف / واتساب *
+                        </label>
+                        <input type="tel" id="subOwnerPhone" placeholder="010XXXXXXXX" required style="font-family: var(--font-en); direction: ltr;">
+                    </div>
+
+                    <div class="rx-sub-field">
+                        <label for="subPharmacyName">
+                            <i class="fas fa-clinic-medical" style="color: var(--primary);"></i>
+                            اسم الصيدلية (اختياري)
+                        </label>
+                        <input type="text" id="subPharmacyName" placeholder="مثال: صيدلية الشفاء الحديثة">
+                    </div>
+
+                    <div class="rx-sub-field">
+                        <label for="subOwnerEmail">
+                            <i class="fas fa-envelope" style="color: var(--primary);"></i>
+                            البريد الإلكتروني *
+                        </label>
+                        <input type="email" id="subOwnerEmail" placeholder="owner@pharmacy.com" required style="font-family: var(--font-en); direction: ltr;">
+                    </div>
+                </div>
+
+                <div id="subStep1Error" class="rx-sub-error-msg"></div>
+
+                <div class="rx-sub-actions">
+                    <button type="submit" class="rx-sub-btn-primary">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>تسجيل وإرسال رابط التفعيل للإيميل</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- STEP 2: WELCOME EMAIL PREVIEW WITH ACTIVATION LINK -->
+        <div id="subStep2Container" style="display: none;">
+            <div class="rx-email-sent-badge">
+                <i class="fas fa-check-circle" style="font-size: 1.15rem;"></i>
+                <span>تم إرسال بريد الترحيب ورابط الدخول للصيدلية (معاينة ستاتيك)</span>
+            </div>
+
+            <div class="rx-email-preview-card">
+                <div class="rx-email-meta-bar">
+                    <div><strong>من:</strong> <span style="font-family: var(--font-en);">welcome@rxflow.com</span></div>
+                    <div><strong>إلى:</strong> <span id="subEmailToPreview" style="font-family: var(--font-en); color: var(--text-main);">-</span></div>
+                    <div><strong>الموضوع:</strong> مرحباً بك في RxFlow — تفعيل صيدليتك وتعيين كلمة المرور</div>
+                </div>
+
+                <div class="rx-email-hero-strip">
+                    <h4><i class="fas fa-capsules"></i> RxFlow Cloud</h4>
+                    <p>أهلاً بك يا <strong id="subEmailGreetingOwner">-</strong> 🎉</p>
+                </div>
+
+                <div class="rx-email-body">
+                    <p style="margin: 0 0 8px;">
+                        تم حجز وتجهيز مساحة العمل الخاصة بصيدليتك بنجاح. إليك ملخص الاشتراك المبدئي:
+                    </p>
+
+                    <div class="rx-email-summary-box">
+                        <div><span style="color: var(--text-muted);">الصيدلية:</span> <strong id="subEmailSummaryPharmacy">-</strong></div>
+                        <div><span style="color: var(--text-muted);">الباقة:</span> <strong id="subEmailSummaryPlan">-</strong></div>
+                        <div><span style="color: var(--text-muted);">الهاتف:</span> <strong id="subEmailSummaryPhone" style="font-family: var(--font-en);">-</strong></div>
+                        <div><span style="color: var(--text-muted);">الحالة:</span> <strong style="color: var(--warning-text);">بانتظار تعيين كلمة المرور</strong></div>
+                    </div>
+
+                    <div class="rx-email-link-box">
+                        <a href="#" id="subEmailActivateLink" class="rx-sub-btn-primary" style="width: 100%; box-sizing: border-box;">
+                            <i class="fas fa-key"></i>
+                            <span>اضغط هنا لتفعيل الصيدلية وتعيين كلمة المرور</span>
+                        </a>
+                        <span class="rx-email-raw-url" id="subEmailRawUrlText"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rx-sub-actions" style="margin-top: 1rem;">
+                <button type="button" class="rx-sub-btn-secondary" onclick="window.backToSubscriptionStep1()">
+                    <i class="fas fa-arrow-right"></i>
+                    <span>تعديل بيانات الخطوة الأولى</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <!-- Per-feature Welcome JavaScript Modules -->
     <script>
-        (function () {
-            "use strict";
-
-            let activeScrollRaf = null;
-            let cancelHandlerAttached = false;
-
-            function cancelActiveSmoothScroll() {
-                if (activeScrollRaf !== null) {
-                    cancelAnimationFrame(activeScrollRaf);
-                    activeScrollRaf = null;
-                    document.documentElement.style.scrollBehavior = "";
-                }
-            }
-
-            function attachUserCancelListeners() {
-                if (cancelHandlerAttached) return;
-                cancelHandlerAttached = true;
-                window.addEventListener("wheel", cancelActiveSmoothScroll, { passive: true });
-                window.addEventListener("touchstart", cancelActiveSmoothScroll, { passive: true });
-                window.addEventListener("keydown", function (e) {
-                    if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) {
-                        cancelActiveSmoothScroll();
-                    }
-                }, { passive: true });
-            }
-
-            function getStickyHeaderOffset() {
-                let offset = 12;
-                const nav = document.querySelector(".welcome-navbar");
-                if (nav) offset += nav.offsetHeight || 62;
-                const subbar = document.querySelector(".welcome-mobile-subbar");
-                if (subbar && window.getComputedStyle(subbar).display !== "none") {
-                    offset += subbar.offsetHeight || 0;
-                }
-                return offset;
-            }
-
-            function pulseTargetSection(targetEl) {
-                if (!targetEl || targetEl.id === "welcomeHeroTop") return;
-                targetEl.querySelectorAll(".rx-reveal").forEach(function (el) {
-                    el.classList.add("is-visible");
-                });
-                targetEl.classList.remove("rx-section-landed");
-                void targetEl.offsetWidth;
-                targetEl.classList.add("rx-section-landed");
-                setTimeout(function () {
-                    targetEl.classList.remove("rx-section-landed");
-                }, 900);
-            }
-
-            function rxSmoothScrollTo(hashOrSelector) {
-                const selector = hashOrSelector || "#welcomeHeroTop";
-                const isTop = selector === "#welcomeHeroTop" || selector === "#top" || selector === "#";
-                const targetEl = isTop ? document.body : document.querySelector(selector);
-                if (!targetEl) return;
-
-                const startY = window.scrollY || window.pageYOffset || 0;
-                const rawTop = isTop
-                    ? 0
-                    : Math.max(0, targetEl.getBoundingClientRect().top + startY - getStickyHeaderOffset());
-                const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-                const endY = Math.min(rawTop, maxScroll);
-                const delta = endY - startY;
-
-                const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-                if (reduceMotion || Math.abs(delta) < 2) {
-                    window.scrollTo(0, endY);
-                    pulseTargetSection(targetEl);
-                    return;
-                }
-
-                cancelActiveSmoothScroll();
-                attachUserCancelListeners();
-
-                // Disable native CSS smooth temporarily so per-frame RAF steps never stutter
-                document.documentElement.style.scrollBehavior = "auto";
-
-                const duration = Math.min(920, Math.max(540, Math.abs(delta) * 0.65));
-                const startTime = performance.now();
-
-                function easeInOutQuart(t) {
-                    return t < 0.5
-                        ? 8 * t * t * t * t
-                        : 1 - Math.pow(-2 * t + 2, 4) / 2;
-                }
-
-                function step(now) {
-                    const elapsed = now - startTime;
-                    const progress = Math.min(1, elapsed / duration);
-                    const eased = easeInOutQuart(progress);
-                    window.scrollTo(0, startY + delta * eased);
-
-                    if (progress < 1) {
-                        activeScrollRaf = requestAnimationFrame(step);
-                    } else {
-                        activeScrollRaf = null;
-                        document.documentElement.style.scrollBehavior = "";
-                        pulseTargetSection(targetEl);
-                    }
-                }
-
-                activeScrollRaf = requestAnimationFrame(step);
-            }
-
-            window.rxSmoothScrollTo = rxSmoothScrollTo;
-
-            document.addEventListener("click", function (e) {
-                const trigger = e.target.closest('a[href^="#"], [data-scroll-target]');
-                if (!trigger) return;
-                const targetHash = trigger.getAttribute("data-scroll-target") || trigger.getAttribute("href");
-                if (!targetHash || !targetHash.startsWith("#")) return;
-                if (targetHash.length > 1 && !document.querySelector(targetHash)) return;
-
-                e.preventDefault();
-                rxSmoothScrollTo(targetHash);
-                try {
-                    if (targetHash !== "#welcomeHeroTop") {
-                        history.replaceState(null, "", targetHash);
-                    } else if (window.location.hash) {
-                        history.replaceState(null, "", window.location.pathname + window.location.search);
-                    }
-                } catch (err) {}
-            });
-
-            window.addEventListener("DOMContentLoaded", function () {
-                const backTopBtn = document.getElementById("welcomeBackToTopBtn");
-                const featureSec = document.getElementById("features");
-                const pricingSec = document.getElementById("pricing");
-                const navSectionLinks = Array.from(document.querySelectorAll('.navbar-controls a[href^="#"], .welcome-mobile-subbar a[href^="#"]'));
-
-                function updateScrollSpy() {
-                    const y = window.scrollY || window.pageYOffset || 0;
-                    if (backTopBtn) backTopBtn.classList.toggle("visible", y > 220);
-
-                    const spyOffset = getStickyHeaderOffset() + 80;
-                    let currentHash = "#welcomeHeroTop";
-                    if (pricingSec && y + spyOffset >= pricingSec.offsetTop) {
-                        currentHash = "#pricing";
-                    } else if (featureSec && y + spyOffset >= featureSec.offsetTop) {
-                        currentHash = "#features";
-                    }
-                    navSectionLinks.forEach(function (link) {
-                        const href = link.getAttribute("href");
-                        link.classList.toggle("rx-nav-active", href === currentHash && currentHash !== "#welcomeHeroTop");
-                    });
-                }
-
-                window.addEventListener("scroll", updateScrollSpy, { passive: true });
-                updateScrollSpy();
-
-                // Stagger reveal on scroll without hiding elements already in viewport
-                const revealTargets = document.querySelectorAll("#features .section-header, #features .feature-card, #pricing .section-header, #pricing .pricing-card, .stats-bar .stat-item");
-                if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                    const io = new IntersectionObserver(function (entries) {
-                        entries.forEach(function (entry) {
-                            if (entry.isIntersecting) {
-                                entry.target.classList.add("is-visible");
-                                io.unobserve(entry.target);
-                            }
-                        });
-                    }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
-
-                    revealTargets.forEach(function (el, idx) {
-                        const rect = el.getBoundingClientRect();
-                        if (rect.top < window.innerHeight * 0.92) return;
-                        el.classList.add("rx-reveal");
-                        el.style.transitionDelay = ((idx % 3) * 70) + "ms";
-                        io.observe(el);
-                    });
-                }
-            });
-        })();
+        window.SubscriptionOnboardingConfig = {
+            activateUrl: "/rxflow-demo/subscribe/activate/"
+        };
     </script>
-
-    <!-- Theme & Admin Platform Sync script -->
-    <script>
-        function syncWelcomeThemeIcon() {
-            const isDark = document.documentElement.classList.contains('dark');
-            document.querySelectorAll('.theme-toggle-icon').forEach(i => {
-                i.className = isDark ? 'theme-toggle-icon fas fa-sun' : 'theme-toggle-icon fas fa-moon';
-            });
-        }
-        function toggleAppTheme() {
-            const html = document.documentElement;
-            const body = document.body;
-            const isDark = !html.classList.contains('dark');
-            html.classList.toggle('dark', isDark);
-            body.classList.toggle('dark', isDark);
-            localStorage.setItem('theme', isDark ? 'dark' : 'light');
-            syncWelcomeThemeIcon();
-        }
-
-        // Apply theme & Admin-configured frontend platform settings from localStorage
-        window.addEventListener('DOMContentLoaded', () => {
-            if (document.documentElement.classList.contains('dark')) {
-                document.body.classList.add('dark');
-            }
-            syncWelcomeThemeIcon();
-
-            const isAr = document.documentElement.lang === 'ar';
-            try {
-                const settings = JSON.parse(localStorage.getItem('platformSettings') || 'null');
-                if (settings) {
-                    const brandNameEl = document.getElementById('welcomeBrandName');
-                    const activeName = isAr ? (settings.platformName || 'RxFlow') : (settings.platformNameEn || settings.platformName || 'RxFlow');
-                    if (brandNameEl && activeName) {
-                        brandNameEl.textContent = activeName;
-                        document.title = activeName + ' - ' + (settings.platformTagline || '');
-                    }
-
-                    if (settings.logo) {
-                        const logoEl = document.getElementById('welcomeBrandLogo');
-                        const iconEl = document.getElementById('welcomeBrandDefaultIcon');
-                        if (logoEl && iconEl) {
-                            logoEl.src = settings.logo;
-                            logoEl.style.display = 'block';
-                            iconEl.style.display = 'none';
-                        }
-                    }
-
-                    if (settings.supportEmail) {
-                        const salesLink = document.getElementById('welcomeSalesLink');
-                        if (salesLink) salesLink.href = `mailto:${settings.supportEmail}?subject=Enterprise Inquiry`;
-                    }
-
-                    if (settings.footerText) {
-                        const footerEl = document.getElementById('welcomeFooterText');
-                        if (footerEl) footerEl.textContent = `© 2026 ${settings.footerText}`;
-                    }
-
-                    if (settings.maintenanceMode) {
-                        const banner = document.getElementById('welcomeMaintenanceBanner');
-                        const bannerTxt = document.getElementById('welcomeMaintenanceText');
-                        if (banner && bannerTxt) {
-                            bannerTxt.textContent = settings.maintenanceMessage || (isAr ? 'المنصة في وضع الصيانة حالياً' : 'Platform is under maintenance');
-                            banner.style.display = 'block';
-                        }
-                    }
-                }
-
-                const plans = JSON.parse(localStorage.getItem('platformPlans') || 'null');
-                if (Array.isArray(plans)) {
-                    const std = plans.find(p => p.id === 'standard');
-                    if (std) {
-                        const priceEl = document.getElementById('welcomeStandardPrice');
-                        const currEl = document.getElementById('welcomeStandardCurrency');
-                        if (priceEl) priceEl.textContent = Number(std.price || 0).toLocaleString('en-US');
-                        if (currEl && settings?.currency) {
-                            currEl.textContent = `${settings.currency} / ${isAr ? 'شهرياً' : 'Month'}`;
-                        }
-                    }
-                }
-            } catch (e) {}
-        });
-    </script>
+    <script src="/rxflow-demo/js/welcome/smooth-scroll.js"></script>
+    <script src="/rxflow-demo/js/welcome/scroll-reveal.js"></script>
+    <script src="/rxflow-demo/js/welcome/theme-branding.js"></script>
+    <script src="/rxflow-demo/js/welcome/subscription-onboarding.js"></script>
 </body>
 </html>
